@@ -1,0 +1,93 @@
+import React, {FC} from 'react';
+import Icons from '../utils/Iconsexport';
+import {createMaterialBottomTabNavigator} from '@react-navigation/material-bottom-tabs';
+import {hp, wp} from '../utils/globalVariables';
+import {useTheme} from 'react-native-paper';
+import {Homepage, Account, Ordersummary, History, Help} from '../screens';
+
+const Tab = createMaterialBottomTabNavigator();
+
+const BottomTab: FC = (): JSX.Element => {
+  const theme = useTheme();
+  theme.colors.secondaryContainer = 'transperent';
+
+  return (
+    <>
+      <Tab.Navigator
+        screenOptions={({route}) => ({
+          headerShown: false,
+          tabBarIcon: ({focused, color}) => {
+            let iconName;
+
+            if (route.name === 'Homepage') {
+              iconName = 'home-circle-outline';
+              color = focused ? '#FB6A0F' : '#034273';
+            } else if (route.name === 'History') {
+              iconName = 'file-text';
+              color = focused ? '#FB6A0F' : '#034273';
+            } else if (route.name === 'Pay Bills') {
+              iconName = 'money-bill';
+              color = focused ? '#FB6A0F' : '#034273';
+            } else if (route.name === 'Account') {
+              iconName = 'account-circle';
+              color = focused ? '#FB6A0F' : '#034273';
+            } else if (route.name === 'Help') {
+              iconName = 'help';
+              color = focused ? '#FB6A0F' : '#034273';
+            }
+            return (
+              <Icons name={iconName} size={hp(3)} color={color} style={''} />
+            );
+          },
+        })}
+        initialRouteName="Homepage"
+        activeColor="#FB6A0F"
+        inactiveColor="#034273"
+        barStyle={{
+          backgroundColor: '#F3F3F3',
+          height: hp(9),
+          width: wp(100),
+          // paddingHorizontal: 10
+        }}>
+        <Tab.Screen
+          name="Homepage"
+          component={Homepage}
+          options={{
+            tabBarLabel: 'Home',
+          }}
+        />
+
+        <Tab.Screen
+          name="History"
+          component={History}
+          options={{
+            tabBarLabel: 'History',
+          }}
+        />
+        <Tab.Screen
+          name="Pay Bills"
+          component={Ordersummary}
+          options={{
+            tabBarLabel: 'Payment',
+          }}
+        />
+        <Tab.Screen
+          name="Account"
+          component={Account}
+          options={{
+            tabBarLabel: 'Account',
+          }}
+        />
+        <Tab.Screen
+          name="Help"
+          component={Help}
+          options={{
+            tabBarLabel: 'Help',
+          }}
+        />
+      </Tab.Navigator>
+    </>
+  );
+};
+
+export default BottomTab;

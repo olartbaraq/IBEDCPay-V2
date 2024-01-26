@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "299946707250",
+    "project_id": "ibedcpay-74bf7",
+    "storage_bucket": "ibedcpay-74bf7.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:299946707250:android:a692579ec5b1705bf66f2b",
+        "android_client_info": {
+          "package_name": "com.ibedc.ibedcpay"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBMOzDQZszTApgVIiI-TA3WDauCsUZn1JE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
