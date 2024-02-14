@@ -1,20 +1,176 @@
-import {ImageBackground, Pressable, Text, View} from 'react-native';
+import {
+  ImageBackground,
+  PermissionsAndroid,
+  Platform,
+  Pressable,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  Text,
+  Linking,
+  View,
+  Image,
+} from 'react-native';
 import React, {FC, useEffect, useState} from 'react';
 import Icons from '../utils/Iconsexport';
 import CustomStatusBar from '../components/Statusbar';
 import {useAppSelector} from '../redux/storehook';
 import {userSelector} from '../reduxfeatures/userSlice';
+import {prepaidPaymentSelector} from '../reduxfeatures/prepaidPaymentSlice';
+import {postpaidPaymentSelector} from '../reduxfeatures/postpaidPaymentSlice';
+import {fetchCustomerBills, fetchCustomerPayment} from '../utils/api';
 import HomepageHeader from '../components/HomepageHeader';
 import {ParamListBase, useNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
-import {hp} from '../utils/globalVariables';
+import {hp, windowHeight, windowWidth} from '../utils/globalVariables';
+import Swiper from 'react-native-swiper';
+import Geolocation from '@react-native-community/geolocation';
+import {app_secret, app_token, get_customer_details, log_out_url} from '@env';
+import axios from 'axios';
+import NothingPaid from '../components/NothingPaid';
+import {
+  CustomerPaymentPostpaid,
+  CustomerPaymentPrepaid,
+} from '../types/typings';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 const Homepage: FC = (): JSX.Element => {
   const selectedUser = useAppSelector(userSelector);
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
 
+  const [currentLongitude, setCurrentLongitude] = useState<string>('...');
+  const [currentLatitude, setCurrentLatitude] = useState<string>('...');
+  const [locationStatus, setLocationStatus] = useState<string>('');
+  const [refresh, setRefresh] = useState<boolean>(false);
+  const [customerPostpaid, setCustomerPostpaid] = useState<
+    CustomerPaymentPostpaid[]
+  >([]);
+  const [customerPrepaid, setCustomerPrepaid] = useState<
+    CustomerPaymentPrepaid[]
+  >([]);
+
+  let watchID = 0;
+
+  const getOneTimeLocation = () => {
+    Geolocation.getCurrentPosition(
+      position => {
+        const currentLongitude = JSON.stringify(position.coords.longitude);
+
+        const currentLatitude = JSON.stringify(position.coords.latitude);
+
+        setCurrentLongitude(currentLongitude);
+
+        setCurrentLatitude(currentLatitude);
+      },
+      error => {
+        setLocationStatus(error.message);
+      },
+      {
+        enableHighAccuracy: false,
+        timeout: 30000,
+        maximumAge: 1000,
+      },
+    );
+  };
+
+  const subscribeLocation = () => {
+    watchID = Geolocation.watchPosition(
+      position => {
+        const currentLongitude = JSON.stringify(position.coords.longitude);
+
+        const currentLatitude = JSON.stringify(position.coords.latitude);
+
+        setCurrentLongitude(currentLongitude);
+
+        setCurrentLatitude(currentLatitude);
+      },
+      error => {
+        setLocationStatus(error.message);
+      },
+      {
+        enableHighAccuracy: false,
+        maximumAge: 1000,
+      },
+    );
+  };
+
+  useEffect(() => {
+    const requestLocationPermission = async () => {
+      if (Platform.OS === 'ios') {
+        getOneTimeLocation();
+        subscribeLocation();
+      } else if (Platform.OS === 'android') {
+        try {
+          if (Platform.Version <= 29) {
+            const granted = await PermissionsAndroid.request(
+              PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
+              // {
+              // title: 'Location Access Required',
+              // message: 'This App needs to Access your location',
+              // },
+            );
+            if (granted === PermissionsAndroid.RESULTS.GRANTED) {
+              getOneTimeLocation();
+              subscribeLocation();
+            } else {
+              setLocationStatus('Permission Denied');
+            }
+          } else {
+            getOneTimeLocation();
+            subscribeLocation();
+          }
+        } catch (err) {}
+      }
+    };
+    requestLocationPermission();
+    return () => {
+      Geolocation.clearWatch(watchID);
+    };
+  }, [refresh]);
+
+  // useEffect(() => {
+  //   const fetchData = async () => {
+  //     try {
+  //       fetchCustomerPayment();
+  //       fetchCustomerBills();
+
+  //       if (selectedUser.customer.AccountType === 'Postpaid') {
+  //         const selectedUserPaymentsPostpaid = useAppSelector(
+  //           postpaidPaymentSelector,
+  //         );
+  //         setCustomerPostpaid(selectedUserPaymentsPostpaid);
+  //       }
+
+  //       if (selectedUser.customer.AccountType === 'Prepaid') {
+  //         const selectedUserPaymentsPrepaid = useAppSelector(
+  //           prepaidPaymentSelector,
+  //         );
+  //         setCustomerPrepaid(selectedUserPaymentsPrepaid);
+  //       }
+  //     } catch (error: any) {
+  //       navigation.navigate('Error404', {
+  //         errorId: '404',
+  //         message: error.message,
+  //       });
+  //     }
+  //   };
+  //   fetchData();
+  // }, [refresh]);
+
   const MenuHandler = () => {
     navigation.navigate('Pay Bills');
+  };
+
+  const allTransactionHandler = () => {
+    navigation.navigate('Payment History');
+  };
+
+  const refreshHandler = async () => {
+    setRefresh(true);
+    setTimeout(async () => {
+      fetchCustomerPayment();
+      setRefresh(false);
+    }, 2000);
   };
   return (
     <CustomStatusBar>
@@ -36,8 +192,7 @@ const Homepage: FC = (): JSX.Element => {
               <Text
                 style={{fontFamily: 'Roboto-Bold'}}
                 className="text-white font-bold">
-                {selectedUser.customer.Surname}{' '}
-                {selectedUser.customer.Firstname}
+                {selectedUser.user.name}
               </Text>
             </View>
 
@@ -45,40 +200,33 @@ const Homepage: FC = (): JSX.Element => {
               <Text
                 style={{fontFamily: 'Roboto-Regular'}}
                 className="text-zinc-300 font-normal">
-                Meter/Account Number
-              </Text>
-              {selectedUser.customer.AccountType === 'Postpaid' ? (
-                <Text
-                  style={{fontFamily: 'Roboto-Bold'}}
-                  className="text-white font-bold">
-                  {selectedUser.customer.AccountNo}
-                </Text>
-              ) : (
-                <Text
-                  style={{fontFamily: 'Roboto-Bold'}}
-                  className="text-white font-bold">
-                  {selectedUser.customer.MeterNo}
-                </Text>
-              )}
-            </View>
-
-            <View className="flex flex-col w-full space-y-1 items-start">
-              <Text
-                style={{fontFamily: 'Roboto-Regular'}}
-                className="text-zinc-300 font-normal">
-                Address
+                Email Address
               </Text>
               <Text
                 style={{fontFamily: 'Roboto-Bold'}}
                 className="text-white font-bold">
-                {selectedUser.customer.Address ?? selectedUser.customer.State}
+                {selectedUser.user.email}
+              </Text>
+            </View>
+
+            <View className="flex flex-col w-full space-y-1 items-start">
+              <Text
+                style={{fontFamily: 'Roboto-Regular'}}
+                className="text-zinc-300 font-normal">
+                Phone
+              </Text>
+              <Text
+                style={{fontFamily: 'Roboto-Bold'}}
+                className="text-white font-bold">
+                {selectedUser.user.phone}
               </Text>
             </View>
           </View>
         </ImageBackground>
       </View>
 
-      <View className="bg-slate-100 w-full px-6 py-3 h-60 flex flex-col items-center space-y-6">
+      {/* Quick Action */}
+      <View className="bg-slate-100 w-full px-6 py-3 h-72 flex flex-col items-center space-y-2">
         <Text
           style={{fontFamily: 'Roboto-Regular'}}
           className="text-blue self-start text-xl">
@@ -86,20 +234,203 @@ const Homepage: FC = (): JSX.Element => {
         </Text>
         <View className="h-56 w-full flex flex-col space-y-2 items-center">
           <Pressable onPress={MenuHandler}>
-            <View className="h-16 w-full flex flex-row items-center px-3 justify-between border border-slate-200 rounded-lg">
+            <View className="h-16 w-full flex flex-row items-center px-3 justify-between border border-slate-200 rounded-xl">
+              <View className="flex flex-row w-32 items-center space-x-4">
+                <Icons
+                  name={'payments'}
+                  size={hp(3)}
+                  color={'#034273'}
+                  style={''}
+                />
+                {selectedUser.user.email_verified_at === null ? (
+                  <Text className="text-xl text-black">Pay Bills</Text>
+                ) : (
+                  <Text className="">Buy Energy</Text>
+                )}
+              </View>
+
               <Icons
-                name={'payments'}
+                name={'caret-right'}
                 size={hp(3)}
                 color={'#034273'}
                 style={''}
               />
-              <Text>Pay Bills</Text>
             </View>
           </Pressable>
+
+          <View className="h-40 w-full items-center rounded-2xl">
+            <Swiper
+              autoplay={true}
+              autoplayTimeout={2.5}
+              removeClippedSubviews={false}
+              dotStyle={{
+                backgroundColor: '#FF9900',
+                width: 10,
+                height: 10,
+                borderRadius: 5,
+                marginHorizontal: 0,
+              }}
+              activeDotStyle={{
+                width: 10,
+                height: 10,
+                borderRadius: 5,
+                marginHorizontal: 0,
+                backgroundColor: 'white',
+              }}>
+              <Pressable
+                onPress={() => {
+                  Linking.openURL('https://www.ibedc.com/easy_metering');
+                }}>
+                <Image
+                  className="h-full w-full rounded-2xl"
+                  style={{resizeMode: 'contain'}}
+                  source={require('../assets/images/APPads1.png')}
+                />
+              </Pressable>
+
+              <Pressable
+                onPress={() => {
+                  Linking.openURL('https://www.ibedc.com/whistleblowing');
+                }}>
+                <Image
+                  className="h-full w-full rounded-2xl"
+                  style={{resizeMode: 'contain'}}
+                  source={require('../assets/images/APPads2.png')}
+                />
+              </Pressable>
+
+              <Pressable
+                onPress={() => {
+                  Linking.openURL('https://www.ibedc.com/health-safety');
+                }}>
+                <Image
+                  className="h-full w-full rounded-2xl"
+                  style={{resizeMode: 'contain'}}
+                  source={require('../assets/images/APPads3.png')}
+                />
+              </Pressable>
+            </Swiper>
+          </View>
         </View>
+      </View>
+
+      {/* Payment History */}
+      <View className="bg-slate-200 w-full px-6 py-3 h-64 flex flex-col items-center space-y-3">
+        <ScrollView
+          refreshControl={
+            <RefreshControl refreshing={refresh} onRefresh={refreshHandler} />
+          }>
+          {/* Recent Payment Header */}
+          <View className="flex flex-row w-full items-center justify-between">
+            <Text
+              className="text-xl text-black"
+              style={{fontFamily: 'Roboto-Regular'}}>
+              Recent Payments
+            </Text>
+
+            <Pressable
+              onPress={allTransactionHandler}
+              className="flex flex-row items-center w-32 space-x-3">
+              <Text
+                style={{fontFamily: 'Roboto-Regular'}}
+                className="text-gray underline">
+                All Transactions
+              </Text>
+              <Icons
+                name={'arrowright'}
+                size={hp(2)}
+                color={'#034273'}
+                style={''}
+              />
+            </Pressable>
+          </View>
+          {/* Main History */}
+          <View style={styles.recharge_container}>
+            <View>
+              {selectedUser.user.email_verified_at === null ? (
+                customerPostpaid?.length === 0 ? (
+                  <NothingPaid />
+                ) : (
+                  customerPostpaid?.slice(0, 7)?.map((payment, index) => (
+                    <View key={payment['AccountNo']} style={styles.recharge}>
+                      <View style={styles.word_amount}>
+                        <Text style={styles.amount_black}>Amount Paid </Text>
+                        <Text style={styles.amount_blue}>
+                          ₦{new Intl.NumberFormat().format(payment['Payments'])}
+                        </Text>
+                      </View>
+                      <View>
+                        <Text style={styles.date_recharged}>
+                          Date: {payment['PayDate'].split('.')[0]}
+                        </Text>
+                      </View>
+                    </View>
+                  ))
+                )
+              ) : customerPrepaid?.length === 0 ? (
+                <NothingPaid />
+              ) : (
+                customerPrepaid?.slice(0, 7)?.map(transaction => (
+                  <View
+                    key={transaction['TransactionNo']}
+                    style={styles.recharge}>
+                    <View style={styles.word_amount}>
+                      <Text style={styles.amount_black}>Recharged </Text>
+                      <Text style={styles.amount_blue}>
+                        ₦{new Intl.NumberFormat().format(transaction['Amount'])}
+                      </Text>
+                    </View>
+                    <View>
+                      <Text style={styles.date_recharged}>
+                        Date:{' '}
+                        {transaction['TransactionDateTime'].split('.')[0] ??
+                          'null'}
+                      </Text>
+                    </View>
+                  </View>
+                ))
+              )}
+            </View>
+          </View>
+        </ScrollView>
       </View>
     </CustomStatusBar>
   );
 };
 
 export default Homepage;
+
+const styles = StyleSheet.create({
+  recharge_container: {
+    marginVertical: windowHeight * 0.005,
+    marginHorizontal: windowWidth * 0.05,
+  },
+
+  recharge: {
+    flexDirection: 'column',
+    // justifyContent: 'space-around',
+    alignItems: 'flex-start',
+    marginVertical: windowHeight * 0.01,
+    marginHorizontal: windowWidth * 0.035,
+    justifyContent: 'center',
+  },
+
+  word_amount: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: windowHeight * 0.005,
+  },
+
+  amount_black: {
+    color: 'black',
+    fontFamily: 'Roboto',
+  },
+
+  amount_blue: {
+    color: '#034273',
+  },
+
+  date_recharged: {
+    color: '#9DA8B6',
+  },
+});

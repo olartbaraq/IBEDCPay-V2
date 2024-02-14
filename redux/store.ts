@@ -1,7 +1,7 @@
 import {configureStore} from '@reduxjs/toolkit';
 import userReducer from '../reduxfeatures/userSlice';
 import postpaidPaymentReducer from '../reduxfeatures/postpaidPaymentSlice';
-import prepaidPaymentReducer from '../reduxfeatures/postpaidPaymentSlice';
+import prepaidPaymentReducer from '../reduxfeatures/prepaidPaymentSlice';
 import billReducer from '../reduxfeatures/billSlice';
 export const Store = configureStore({
   reducer: {

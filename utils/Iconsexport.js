@@ -3,6 +3,7 @@ import IoniconsIcons from 'react-native-vector-icons/Ionicons';
 import FontAwesomeIcons from 'react-native-vector-icons/FontAwesome5';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import AntDesignIcons from 'react-native-vector-icons/AntDesign';
 
 const Icons = ({name, size, color, style}) => {
   switch (name) {
@@ -26,6 +27,11 @@ const Icons = ({name, size, color, style}) => {
         />
       );
       break;
+    case 'mail':
+      return (
+        <IoniconsIcons name="mail" size={size} color={color} style={style} />
+      );
+      break;
     case 'notifications':
       return (
         <IoniconsIcons
@@ -46,6 +52,17 @@ const Icons = ({name, size, color, style}) => {
         />
       );
       break;
+    case 'caret-right':
+      return (
+        <FontAwesomeIcons
+          name="caret-right"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
+
     case 'chevron-down':
       return (
         <FontAwesomeIcons
@@ -56,6 +73,18 @@ const Icons = ({name, size, color, style}) => {
         />
       );
       break;
+
+    case 'phone':
+      return (
+        <FontAwesomeIcons
+          name="phone"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
+
     case 'home-circle-outline':
       return (
         <MaterialCommunityIcons
@@ -95,6 +124,17 @@ const Icons = ({name, size, color, style}) => {
       );
       break;
 
+    case 'password':
+      return (
+        <MaterialCommunityIcons
+          name="form-textbox-password"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
+
     case 'help':
       return (
         <FeatherIcons
@@ -115,6 +155,16 @@ const Icons = ({name, size, color, style}) => {
       return (
         <MaterialIcons
           name="payments"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
+    case 'arrowright':
+      return (
+        <AntDesignIcons
+          name="arrowright"
           size={size}
           color={color}
           style={style}

@@ -1,41 +1,57 @@
+export type VerificationParams = {
+  email: string;
+};
+
 export type SignInParams = {
-  meter_no: string;
-  account_type: string;
+  email: string;
+  password: string;
+};
+
+export type SignUpParams = {
+  name: string;
+  email: string;
+  phone: string;
+  password: string;
+};
+
+export type VerifyParams = {
+  email: string;
+  pin: string;
 };
 
 export type User = {
-  customer: {
-    Surname: string;
-    AccountType: string;
-    FAccountNo: string;
-    AccountNo: string;
-    DSS_ID: string;
-    MeterNo: string;
-    Mobile: string;
-    Email: string;
-    Firstname: string;
-    Address: string;
-    State: string;
+  user: {
+    id: number;
+    name: string;
+    email: string;
+    phone: string;
+    user_code: string;
+    email_verified_at: string;
   };
-  authorization: string;
+  token: string;
+  wallet: {
+    id: number;
+    user_id: string;
+    wallet_amount: string;
+  };
 };
 
 export type UserResponse = {
-  data: {
-    customer: {
-      Surname: string;
-      AccountType: string;
-      FAccountNo: string;
-      AccountNo: string;
-      DSS_ID: string;
-      MeterNo: string;
-      Mobile: string;
-      Email: string;
-      Firstname: string;
-      Address: string;
-      State: string;
+  payload: {
+    user: {
+      id: number;
+      name: string;
+      email: string;
+      phone: string;
+      user_code: string;
+      email_verified_at: string;
     };
-    authorization: string;
+    wallet: {
+      id: number;
+      user_id: string;
+      wallet_amount: string;
+    };
+    token: string;
   };
   message: string;
 };
@@ -49,24 +65,24 @@ export type CustomerPaymentPrepaid = {
   AccountNo: string;
   TransactionType: string;
   Units: string;
-  Amount: string;
+  Amount: number;
   CostOfUnits: string;
   VAT: string;
   Token: string;
   TokenType: string;
   Reasons: string;
   TransactionComplete: string;
-  status: string;
-  status1: string;
+  Status: string;
+  Status1: string;
   BUID: string;
-  transref: string;
+  Transref: string;
 };
 
 export type CustomerPaymentPostpaid = {
   PaymentID: string;
   BillID: string;
   PaymentTransactionId: string;
-  receiptnumber: string;
+  Receiptnumber: string;
   PaymentSource: string;
   MeterNo: string;
   AccountNo: string;
@@ -75,7 +91,7 @@ export type CustomerPaymentPostpaid = {
   PayYear: string;
   OperatorID: string;
   TotalDue: string;
-  Payments: string;
+  Payments: number;
   Balance: string;
   Processed: string;
   ProcessedDate: string;
@@ -84,7 +100,7 @@ export type CustomerPaymentPostpaid = {
   ReconciledBy: string;
   ReversedBy: string;
   BatchUniqueID: string;
-  rowguid: string;
+  Rowguid: string;
   DateEngtered: string;
   CustomerID: string;
 };

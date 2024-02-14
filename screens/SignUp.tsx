@@ -1,0 +1,310 @@
+import {
+  Alert,
+  StyleSheet,
+  Text,
+  View,
+  ScrollView,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  TouchableOpacity,
+  Image,
+} from 'react-native';
+import React, {FC} from 'react';
+import {ParamListBase, useNavigation} from '@react-navigation/native';
+import {StackNavigationProp} from '@react-navigation/stack';
+import {zodResolver} from '@hookform/resolvers/zod';
+import {
+  Controller,
+  FormProvider,
+  SubmitErrorHandler,
+  SubmitHandler,
+  useForm,
+} from 'react-hook-form';
+import {Toast} from 'toastify-react-native';
+import {signup_url, app_secret, app_token} from '@env';
+import {TextInput} from '../components/CustomTextInput';
+import {SignUpFormSchema, signUpFormSchema} from '../utils/signup_form_schema';
+import {getReadableValidationErrorMessage} from '../utils/myzod';
+import Icons from '../utils/Iconsexport';
+import {hp, wp} from '../utils/globalVariables';
+import CustomStatusBar from '../components/Statusbar';
+import {SignUpParams} from '../types/typings';
+import axios from 'axios';
+
+const SignUp: FC = (): React.JSX.Element => {
+  const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
+
+  const [eyeopen, setEyeOpen] = React.useState<boolean>(true);
+  const [signUpText, setSignUpText] = React.useState<string>('Sign Up');
+  const [disabled, setDisabled] = React.useState<boolean>(false);
+
+  const togglePasswordVisibility = () => {
+    setEyeOpen(prevValue => !prevValue);
+  };
+
+  const GotoSignIn = () => {
+    navigation.navigate('Sign In');
+  };
+
+  const methods = useForm<SignUpFormSchema>({
+    resolver: zodResolver(signUpFormSchema),
+    defaultValues: {
+      name: '',
+      email: '',
+      phone: '',
+      password: '',
+    },
+    mode: 'onBlur',
+  });
+
+  const onSubmit: SubmitHandler<SignUpFormSchema> = async data => {
+    setSignUpText('Creating Account...');
+    setDisabled(true);
+
+    const body: SignUpParams = {
+      name: data.name,
+      email: data.email,
+      phone: data.phone,
+      password: data.password,
+    };
+
+    const headers = {
+      Accept: 'application/json',
+      appsecret: app_secret,
+      apptoken: app_token,
+    };
+
+    //console.log(body);
+
+    try {
+      const registerResponse = await axios.post(signup_url, body, {
+        headers: headers,
+      });
+
+      const email: string = registerResponse.data.payload.payload.email;
+
+      if (registerResponse.status === 200) {
+        Toast.success('Registration Successful');
+        navigation.navigate('Verification', {email});
+      }
+    } catch (error: any) {
+      const errorBody = error.response.data;
+
+      //console.log(JSON.stringify(errorBody));
+      if (errorBody.payload.email !== undefined) {
+        Toast.error(`${errorBody.payload.email}`, 'top');
+      } else {
+        return;
+      }
+
+      if (errorBody.payload.phone !== undefined) {
+        Toast.error(`${errorBody.payload.phone}`, 'top');
+      } else {
+        return;
+      }
+    } finally {
+      setSignUpText('Sign Up');
+      setDisabled(false);
+    }
+  };
+
+  const onError: SubmitErrorHandler<SignUpFormSchema> = errors => {
+    //console.log(JSON.stringify(errors));
+    //Alert.alert('Warning', getReadableValidationErrorMessage(errors));
+  };
+
+  return (
+    <CustomStatusBar>
+      <ScrollView className="" contentContainerStyle={{alignItems: 'center'}}>
+        <View className="space-y-12 items-center w-full">
+          {/* Header Component */}
+          <View className="w-full p-4 items-center bg-blue">
+            <Image
+              source={require('../assets/images/white_logo.png')}
+              className="w-24 h-10 self-center"
+            />
+          </View>
+          {/* Create account test */}
+          <Text className="text-5xl px-5 self-start text-black font-bold">
+            Create your Account
+          </Text>
+
+          {/* Email and Password and others input field */}
+          <View className="flex flex-col space-y-10 items-center w-full px-5">
+            <FormProvider {...methods}>
+              <Controller
+                control={methods.control}
+                name="name"
+                render={({
+                  field: {onChange, onBlur, value},
+                  fieldState: {error},
+                }) => {
+                  return (
+                    <View className="w-full relative">
+                      <TextInput
+                        label="Name"
+                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl "
+                        onBlur={onBlur}
+                        placeholder="Abolade Nnamdi"
+                        value={value}
+                        onChangeText={onChange}
+                        errorMessage={error?.message}
+                      />
+                      <Icons
+                        name={'edit-name'}
+                        size={hp(3)}
+                        color={'#FF8000'}
+                        style={{
+                          position: 'absolute',
+                          top: hp(4.5),
+                          left: wp(2),
+                        }}
+                      />
+                    </View>
+                  );
+                }}
+              />
+
+              <Controller
+                control={methods.control}
+                name="email"
+                render={({
+                  field: {onChange, onBlur, value},
+                  fieldState: {error},
+                }) => {
+                  return (
+                    <View className="w-full relative">
+                      <TextInput
+                        label="Email"
+                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl"
+                        onBlur={onBlur}
+                        placeholder="emeka@example.com"
+                        value={value}
+                        onChangeText={onChange}
+                        errorMessage={error?.message}
+                      />
+                      <Icons
+                        name={'mail'}
+                        size={hp(3)}
+                        color={'#FF8000'}
+                        style={{
+                          position: 'absolute',
+                          top: hp(4.5),
+                          left: wp(2),
+                        }}
+                      />
+                    </View>
+                  );
+                }}
+              />
+
+              <Controller
+                control={methods.control}
+                name="password"
+                render={({
+                  field: {onChange, onBlur, value},
+                  fieldState: {error},
+                }) => {
+                  return (
+                    <View className="w-full relative">
+                      <TextInput
+                        label="Password"
+                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl"
+                        onBlur={onBlur}
+                        placeholder="***************"
+                        secureTextEntry={eyeopen}
+                        value={value}
+                        onChangeText={onChange}
+                        errorMessage={error?.message}
+                      />
+                      <Icons
+                        name={'password'}
+                        size={hp(3)}
+                        color={'#FF8000'}
+                        style={{
+                          position: 'absolute',
+                          top: hp(4.5),
+                          left: wp(2),
+                        }}
+                      />
+                      <Pressable
+                        onPress={togglePasswordVisibility}
+                        style={{
+                          position: 'absolute',
+                          top: hp(4.5),
+                          left: wp(80),
+                        }}>
+                        <Icons
+                          name={eyeopen ? 'eye-off' : 'eye'}
+                          size={hp(3)}
+                          color={'#FF8000'}
+                          style={''}
+                        />
+                      </Pressable>
+                    </View>
+                  );
+                }}
+              />
+
+              <Controller
+                control={methods.control}
+                name="phone"
+                render={({
+                  field: {onChange, onBlur, value},
+                  fieldState: {error},
+                }) => {
+                  return (
+                    <View className="w-full relative">
+                      <TextInput
+                        label="Phone Number"
+                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl"
+                        onBlur={onBlur}
+                        placeholder="08012345678"
+                        keyboardType="decimal-pad"
+                        value={value}
+                        onChangeText={val => onChange(val.toString())}
+                        errorMessage={error?.message}
+                      />
+                      <Icons
+                        name={'phone'}
+                        size={hp(3)}
+                        color={'#FF8000'}
+                        style={{
+                          position: 'absolute',
+                          top: hp(4.5),
+                          left: wp(2),
+                        }}
+                      />
+                    </View>
+                  );
+                }}
+              />
+
+              <TouchableOpacity
+                onPress={methods.handleSubmit(onSubmit, onError)}
+                className={`${
+                  disabled ? 'bg-gray' : 'bg-orange'
+                } h-14 w-full border-none rounded-3xl justify-center items-center`}
+                disabled={disabled}>
+                <Text className="text-white text-xl">{signUpText}</Text>
+              </TouchableOpacity>
+            </FormProvider>
+          </View>
+
+          {/* Already have an account  */}
+          <View className="flex mb-28 flex-row items-center space-x-2">
+            <Text className="text-lg text-gray font-normal">
+              Already have an account?
+            </Text>
+            <Pressable onPress={GotoSignIn}>
+              <Text className="text-orange text-medium text-xl">Sign In</Text>
+            </Pressable>
+          </View>
+        </View>
+      </ScrollView>
+    </CustomStatusBar>
+  );
+};
+
+export default SignUp;

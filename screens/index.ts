@@ -8,6 +8,8 @@ import History from './History';
 import Ordersummary from './Ordersummary';
 import Help from './Help';
 import Error404 from './Error404';
+import SignUp from './SignUp';
+import Verification from './Verification';
 export {
   OnboardingAll,
   SignIn,
@@ -18,5 +20,7 @@ export {
   History,
   Ordersummary,
   Help,
+  SignUp,
+  Verification,
   Error404,
 };

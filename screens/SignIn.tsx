@@ -1,60 +1,80 @@
 import React, {FC, useEffect, useState} from 'react';
-import {Text, View, Image, TouchableOpacity} from 'react-native';
-import {useForm, Controller, FormProvider} from 'react-hook-form';
+import {
+  Text,
+  View,
+  Image,
+  TouchableOpacity,
+  Alert,
+  ScrollView,
+  Pressable,
+  Platform,
+} from 'react-native';
+import {
+  Controller,
+  FormProvider,
+  SubmitErrorHandler,
+  SubmitHandler,
+  useForm,
+} from 'react-hook-form';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {SignInFormSchema, signInFormSchema} from '../utils/signup_form_schema';
 import {getReadableValidationErrorMessage} from '../utils/myzod';
 import Icons from '../utils/Iconsexport';
 import CustomStatusBar from '../components/Statusbar';
 import {TextInput} from '../components/CustomTextInput';
-import {
-  Toast,
-  ALERT_TYPE,
-  AlertNotificationRoot,
-} from 'react-native-alert-notification';
 import {hp, wp} from '../utils/globalVariables';
 import SelectDropdown from 'react-native-select-dropdown';
 import {app_secret, app_token, auth_url} from '@env';
 import axios from 'axios';
 import {SignInParams, User, UserResponse} from '../types/typings';
-import {useAppDispatch, useAppSelector} from '../redux/storehook';
-import {updateUser, userSelector} from '../reduxfeatures/userSlice';
+import {useAppDispatch} from '../redux/storehook';
+import {updateUser} from '../reduxfeatures/userSlice';
 import {ParamListBase, useNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
+import {Toast} from 'toastify-react-native';
 
-const SignIn: FC = (): JSX.Element => {
+const SignIn: FC = (): React.JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
   const dispatch = useAppDispatch();
+
+  const [eyeopen, setEyeOpen] = React.useState<boolean>(true);
   const [disabled, setDisabled] = useState<boolean>(false);
   const [buttonText, setButtonText] = useState<string>('Sign In');
+
+  const togglePasswordVisibility = () => {
+    setEyeOpen(prevValue => !prevValue);
+  };
+
+  const GotoSignUp = () => {
+    navigation.navigate('SignUp');
+  };
+
+  const GotoForgotPassword = () => {
+    navigation.navigate('ForgotPassword');
+  };
 
   const methods = useForm<SignInFormSchema>({
     resolver: zodResolver(signInFormSchema),
     defaultValues: {
-      accountNumber: '',
-      accountType: 'Prepaid',
+      email: '',
+      password: '',
     },
     mode: 'onBlur',
   });
 
-  const {control, setValue, watch, handleSubmit} = methods;
-
-  const accountType = watch('accountType', 'Prepaid');
-  const accountNumber = watch('accountNumber', '');
-
-  const onSubmit = async (data: SignInFormSchema) => {
+  const onSubmit: SubmitHandler<SignInFormSchema> = async data => {
     setButtonText('Signing In...');
     setDisabled(true);
 
     const body: SignInParams = {
-      meter_no: data.accountNumber,
-      account_type: data.accountType,
+      email: data.email,
+      password: data.password,
     };
 
     const headers = {
       Accept: 'application/json',
-      'app-secret': app_secret,
-      'app-token': app_token,
+      appsecret: app_secret,
+      apptoken: app_token,
     };
 
     try {
@@ -62,163 +82,63 @@ const SignIn: FC = (): JSX.Element => {
         headers: headers,
       });
 
-      if (response.data.data.Authorization) {
+      if (response.status === 200) {
         const data: UserResponse = response.data;
-        const user: User = data.data;
+        const user: User = data.payload;
         dispatch(updateUser(user));
+        Toast.success('Login Successful');
         navigation.navigate('Bottomtab');
         methods.reset();
-      } else {
-        Toast.show({
-          type: ALERT_TYPE.WARNING,
-          title: 'Warning',
-          textBody: 'Uh oh! Something went wrong.',
-        });
-        setButtonText('Sign In');
-        setDisabled(false);
       }
     } catch (error: any) {
       const errorBody = error.response.data;
-      Toast.show({
-        type: ALERT_TYPE.WARNING,
-        title: 'Warning',
-        textBody: `${errorBody.message}`,
-      });
+      Toast.error(`${errorBody.payload}`, 'top');
+    } finally {
       setButtonText('Sign In');
       setDisabled(false);
     }
   };
 
-  const onError = (errors: any) => {
-    //console.log(errors);
-    Toast.show({
-      type: ALERT_TYPE.DANGER,
-      title: 'Error',
-      textBody: `${getReadableValidationErrorMessage(errors)}`,
-    });
+  const onError: SubmitErrorHandler<SignInFormSchema> = errors => {
+    // console.log(JSON.stringify(errors));
+    // Alert.alert('Warning', getReadableValidationErrorMessage(errors));
   };
-
-  useEffect(() => {
-    if (accountType === 'Postpaid') {
-      const formattedAccountNumber = accountNumber.replace(/[^a-zA-Z0-9]/g, '');
-      if (formattedAccountNumber.length >= 2) {
-        setValue(
-          'accountNumber',
-          formattedAccountNumber.replace(
-            /(\d{2})(\d{2})(\d{2})(\d{4})(\d{2})/,
-            '$1/$2/$3/$4-$5',
-          ),
-        );
-      } else {
-        setValue('accountNumber', formattedAccountNumber);
-      }
-    } else if (accountType === 'Prepaid') {
-      setValue('accountNumber', accountNumber);
-    } else {
-      setValue('accountNumber', '');
-    }
-  }, [accountType, accountNumber, setValue]);
-
-  const accounttypes = ['Postpaid', 'Prepaid'];
 
   return (
     <CustomStatusBar>
-      <AlertNotificationRoot theme={'dark'}>
-        <View className="w-full p-4 items-center bg-blue">
-          <Image
-            source={require('../assets/images/white_logo.png')}
-            className="w-24 h-10 self-center"
-          />
-        </View>
+      <ScrollView className="" contentContainerStyle={{alignItems: 'center'}}>
+        <View className="space-y-12 items-center w-full">
+          {/* Header Component */}
+          <View className="w-full p-4 items-center bg-blue">
+            <Image
+              source={require('../assets/images/white_logo.png')}
+              className="w-24 h-10 self-center"
+            />
+          </View>
 
-        <View className="w-full mt-14 justify-center items-center">
-          <View className="w-full p-4 items-center flex flex-col space-y-6">
-            <View className="w-full items-center flex flex-col space-y-1">
-              <Text
-                style={{fontFamily: 'Roboto-Bold'}}
-                className="text-2xl text-blue font-bold">
-                Welcome
-              </Text>
-              <Text
-                style={{fontFamily: 'Roboto-Regular'}}
-                className="text-lg text-blue font-normal">
-                Enter your details to sign in
-              </Text>
+          <View className="w-full justify-center items-center">
+            <View className="w-full p-4 items-center flex flex-col space-y-6">
+              <View className="w-full items-center flex flex-col space-y-1">
+                <Text
+                  style={{fontFamily: 'Roboto-Bold'}}
+                  className="text-2xl text-blue font-bold">
+                  Welcome
+                </Text>
+                <Text
+                  style={{fontFamily: 'Roboto-Regular'}}
+                  className="text-lg text-blue font-normal">
+                  Enter your details to sign in
+                </Text>
+              </View>
             </View>
           </View>
 
-          <View className="flex p-4 flex-col space-y-12 items-center w-full">
+          {/* Email and Password and others input field */}
+          <View className="flex flex-col p-5 space-y-10 items-center w-full">
             <FormProvider {...methods}>
               <Controller
                 control={methods.control}
-                name="accountType"
-                render={({
-                  field: {onChange, onBlur, value},
-                  fieldState: {error},
-                }) => {
-                  return (
-                    <View className="gap-y-3">
-                      <Text className="self-start">Account Type</Text>
-                      <View className="w-full relative mb-6">
-                        <SelectDropdown
-                          data={accounttypes}
-                          onSelect={selectedItem => {
-                            onChange(selectedItem);
-                          }}
-                          buttonTextAfterSelection={selectedItem => {
-                            // text represented after item is selected
-                            // if data array is an array of objects then return selectedItem.property to render after item is selected
-                            return selectedItem;
-                          }}
-                          rowTextForSelection={item => {
-                            // text represented for each item in dropdown
-                            // if data array is an array of objects then return item.property to represent item in dropdown
-                            return item;
-                          }}
-                          defaultButtonText="Select Account Type"
-                          onBlur={onBlur}
-                          renderDropdownIcon={() => (
-                            <Icons
-                              name={'chevron-down'}
-                              size={hp(2)}
-                              color={'#034273'}
-                              style={''}
-                            />
-                          )}
-                          dropdownIconPosition="right"
-                          dropdownStyle={{borderColor: '#034273'}}
-                          buttonStyle={{
-                            backgroundColor: 'white',
-                            borderWidth: hp(0.1),
-                            borderColor: '#034273',
-                            borderRadius: hp(0.8),
-                            width: '100%',
-                          }}
-                          buttonTextStyle={{
-                            fontFamily: 'Roboto-Regular',
-                            textAlign: 'left',
-                            marginLeft: wp(10),
-                          }}
-                        />
-                        <Icons
-                          name={'edit-name'}
-                          size={hp(3)}
-                          color={'#FF8000'}
-                          style={{
-                            position: 'absolute',
-                            top: hp(1.5),
-                            left: wp(2),
-                          }}
-                        />
-                      </View>
-                    </View>
-                  );
-                }}
-              />
-
-              <Controller
-                control={methods.control}
-                name="accountNumber"
+                name="email"
                 render={({
                   field: {onChange, onBlur, value},
                   fieldState: {error},
@@ -226,22 +146,23 @@ const SignIn: FC = (): JSX.Element => {
                   return (
                     <View className="w-full relative">
                       <TextInput
-                        label="Account Number"
-                        className="border-blue border rounded-xl h-14 px-12 mb-5 text-xl"
+                        label="Email"
+                        className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl`}
                         onBlur={onBlur}
-                        placeholder="1234567890"
+                        placeholder="emeka@example.com"
                         value={value}
                         onChangeText={onChange}
                         errorMessage={error?.message}
-                        keyboardType="numeric"
+                        autoComplete="email"
+                        importantForAutofill="yes"
                       />
                       <Icons
-                        name={'edit-name'}
+                        name={'mail'}
                         size={hp(3)}
                         color={'#FF8000'}
                         style={{
                           position: 'absolute',
-                          top: hp(4.5),
+                          top: Platform.OS === 'android' ? hp(5) : hp(4.5),
                           left: wp(2),
                         }}
                       />
@@ -249,17 +170,84 @@ const SignIn: FC = (): JSX.Element => {
                   );
                 }}
               />
+
+              <Controller
+                control={methods.control}
+                name="password"
+                render={({
+                  field: {onChange, onBlur, value},
+                  fieldState: {error},
+                }) => {
+                  return (
+                    <View className="w-full relative">
+                      <TextInput
+                        label="Password"
+                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl"
+                        onBlur={onBlur}
+                        placeholder="***************"
+                        secureTextEntry={eyeopen}
+                        value={value}
+                        onChangeText={onChange}
+                        importantForAutofill="yes"
+                        errorMessage={error?.message}
+                      />
+                      <Icons
+                        name={'password'}
+                        size={hp(3)}
+                        color={'#FF8000'}
+                        style={{
+                          position: 'absolute',
+                          top: Platform.OS === 'android' ? hp(4.3) : hp(4),
+                          left: wp(2),
+                        }}
+                      />
+                      <Pressable
+                        onPress={togglePasswordVisibility}
+                        style={{
+                          position: 'absolute',
+                          top: Platform.OS === 'android' ? hp(4.5) : hp(4),
+                          left: wp(80),
+                        }}>
+                        <Icons
+                          name={eyeopen ? 'eye-off' : 'eye'}
+                          size={hp(3)}
+                          color={'#FF8000'}
+                          style={''}
+                        />
+                      </Pressable>
+                    </View>
+                  );
+                }}
+              />
               <TouchableOpacity
-                disabled={disabled}
-                style={{backgroundColor: disabled ? '#999999' : '#FF8000'}}
                 onPress={methods.handleSubmit(onSubmit, onError)}
-                className="bg-orange mt-5 h-14 w-full border-none rounded-3xl justify-center items-center ">
+                className={`${
+                  disabled ? 'bg-gray' : 'bg-orange'
+                } h-14 w-full border-none rounded-3xl justify-center items-center`}
+                disabled={disabled}>
                 <Text className="text-white text-xl">{buttonText}</Text>
               </TouchableOpacity>
             </FormProvider>
           </View>
+
+          {/* forgot password link */}
+          <Pressable
+            onPress={GotoForgotPassword}
+            className="w-full items-center justify-center">
+            <Text className="text-xl font-bold">Forgot password?</Text>
+          </Pressable>
+
+          {/* Already have an account  */}
+          <View className="flex mb-28 flex-row items-center space-x-2">
+            <Text className="text-lg text-gray font-normal">
+              Don't have an account?
+            </Text>
+            <Pressable onPress={GotoSignUp}>
+              <Text className="text-orange text-medium text-xl">Sign Up</Text>
+            </Pressable>
+          </View>
         </View>
-      </AlertNotificationRoot>
+      </ScrollView>
     </CustomStatusBar>
   );
 };

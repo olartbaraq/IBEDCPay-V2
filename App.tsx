@@ -1,11 +1,11 @@
 import React from 'react';
 // import type {PropsWithChildren} from 'react';
-import {StatusBar, Text, View} from 'react-native';
+import {View} from 'react-native';
 import {Provider} from 'react-redux';
 import {Store} from './redux/store';
 import RootStack from './navigations/RootStack';
 import colors from 'tailwindcss/colors';
-
+import ToastManager, {Toast} from 'toastify-react-native';
 // type SectionProps = PropsWithChildren<{
 //   title: string;
 // }>;
@@ -16,6 +16,7 @@ function App(): React.JSX.Element {
     <Provider store={Store}>
       <View className="flex-1">
         <RootStack />
+        <ToastManager />
       </View>
     </Provider>
   );

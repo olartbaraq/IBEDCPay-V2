@@ -3,20 +3,20 @@ import {RootState} from '../redux/store';
 import {User} from '../types/typings';
 
 const initialState: User = {
-  customer: {
-    Surname: '',
-    AccountType: '',
-    FAccountNo: '',
-    AccountNo: '',
-    DSS_ID: '',
-    MeterNo: '',
-    Mobile: '',
-    Email: '',
-    Firstname: '',
-    Address: '',
-    State: '',
+  user: {
+    id: 0,
+    name: '',
+    email: '',
+    phone: '',
+    user_code: '',
+    email_verified_at: '',
   },
-  authorization: '',
+  token: '',
+  wallet: {
+    id: 0,
+    user_id: '',
+    wallet_amount: '',
+  },
 };
 
 export const userSlice = createSlice({
@@ -24,8 +24,9 @@ export const userSlice = createSlice({
   initialState,
   reducers: {
     updateUser: (state: any, action: PayloadAction<User>) => {
-      state.customer = action.payload.customer;
-      state.authorization = action.payload.authorization;
+      state.user = action.payload.user;
+      state.token = action.payload.token;
+      state.wallet = action.payload.wallet;
     },
     resetUser: (state: any, action: PayloadAction<User>) => {
       initialState;

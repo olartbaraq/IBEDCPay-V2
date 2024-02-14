@@ -2,7 +2,6 @@ import axios from 'axios';
 import {app_secret, app_token} from '@env';
 import {useAppDispatch, useAppSelector} from '../redux/storehook';
 import {userSelector} from '../reduxfeatures/userSlice';
-import {ToastAndroid} from 'react-native';
 import {
   BillData,
   CustomerPaymentPostpaid,
