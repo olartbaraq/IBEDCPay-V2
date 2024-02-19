@@ -3,7 +3,8 @@ import Icons from '../utils/Iconsexport';
 import {createMaterialBottomTabNavigator} from '@react-navigation/material-bottom-tabs';
 import {hp, wp} from '../utils/globalVariables';
 import {useTheme} from 'react-native-paper';
-import {Homepage, Account, Ordersummary, History, Help} from '../screens';
+import {Homepage, Wallet, Ordersummary, History, More} from '../screens';
+import Leftdrawer from './Leftdrawer';
 
 const Tab = createMaterialBottomTabNavigator();
 
@@ -28,11 +29,11 @@ const BottomTab: FC = (): JSX.Element => {
             } else if (route.name === 'Pay Bills') {
               iconName = 'money-bill';
               color = focused ? '#FB6A0F' : '#034273';
-            } else if (route.name === 'Account') {
-              iconName = 'account-circle';
+            } else if (route.name === 'Wallet') {
+              iconName = 'wallet';
               color = focused ? '#FB6A0F' : '#034273';
-            } else if (route.name === 'Help') {
-              iconName = 'help';
+            } else if (route.name === 'More') {
+              iconName = 'more';
               color = focused ? '#FB6A0F' : '#034273';
             }
             return (
@@ -40,7 +41,7 @@ const BottomTab: FC = (): JSX.Element => {
             );
           },
         })}
-        initialRouteName="Homepage"
+        initialRouteName="Left Drawer"
         activeColor="#FB6A0F"
         inactiveColor="#034273"
         barStyle={{
@@ -72,17 +73,17 @@ const BottomTab: FC = (): JSX.Element => {
           }}
         />
         <Tab.Screen
-          name="Account"
-          component={Account}
+          name="Wallet"
+          component={Wallet}
           options={{
-            tabBarLabel: 'Account',
+            tabBarLabel: 'Money Box',
           }}
         />
         <Tab.Screen
-          name="Help"
-          component={Help}
+          name="More"
+          component={More}
           options={{
-            tabBarLabel: 'Help',
+            tabBarLabel: 'More',
           }}
         />
       </Tab.Navigator>

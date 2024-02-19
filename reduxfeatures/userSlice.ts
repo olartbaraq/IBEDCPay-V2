@@ -10,6 +10,7 @@ const initialState: User = {
     phone: '',
     user_code: '',
     email_verified_at: '',
+    meter_no_primary: '',
   },
   token: '',
   wallet: {
@@ -17,16 +18,18 @@ const initialState: User = {
     user_id: '',
     wallet_amount: '',
   },
+  location: {
+    latitude: '',
+    longitude: '',
+  },
 };
 
 export const userSlice = createSlice({
   name: 'USER_DETAILS',
   initialState,
   reducers: {
-    updateUser: (state: any, action: PayloadAction<User>) => {
-      state.user = action.payload.user;
-      state.token = action.payload.token;
-      state.wallet = action.payload.wallet;
+    updateUser: (state: any, action: PayloadAction<Partial<User>>) => {
+      Object.assign(state, action.payload);
     },
     resetUser: (state: any, action: PayloadAction<User>) => {
       initialState;

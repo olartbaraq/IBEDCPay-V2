@@ -1,14 +1,14 @@
 import {StyleSheet, Text, View} from 'react-native';
 import React, {FC} from 'react';
 
-const Help: FC = (): JSX.Element => {
+const Wallet: FC = (): JSX.Element => {
   return (
     <View>
-      <Text>Help</Text>
+      <Text>Wallet</Text>
     </View>
   );
 };
 
-export default Help;
+export default Wallet;
 
 const styles = StyleSheet.create({});

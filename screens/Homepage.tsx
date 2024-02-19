@@ -25,7 +25,7 @@ import {StackNavigationProp} from '@react-navigation/stack';
 import {hp, windowHeight, windowWidth} from '../utils/globalVariables';
 import Swiper from 'react-native-swiper';
 import Geolocation from '@react-native-community/geolocation';
-import {app_secret, app_token, get_customer_details, log_out_url} from '@env';
+import {app_secret, app_token, get_customer_details} from '@env';
 import axios from 'axios';
 import NothingPaid from '../components/NothingPaid';
 import {
@@ -33,10 +33,13 @@ import {
   CustomerPaymentPrepaid,
 } from '../types/typings';
 import EncryptedStorage from 'react-native-encrypted-storage';
+import {useAppDispatch} from '../redux/storehook';
+import {updateUser} from '../reduxfeatures/userSlice';
 
 const Homepage: FC = (): JSX.Element => {
   const selectedUser = useAppSelector(userSelector);
-  const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
+  const screenNavigation = useNavigation<StackNavigationProp<ParamListBase>>();
+  const dispatch = useAppDispatch();
 
   const [currentLongitude, setCurrentLongitude] = useState<string>('...');
   const [currentLatitude, setCurrentLatitude] = useState<string>('...');
@@ -158,11 +161,11 @@ const Homepage: FC = (): JSX.Element => {
   // }, [refresh]);
 
   const MenuHandler = () => {
-    navigation.navigate('Pay Bills');
+    screenNavigation.navigate('Pay Bills');
   };
 
   const allTransactionHandler = () => {
-    navigation.navigate('Payment History');
+    screenNavigation.navigate('Payment History');
   };
 
   const refreshHandler = async () => {
@@ -172,6 +175,18 @@ const Homepage: FC = (): JSX.Element => {
       setRefresh(false);
     }, 2000);
   };
+
+  useEffect(() => {
+    // Example data for location update
+    const newLocation = {
+      latitude: currentLatitude,
+      longitude: currentLongitude,
+    };
+
+    // Dispatch updateUser action with only the location
+    dispatch(updateUser({location: newLocation}));
+  }, [currentLatitude, currentLongitude]);
+
   return (
     <CustomStatusBar>
       <HomepageHeader />
@@ -182,7 +197,7 @@ const Homepage: FC = (): JSX.Element => {
         <ImageBackground
           source={require('../assets/images/Frame.png')}
           className="w-full h-44 bg-blue">
-          <View className="w-full px-6 h-44 flex flex-col py-4 justify-between items-center">
+          <View className="w-full px-6 h-44 flex flex-col py-4 space-y-2 items-center">
             <View className="flex flex-col w-full space-y-1 items-start">
               <Text
                 style={{fontFamily: 'Roboto-Regular'}}
@@ -200,12 +215,12 @@ const Homepage: FC = (): JSX.Element => {
               <Text
                 style={{fontFamily: 'Roboto-Regular'}}
                 className="text-zinc-300 font-normal">
-                Email Address
+                Meter/Account Number
               </Text>
               <Text
                 style={{fontFamily: 'Roboto-Bold'}}
                 className="text-white font-bold">
-                {selectedUser.user.email}
+                {selectedUser.user.meter_no_primary}
               </Text>
             </View>
 
@@ -213,12 +228,14 @@ const Homepage: FC = (): JSX.Element => {
               <Text
                 style={{fontFamily: 'Roboto-Regular'}}
                 className="text-zinc-300 font-normal">
-                Phone
+                Money Box
               </Text>
               <Text
                 style={{fontFamily: 'Roboto-Bold'}}
-                className="text-white font-bold">
-                {selectedUser.user.phone}
+                className={`text-white font-bold ${
+                  Platform.OS === 'ios' ? 'text-4xl' : 'text-3xl'
+                }`}>
+                ₦{selectedUser.wallet.wallet_amount}
               </Text>
             </View>
           </View>

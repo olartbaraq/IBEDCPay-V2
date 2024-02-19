@@ -2,6 +2,22 @@ export type VerificationParams = {
   email: string;
 };
 
+export type AccountTypeParams = {
+  accountType: string;
+};
+
+export type RedirectParams = {
+  status: 'successful' | 'cancelled';
+  transaction_id?: string;
+  tx_ref: string;
+};
+
+export type CustomButtonProps = {
+  disabled: boolean;
+  isInitializing: boolean;
+  onPress: () => void;
+};
+
 export type SignInParams = {
   email: string;
   password: string;
@@ -27,12 +43,17 @@ export type User = {
     phone: string;
     user_code: string;
     email_verified_at: string;
+    meter_no_primary: string;
   };
   token: string;
   wallet: {
     id: number;
     user_id: string;
     wallet_amount: string;
+  };
+  location: {
+    latitude: string;
+    longitude: string;
   };
 };
 
@@ -45,6 +66,7 @@ export type UserResponse = {
       phone: string;
       user_code: string;
       email_verified_at: string;
+      meter_no_primary: string;
     };
     wallet: {
       id: number;
@@ -52,6 +74,10 @@ export type UserResponse = {
       wallet_amount: string;
     };
     token: string;
+    location: {
+      latitude: string;
+      longitude: string;
+    };
   };
   message: string;
 };
@@ -131,4 +157,42 @@ export type BillData = {
   Billdate: string;
   GrandTotaldue: string;
   ServiceID: string;
+};
+
+export type InitiatePayment = {
+  payload: {
+    email: string;
+    transaction_id: string;
+    phone: string;
+    amount: string;
+    account_type: string;
+    account_number: string;
+    status: string;
+    meter_no: string;
+    customer_name: string;
+    BUID: string;
+    owner: string;
+    latitude: string;
+    longitude: string;
+    source_type: string;
+    user_id: string;
+    id: string;
+    sub_account: string;
+  };
+};
+
+export type PaymentPayload = {
+  amount: string;
+  account_type: string;
+  MeterNo?: string;
+  acount_number?: string;
+  owner: string;
+  latitude: string;
+  longitude: string;
+  source_type: string;
+};
+
+export type FCMBProps = {
+  isFCMB: boolean;
+  accountType: string;
 };

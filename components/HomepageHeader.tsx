@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import Icons from '../utils/Iconsexport';
 import {wp, hp} from '../utils/globalVariables';
-import {app_secret, app_token, log_out_url} from '@env';
+import {app_secret, app_token} from '@env';
 import {CommonActions} from '@react-navigation/native';
 import {useAppDispatch, useAppSelector} from '../redux/storehook';
 import axios from 'axios';
@@ -19,60 +19,56 @@ import {ParamListBase, useNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
 
 const HomepageHeader: FC = (): JSX.Element => {
-  const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
+  const screenNavigation = useNavigation<StackNavigationProp<ParamListBase>>();
 
   const selectedUser = useAppSelector(userSelector);
 
   const LogoutHandler = async () => {
-    const authorization = selectedUser.authorization;
-
-    const data = {
-      Authorization: authorization,
-    };
-
-    const headers = {
-      Accept: 'application/json',
-      'app-secret': app_secret,
-      'app-token': app_token,
-      Authorization: authorization,
-    };
-
-    Alert.alert(
-      'Confirm Logout',
-      'Are you sure you want to log out?',
-      [
-        {
-          text: 'Cancel',
-          onPress: () => {},
-          style: 'cancel',
-        },
-        {
-          text: 'Logout',
-          onPress: async () => {
-            // Perform the logout action here
-            try {
-              const logoutCustomer = await axios.post(log_out_url, data, {
-                headers: headers,
-              });
-            } catch (error: any) {
-              navigation.navigate('Error404', {
-                errorId: '404',
-                message: error.message,
-              });
-            }
-
-            // Reset the navigation stack and navigate to Homepage
-            navigation.dispatch(
-              CommonActions.reset({
-                index: 0,
-                routes: [{name: 'Sign In'}],
-              }),
-            );
-          },
-        },
-      ],
-      {cancelable: false},
-    );
+    // const authorization = selectedUser.authorization;
+    // const data = {
+    //   Authorization: authorization,
+    // };
+    // const headers = {
+    //   Accept: 'application/json',
+    //   'app-secret': app_secret,
+    //   'app-token': app_token,
+    //   Authorization: authorization,
+    // };
+    // Alert.alert(
+    //   'Confirm Logout',
+    //   'Are you sure you want to log out?',
+    //   [
+    //     {
+    //       text: 'Cancel',
+    //       onPress: () => {},
+    //       style: 'cancel',
+    //     },
+    //     {
+    //       text: 'Logout',
+    //       onPress: async () => {
+    //         // Perform the logout action here
+    //         try {
+    //           const logoutCustomer = await axios.post(log_out_url, data, {
+    //             headers: headers,
+    //           });
+    //         } catch (error: any) {
+    //           navigation.navigate('Error404', {
+    //             errorId: '404',
+    //             message: error.message,
+    //           });
+    //         }
+    //         // Reset the navigation stack and navigate to Homepage
+    //         navigation.dispatch(
+    //           CommonActions.reset({
+    //             index: 0,
+    //             routes: [{name: 'Sign In'}],
+    //           }),
+    //         );
+    //       },
+    //     },
+    //   ],
+    //   {cancelable: false},
+    // );
   };
 
   // const NotificationHandler = () => {
@@ -85,8 +81,10 @@ const HomepageHeader: FC = (): JSX.Element => {
         source={require('../assets/images/Frame.png')}
         className="w-full h-20 bg-blue">
         <View className="px-6 flex flex-row self-center h-20 items-center justify-between w-full">
-          <Pressable onPress={LogoutHandler}>
-            <Icons name={'logout'} size={hp(3)} color={'#fff'} style={''} />
+          <Pressable
+          //onPress={() => navigation.openDrawer()}
+          >
+            {/* <Icons name={'menu'} size={hp(3)} color={'#fff'} style={''} /> */}
           </Pressable>
 
           <Image

@@ -1,11 +1,311 @@
-import {StyleSheet, Text, View} from 'react-native';
-import React, {FC} from 'react';
+import {Platform, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import React, {FC, useEffect, useState} from 'react';
+import {
+  Controller,
+  FormProvider,
+  SubmitErrorHandler,
+  SubmitHandler,
+  useForm,
+} from 'react-hook-form';
+import {zodResolver} from '@hookform/resolvers/zod';
+import {
+  OrderSummaryFormSchema,
+  orderSummaryFormSchema,
+} from '../utils/signup_form_schema';
+import Icons from '../utils/Iconsexport';
+import CustomStatusBar from '../components/Statusbar';
+import {TextInput} from '../components/CustomTextInput';
+import {hp, wp} from '../utils/globalVariables';
+import RNPickerSelect from 'react-native-picker-select';
+import {app_secret, app_token, process_payment_url} from '@env';
+import axios from 'axios';
+import {PaymentPayload, InitiatePayment} from '../types/typings';
+import {useAppDispatch, useAppSelector} from '../redux/storehook';
+import {userSelector} from '../reduxfeatures/userSlice';
+import {ParamListBase, useNavigation} from '@react-navigation/native';
+import {StackNavigationProp} from '@react-navigation/stack';
+import {showMessage, hideMessage} from 'react-native-flash-message';
+import HomepageHeader from '../components/HomepageHeader';
+import {updatePayment} from '../reduxfeatures/paymentSlice';
 
 const Ordersummary: FC = (): JSX.Element => {
+  const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
+  const dispatch = useAppDispatch();
+  const selectedUser = useAppSelector(userSelector);
+
+  const [ownerType, setOwnerType] = useState<string>('');
+  //const [accountType, setAccountType] = useState<string>('');
+
+  const methods = useForm<OrderSummaryFormSchema>({
+    resolver: zodResolver(orderSummaryFormSchema),
+    defaultValues: {
+      accountType: 'Postpaid',
+      amount: '',
+      meterNo: '',
+      owner: 'Landlord',
+    },
+    mode: 'onBlur',
+  });
+
+  const {control, setValue, watch, handleSubmit} = methods;
+
+  const accountType = watch('accountType', 'Prepaid');
+  const accountNumber = watch('meterNo', '');
+
+  const onSubmit: SubmitHandler<OrderSummaryFormSchema> = async data => {
+    const headers = {
+      Accept: 'application/json',
+      appsecret: app_secret,
+      apptoken: app_token,
+      Authorization: `Bearer ${selectedUser.token}`,
+    };
+
+    const body: PaymentPayload = {
+      amount: data.amount,
+      account_type: accountType,
+      owner: ownerType,
+      latitude: selectedUser.location.latitude,
+      longitude: selectedUser.location.longitude,
+      source_type: 'New Mobile',
+      [accountType === 'Prepaid' ? 'MeterNo' : 'account_number']: data.meterNo,
+    };
+
+    try {
+      const response = await axios.post(process_payment_url, body, {
+        headers: headers,
+      });
+
+      if (response.status === 200) {
+        const data: InitiatePayment = response.data.payload;
+        dispatch(updatePayment(data));
+        //console.log(data);
+        navigation.navigate('Payment', {accountType});
+        methods.reset();
+      }
+    } catch (error: any) {
+      const errorBody = error.response.data;
+
+      console.log(JSON.stringify(errorBody));
+      if (errorBody.payload !== undefined) {
+        showMessage({
+          message: `${errorBody.message}`,
+          type: 'danger',
+        });
+      }
+    }
+  };
+
+  const onError: SubmitErrorHandler<OrderSummaryFormSchema> = errors => {
+    // console.log(JSON.stringify(errors));
+    // Alert.alert('Warning', getReadableValidationErrorMessage(errors));
+  };
+
+  useEffect(() => {
+    if (accountType === 'Postpaid') {
+      const formattedAccountNumber = accountNumber.replace(/[^a-zA-Z0-9]/g, '');
+      if (formattedAccountNumber.length >= 2) {
+        setValue(
+          'meterNo',
+          formattedAccountNumber.replace(
+            /(\d{2})(\d{2})(\d{2})(\d{4})(\d{2})/,
+            '$1/$2/$3/$4-$5',
+          ),
+        );
+      } else {
+        setValue('meterNo', formattedAccountNumber);
+      }
+    } else if (accountType === 'Prepaid') {
+      // leave as is
+    } else {
+      setValue('meterNo', '');
+    }
+  }, [accountType, accountNumber, setValue]);
+
   return (
-    <View>
-      <Text>Ordersummary</Text>
-    </View>
+    <CustomStatusBar>
+      <HomepageHeader />
+
+      <View className="flex flex-col p-5 mt-6 space-y-10 items-center w-full">
+        <FormProvider {...methods}>
+          <Controller
+            control={methods.control}
+            name="amount"
+            render={({
+              field: {onChange, onBlur, value},
+              fieldState: {error},
+            }) => {
+              return (
+                <View className="w-full relative">
+                  <TextInput
+                    label="Amount"
+                    className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl`}
+                    onBlur={onBlur}
+                    placeholder="1000"
+                    value={value}
+                    onChangeText={onChange}
+                    errorMessage={error?.message}
+                  />
+                  <Icons
+                    name={'money'}
+                    size={hp(2.5)}
+                    color={'#FF8000'}
+                    style={{
+                      position: 'absolute',
+                      top: Platform.OS === 'android' ? hp(5) : hp(4.5),
+                      left: wp(2),
+                    }}
+                  />
+                </View>
+              );
+            }}
+          />
+
+          <Controller
+            control={methods.control}
+            name="accountType"
+            render={({
+              field: {onChange, onBlur, value},
+              fieldState: {error},
+            }) => {
+              return (
+                <View className={`flex flex-col space-y-2 w-full `}>
+                  <Text className="text-black font-normal leading-relaxed">
+                    {' '}
+                    Account Type
+                  </Text>
+                  <View
+                    className={`outline-none flex items-center justify-center bg-slate-200 h-14 w-full rounded-xl ${
+                      Platform.OS === 'android' ? 'px-6' : 'px-12'
+                    } mb-5 text-xl`}>
+                    <RNPickerSelect
+                      onValueChange={value => onChange(value)}
+                      items={[
+                        {label: 'Postpaid', value: 'Postpaid'},
+                        {label: 'Prepaid', value: 'Prepaid'},
+                      ]}
+                      Icon={() =>
+                        Platform.OS === 'ios' ? (
+                          <Icons
+                            name={'chevron-down'}
+                            size={hp(2)}
+                            color={'#034273'}
+                            style={''}
+                          />
+                        ) : (
+                          <></>
+                        )
+                      }
+                      doneText="OK"
+                      placeholder={{
+                        label: 'Select Accounttype...',
+                        value: null,
+                      }}
+                      useNativeAndroidPickerStyle={true}
+                    />
+                    <Icons
+                      name={'electric-meter'}
+                      size={hp(3)}
+                      color={'#FF8000'}
+                      style={{position: 'absolute', top: hp(2), left: wp(2)}}
+                    />
+                  </View>
+                </View>
+              );
+            }}
+          />
+
+          <Controller
+            control={methods.control}
+            name="meterNo"
+            render={({
+              field: {onChange, onBlur, value},
+              fieldState: {error},
+            }) => {
+              return (
+                <View className="w-full relative">
+                  <TextInput
+                    label="Meter/Account Number"
+                    className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl`}
+                    onBlur={onBlur}
+                    placeholder="12/07/01/0000-01"
+                    value={value}
+                    onChangeText={onChange}
+                    errorMessage={error?.message}
+                  />
+                  <Icons
+                    name={'edit-name'}
+                    size={hp(3)}
+                    color={'#FF8000'}
+                    style={{
+                      position: 'absolute',
+                      top: Platform.OS === 'android' ? hp(5) : hp(4.5),
+                      left: wp(2),
+                    }}
+                  />
+                </View>
+              );
+            }}
+          />
+
+          <Controller
+            control={methods.control}
+            name="owner"
+            render={({
+              field: {onChange, onBlur, value},
+              fieldState: {error},
+            }) => {
+              return (
+                <View className={`flex flex-col space-y-2 w-full `}>
+                  <Text className="text-black font-normal leading-relaxed">
+                    {' '}
+                    Owner
+                  </Text>
+                  <View
+                    className={`outline-none flex items-center justify-center bg-slate-200 h-14 w-full rounded-xl ${
+                      Platform.OS === 'android' ? 'px-6' : 'px-12'
+                    } mb-5 text-xl`}>
+                    <RNPickerSelect
+                      onValueChange={value => setOwnerType(value)}
+                      items={[
+                        {label: 'Landlord', value: 'Landlord'},
+                        {label: 'Tenant', value: 'Tenant'},
+                      ]}
+                      Icon={() =>
+                        Platform.OS === 'ios' ? (
+                          <Icons
+                            name={'chevron-down'}
+                            size={hp(2)}
+                            color={'#034273'}
+                            style={''}
+                          />
+                        ) : (
+                          <></>
+                        )
+                      }
+                      doneText="OK"
+                      placeholder={{label: 'Select User...', value: null}}
+                      useNativeAndroidPickerStyle={true}
+                    />
+                    <Icons
+                      name={'person'}
+                      size={hp(3)}
+                      color={'#FF8000'}
+                      style={{position: 'absolute', top: hp(2), left: wp(2)}}
+                    />
+                  </View>
+                </View>
+              );
+            }}
+          />
+
+          <TouchableOpacity
+            onPress={methods.handleSubmit(onSubmit, onError)}
+            className={`bg-orange my-6 h-14 w-full border-none rounded-3xl justify-center items-center`}>
+            <Text className="text-white text-xl"> Continue to Payment</Text>
+          </TouchableOpacity>
+        </FormProvider>
+      </View>
+    </CustomStatusBar>
   );
 };
 

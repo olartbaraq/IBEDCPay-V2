@@ -17,6 +17,36 @@ const Icons = ({name, size, color, style}) => {
         <FeatherIcons name="eye-off" size={size} color={color} style={style} />
       );
       break;
+    case 'menu':
+      return (
+        <FeatherIcons name="menu" size={size} color={color} style={style} />
+      );
+      break;
+    case 'notifications-red':
+      return (
+        <IoniconsIcons
+          name="notifications-sharp"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
+    case 'person':
+      return (
+        <IoniconsIcons name="person" size={size} color={color} style={style} />
+      );
+      break;
+    case 'wallet':
+      return (
+        <IoniconsIcons
+          name="wallet-outline"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
     case 'notifications-red':
       return (
         <IoniconsIcons
@@ -46,6 +76,26 @@ const Icons = ({name, size, color, style}) => {
       return (
         <MaterialIcons
           name="drive-file-rename-outline"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
+    case 'electric-meter':
+      return (
+        <MaterialIcons
+          name="electric-meter"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
+    case 'more':
+      return (
+        <MaterialIcons
+          name="more-horiz"
           size={size}
           color={color}
           style={style}
@@ -85,6 +135,17 @@ const Icons = ({name, size, color, style}) => {
       );
       break;
 
+    case 'money':
+      return (
+        <FontAwesomeIcons
+          name="money-bill"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
+
     case 'home-circle-outline':
       return (
         <MaterialCommunityIcons
@@ -99,6 +160,12 @@ const Icons = ({name, size, color, style}) => {
     case 'file-text':
       return (
         <MaterialIcons name="history" size={size} color={color} style={style} />
+      );
+      break;
+
+    case 'policy':
+      return (
+        <MaterialIcons name="policy" size={size} color={color} style={style} />
       );
       break;
 
@@ -134,6 +201,26 @@ const Icons = ({name, size, color, style}) => {
         />
       );
       break;
+    case 'account-settings':
+      return (
+        <MaterialCommunityIcons
+          name="account-settings"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
+    case 'FAQ':
+      return (
+        <MaterialCommunityIcons
+          name="frequently-asked-questions"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
 
     case 'help':
       return (
@@ -144,6 +231,10 @@ const Icons = ({name, size, color, style}) => {
           style={style}
         />
       );
+      break;
+
+    case 'close':
+      return <FeatherIcons name="x" size={size} color={color} style={style} />;
       break;
     case 'logout':
       return (
@@ -165,6 +256,26 @@ const Icons = ({name, size, color, style}) => {
       return (
         <AntDesignIcons
           name="arrowright"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
+    case 'arrowleft':
+      return (
+        <AntDesignIcons
+          name="arrowleft"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
+    case 'profile':
+      return (
+        <AntDesignIcons
+          name="profile"
           size={size}
           color={color}
           style={style}

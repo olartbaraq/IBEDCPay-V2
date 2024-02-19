@@ -3,24 +3,30 @@ import SplashScreen from './SplashScreen';
 import SignIn from './SignIn';
 import Onboarding from './Onboarding';
 import Homepage from './Homepage';
-import Account from './Account';
+import Wallet from './Wallet';
 import History from './History';
 import Ordersummary from './Ordersummary';
-import Help from './Help';
+import More from './More';
 import Error404 from './Error404';
 import SignUp from './SignUp';
 import Verification from './Verification';
+import AddMeter from './AddMeter';
+import Profile from './Profile';
+import Payment from './Payment';
 export {
   OnboardingAll,
   SignIn,
   SplashScreen,
   Onboarding,
   Homepage,
-  Account,
+  Wallet,
   History,
   Ordersummary,
-  Help,
+  More,
   SignUp,
   Verification,
+  AddMeter,
+  Profile,
+  Payment,
   Error404,
 };

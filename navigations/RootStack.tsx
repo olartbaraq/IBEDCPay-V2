@@ -10,6 +10,8 @@ import {
   Error404,
   SignUp,
   Verification,
+  AddMeter,
+  Payment,
 } from '../screens';
 import BottomTab from './BottomTab';
 
@@ -40,6 +42,8 @@ function RootStack() {
           <Stack.Screen name="SignUp" component={SignUp} />
           <Stack.Screen name="Bottomtab" component={BottomTab} />
           <Stack.Screen name="Verification" component={Verification} />
+          <Stack.Screen name="AddMeter" component={AddMeter} />
+          <Stack.Screen name="Payment" component={Payment} />
           <Stack.Screen name="Error404" component={Error404} />
         </Stack.Navigator>
       </NavigationContainer>

@@ -31,7 +31,7 @@ import {useAppDispatch} from '../redux/storehook';
 import {updateUser} from '../reduxfeatures/userSlice';
 import {ParamListBase, useNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
-import {Toast} from 'toastify-react-native';
+import {showMessage, hideMessage} from 'react-native-flash-message';
 
 const SignIn: FC = (): React.JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
@@ -86,13 +86,20 @@ const SignIn: FC = (): React.JSX.Element => {
         const data: UserResponse = response.data;
         const user: User = data.payload;
         dispatch(updateUser(user));
-        Toast.success('Login Successful');
+        showMessage({
+          message: 'Login Successful',
+          type: 'success',
+        });
         navigation.navigate('Bottomtab');
         methods.reset();
       }
     } catch (error: any) {
       const errorBody = error.response.data;
-      Toast.error(`${errorBody.payload}`, 'top');
+      //console.log(JSON.stringify(errorBody));
+      showMessage({
+        message: `${errorBody.payload}`,
+        type: 'danger',
+      });
     } finally {
       setButtonText('Sign In');
       setDisabled(false);

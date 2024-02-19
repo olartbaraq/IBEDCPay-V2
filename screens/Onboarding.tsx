@@ -10,18 +10,10 @@ const Onboarding: FC = (): React.JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
 
   const createChannels = () => {
-    //if (Platform.OS === 'android') {
     PushNotification.createChannel({
-      channelId: '1',
+      channelId: 'test-channel',
       channelName: 'Test Channel',
     });
-    // } else if (Platform.OS === 'ios') {
-    //   PushNotificationIOS.addNotificationRequest({
-    //     id: '1',
-    //     title: "",
-    //     body: "",
-    //   });
-    // }
   };
 
   useEffect(() => {

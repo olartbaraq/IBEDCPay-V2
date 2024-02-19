@@ -21,7 +21,7 @@ import {
   SubmitHandler,
   useForm,
 } from 'react-hook-form';
-import {Toast} from 'toastify-react-native';
+import {showMessage, hideMessage} from 'react-native-flash-message';
 import {signup_url, app_secret, app_token} from '@env';
 import {TextInput} from '../components/CustomTextInput';
 import {SignUpFormSchema, signUpFormSchema} from '../utils/signup_form_schema';
@@ -85,21 +85,26 @@ const SignUp: FC = (): React.JSX.Element => {
       const email: string = registerResponse.data.payload.payload.email;
 
       if (registerResponse.status === 200) {
-        Toast.success('Registration Successful');
+        showMessage({
+          message: 'Registration Successful',
+          type: 'success',
+        });
         navigation.navigate('Verification', {email});
+        methods.reset();
       }
     } catch (error: any) {
       const errorBody = error.response.data;
 
       //console.log(JSON.stringify(errorBody));
-      if (errorBody.payload.email !== undefined) {
-        Toast.error(`${errorBody.payload.email}`, 'top');
-      } else {
-        return;
-      }
-
-      if (errorBody.payload.phone !== undefined) {
-        Toast.error(`${errorBody.payload.phone}`, 'top');
+      if (errorBody.payload !== undefined) {
+        showMessage({
+          message: `${
+            errorBody.payload.email ||
+            errorBody.payload.phone ||
+            errorBody.payload.password
+          }`,
+          type: 'danger',
+        });
       } else {
         return;
       }
@@ -242,6 +247,18 @@ const SignUp: FC = (): React.JSX.Element => {
                           style={''}
                         />
                       </Pressable>
+
+                      <View className="flex flex-col space-y-2 items-start px-2">
+                        <Text>Password must be minimum of 8 characters</Text>
+                        <Text>Password must be contain at least a number</Text>
+                        <Text>Password must be contain at least a symbol</Text>
+                        <Text>
+                          Password must be contain an upper case letter
+                        </Text>
+                        <Text>
+                          Password must be contain a lower case letter
+                        </Text>
+                      </View>
                     </View>
                   );
                 }}
@@ -255,7 +272,7 @@ const SignUp: FC = (): React.JSX.Element => {
                   fieldState: {error},
                 }) => {
                   return (
-                    <View className="w-full relative">
+                    <View className=" mt-4 w-full relative">
                       <TextInput
                         label="Phone Number"
                         className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl"

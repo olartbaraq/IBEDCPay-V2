@@ -5,8 +5,13 @@ const phoneNumberRegexp = new RegExp(
 );
 
 const passwordRegexp = new RegExp(
-  /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[\W_]).*$/im,
+  /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[\W_]).{8,}$/im,
 );
+
+const amountRegexp = new RegExp(
+  /^(?!0*(?:[0-9]{1,3}|(?:[1-9][0-9]{3,})))\d+$/im,
+);
+
 const FIELD_REQUIRED_STR = 'This field is required';
 
 export const signUpFormSchema = z.object({
@@ -55,5 +60,38 @@ export const signInFormSchema = z.object({
   password: z.string(),
 });
 
+export const addMeterFormSchema = z.object({
+  meter_no: z
+    .string({
+      invalid_type_error: 'Meter/Account Number must be a string',
+      required_error: FIELD_REQUIRED_STR,
+    })
+    .min(1, 'Meter/Account Number cannot be empty'),
+});
+
+export const orderSummaryFormSchema = z.object({
+  accountType: z.enum(['Prepaid', 'Postpaid']),
+  meterNo: z
+    .string({
+      invalid_type_error: 'Meter/Account Number must be a string',
+      required_error: FIELD_REQUIRED_STR,
+    })
+    .min(1, 'Meter/Account Number cannot be empty')
+    .min(10, 'Minimum 10 characters')
+    .max(20, 'Maximum 20 characters'),
+
+  amount: z
+    .string({
+      invalid_type_error: 'Amount must be a string',
+      required_error: FIELD_REQUIRED_STR,
+    })
+    .min(1, 'Amount cannot be empty'),
+  //.regex(amountRegexp, 'Amount cannot be less than 1000'),
+
+  owner: z.enum(['Landlord', 'Tenant']),
+});
+
 export type SignUpFormSchema = z.infer<typeof signUpFormSchema>;
 export type SignInFormSchema = z.infer<typeof signInFormSchema>;
+export type AddMeterFormSchema = z.infer<typeof addMeterFormSchema>;
+export type OrderSummaryFormSchema = z.infer<typeof orderSummaryFormSchema>;
