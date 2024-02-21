@@ -7,7 +7,7 @@ import {
   CustomerPaymentPostpaid,
   CustomerPaymentPrepaid,
 } from '../types/typings';
-import {updatePaymentPostpaid} from '../reduxfeatures/postpaidPaymentSlice';
+import {updatePaymentPostpaid} from '../reduxfeatures/customerPaymentSlice';
 import {updatePaymentPrepaid} from '../reduxfeatures/prepaidPaymentSlice';
 import {updateBill} from '../reduxfeatures/billSlice';
 

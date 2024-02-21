@@ -34,7 +34,7 @@ const Ordersummary: FC = (): JSX.Element => {
   const selectedUser = useAppSelector(userSelector);
 
   const [ownerType, setOwnerType] = useState<string>('');
-  //const [accountType, setAccountType] = useState<string>('');
+  const [disabled, setDisabled] = useState<boolean>(false);
 
   const methods = useForm<OrderSummaryFormSchema>({
     resolver: zodResolver(orderSummaryFormSchema),
@@ -71,6 +71,8 @@ const Ordersummary: FC = (): JSX.Element => {
     };
 
     try {
+      setDisabled(true);
+
       const response = await axios.post(process_payment_url, body, {
         headers: headers,
       });
@@ -85,13 +87,15 @@ const Ordersummary: FC = (): JSX.Element => {
     } catch (error: any) {
       const errorBody = error.response.data;
 
-      console.log(JSON.stringify(errorBody));
+      //console.log(JSON.stringify(errorBody));
       if (errorBody.payload !== undefined) {
         showMessage({
           message: `${errorBody.message}`,
           type: 'danger',
         });
       }
+    } finally {
+      setDisabled(false);
     }
   };
 
@@ -300,7 +304,9 @@ const Ordersummary: FC = (): JSX.Element => {
 
           <TouchableOpacity
             onPress={methods.handleSubmit(onSubmit, onError)}
-            className={`bg-orange my-6 h-14 w-full border-none rounded-3xl justify-center items-center`}>
+            className={`${
+              disabled ? 'bg-gray' : 'bg-orange'
+            } my-6 h-14 w-full border-none rounded-3xl justify-center items-center`}>
             <Text className="text-white text-xl"> Continue to Payment</Text>
           </TouchableOpacity>
         </FormProvider>

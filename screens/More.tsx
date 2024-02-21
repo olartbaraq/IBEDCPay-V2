@@ -1,14 +1,129 @@
-import {StyleSheet, Text, View} from 'react-native';
 import React, {FC} from 'react';
+import {View, Pressable, Text, Platform} from 'react-native';
+import Icons from '../utils/Iconsexport';
+import {hp} from '../utils/globalVariables';
+import {ParamListBase, useNavigation} from '@react-navigation/native';
+import {StackNavigationProp} from '@react-navigation/stack';
+import HomepageHeader from '../components/HomepageHeader';
+import CustomStatusBar from '../components/Statusbar';
+import useLogout from '../hooks/useLogout';
+import {MoreLinks} from '../types/typings';
 
 const More: FC = (): JSX.Element => {
+  const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
+  const {mutate} = useLogout();
+
+  const ProfileHandler = () => {
+    return;
+  };
+  const SettingsHandler = () => {
+    return;
+  };
+  const PolicyHandler = () => {
+    return;
+  };
+  const FAQHandler = () => {
+    return;
+  };
+  const HelpHandler = () => {
+    return;
+  };
+  const BalanceHandler = () => {
+    return;
+  };
+
+  const LogoutHandler = () => {
+    mutate();
+    setTimeout(() => {
+      navigation.navigate('Sign In');
+    }, 100);
+  };
+
+  const links: MoreLinks[] = [
+    {
+      id: 2,
+      name: 'Profile',
+      icon_name: 'profile',
+      onPress: () => ProfileHandler(),
+    },
+    {
+      id: 3,
+      name: 'Settings',
+      icon_name: 'account-settings',
+      onPress: () => SettingsHandler(),
+    },
+    {
+      id: 1,
+      name: 'Policy',
+      icon_name: 'policy',
+      onPress: () => PolicyHandler(),
+    },
+    {id: 4, name: 'FAQ', icon_name: 'FAQ', onPress: () => FAQHandler()},
+    {id: 7, name: 'Help', icon_name: 'help', onPress: () => HelpHandler()},
+    {
+      id: 5,
+      name: 'Outstanding Balance',
+      icon_name: 'carryout',
+      onPress: () => BalanceHandler(),
+    },
+    {
+      id: 6,
+      name: 'Log out',
+      icon_name: 'logout',
+      onPress: () => LogoutHandler(),
+    },
+  ];
+
+  const deleteAccount = () => {
+    return;
+  };
+
   return (
-    <View>
-      <Text>Help</Text>
-    </View>
+    <CustomStatusBar>
+      <HomepageHeader />
+      {/* Back function */}
+      <View className="w-full px-6 py-6 flex flex-col items-center space-y-2">
+        <Pressable
+          onPress={() => navigation.goBack()}
+          className="flex flex-row space-x-2 items-center self-start">
+          <Icons name={'arrowleft'} size={hp(2)} color={'#034273'} style={''} />
+          <Text className="text-black font-medium">More</Text>
+        </Pressable>
+      </View>
+
+      <View className="h-full">
+        <View
+          className={`w-full h-2/3 flex flex-col space-y-7 items-start p-5`}>
+          {links.map(eachLink => (
+            <View key={eachLink.id}>
+              <Pressable
+                className="flex w-full flex-row items-center space-x-7"
+                onPress={eachLink.onPress}>
+                <Icons
+                  name={eachLink.icon_name}
+                  size={hp(3)}
+                  color={'#FF8000'}
+                  style={''}
+                />
+                <View className="w-64 flex flex-row items-center justify-start">
+                  <Text className="text-blue text-2xl">{eachLink.name}</Text>
+                </View>
+              </Pressable>
+            </View>
+          ))}
+        </View>
+
+        <View className="w-full h-full items-center p-6">
+          <Pressable
+            className="flex w-full flex-row justify-center items-center space-x-3"
+            onPress={deleteAccount}>
+            <Icons name={'delete'} size={hp(3)} color={'red'} style={''} />
+            <Text className="text-red-600 text-2xl">Delete Account</Text>
+          </Pressable>
+        </View>
+      </View>
+    </CustomStatusBar>
   );
 };
 
 export default More;
-
-const styles = StyleSheet.create({});

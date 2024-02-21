@@ -76,7 +76,7 @@ const BottomTab: FC = (): JSX.Element => {
           name="Wallet"
           component={Wallet}
           options={{
-            tabBarLabel: 'Money Box',
+            tabBarLabel: 'Wallet',
           }}
         />
         <Tab.Screen

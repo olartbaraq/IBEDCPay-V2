@@ -4,6 +4,7 @@ import SignIn from './SignIn';
 import Onboarding from './Onboarding';
 import Homepage from './Homepage';
 import Wallet from './Wallet';
+import WalletMethod from './WalletMethod';
 import History from './History';
 import Ordersummary from './Ordersummary';
 import More from './More';
@@ -13,6 +14,10 @@ import Verification from './Verification';
 import AddMeter from './AddMeter';
 import Profile from './Profile';
 import Payment from './Payment';
+import CompletePayment from './CompletePayment';
+import InitializeError from './InitializeError';
+import PaymentHistory from './PaymentHistory';
+import PaymentDetailsPage from './PaymentDetailsPage';
 export {
   OnboardingAll,
   SignIn,
@@ -20,6 +25,7 @@ export {
   Onboarding,
   Homepage,
   Wallet,
+  WalletMethod,
   History,
   Ordersummary,
   More,
@@ -28,5 +34,9 @@ export {
   AddMeter,
   Profile,
   Payment,
+  CompletePayment,
+  PaymentHistory,
+  PaymentDetailsPage,
   Error404,
+  InitializeError,
 };

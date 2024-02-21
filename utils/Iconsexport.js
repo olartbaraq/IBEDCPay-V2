@@ -123,6 +123,16 @@ const Icons = ({name, size, color, style}) => {
         />
       );
       break;
+    case 'chevron-right':
+      return (
+        <FontAwesomeIcons
+          name="chevron-right"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
 
     case 'phone':
       return (
@@ -150,6 +160,16 @@ const Icons = ({name, size, color, style}) => {
       return (
         <MaterialCommunityIcons
           name="home-circle-outline"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
+    case 'bank':
+      return (
+        <MaterialCommunityIcons
+          name="bank-outline"
           size={size}
           color={color}
           style={style}
@@ -262,10 +282,35 @@ const Icons = ({name, size, color, style}) => {
         />
       );
       break;
+    case 'carryout':
+      return (
+        <AntDesignIcons
+          name="carryout"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
+    case 'delete':
+      return (
+        <AntDesignIcons name="delete" size={size} color={color} style={style} />
+      );
+      break;
     case 'arrowleft':
       return (
         <AntDesignIcons
           name="arrowleft"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
+    case 'debit-card':
+      return (
+        <AntDesignIcons
+          name="creditcard"
           size={size}
           color={color}
           style={style}

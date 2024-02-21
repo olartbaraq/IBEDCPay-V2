@@ -16,25 +16,16 @@ import Icons from '../utils/Iconsexport';
 import CustomStatusBar from '../components/Statusbar';
 import {useAppSelector} from '../redux/storehook';
 import {userSelector} from '../reduxfeatures/userSlice';
-import {prepaidPaymentSelector} from '../reduxfeatures/prepaidPaymentSlice';
-import {postpaidPaymentSelector} from '../reduxfeatures/postpaidPaymentSlice';
-import {fetchCustomerBills, fetchCustomerPayment} from '../utils/api';
 import HomepageHeader from '../components/HomepageHeader';
 import {ParamListBase, useNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
 import {hp, windowHeight, windowWidth} from '../utils/globalVariables';
 import Swiper from 'react-native-swiper';
 import Geolocation from '@react-native-community/geolocation';
-import {app_secret, app_token, get_customer_details} from '@env';
-import axios from 'axios';
 import NothingPaid from '../components/NothingPaid';
-import {
-  CustomerPaymentPostpaid,
-  CustomerPaymentPrepaid,
-} from '../types/typings';
-import EncryptedStorage from 'react-native-encrypted-storage';
 import {useAppDispatch} from '../redux/storehook';
 import {updateUser} from '../reduxfeatures/userSlice';
+import usePayments from '../hooks/usePayments';
 
 const Homepage: FC = (): JSX.Element => {
   const selectedUser = useAppSelector(userSelector);
@@ -45,13 +36,10 @@ const Homepage: FC = (): JSX.Element => {
   const [currentLatitude, setCurrentLatitude] = useState<string>('...');
   const [locationStatus, setLocationStatus] = useState<string>('');
   const [refresh, setRefresh] = useState<boolean>(false);
-  const [customerPostpaid, setCustomerPostpaid] = useState<
-    CustomerPaymentPostpaid[]
-  >([]);
-  const [customerPrepaid, setCustomerPrepaid] = useState<
-    CustomerPaymentPrepaid[]
-  >([]);
-
+  const {data, isLoading, isSuccess, refetch} = usePayments();
+  // const [customerPo, setCustomerPostpaid] = useState<CustomerPaymentPostpaid[]>(
+  //   [],
+  // );
   let watchID = 0;
 
   const getOneTimeLocation = () => {
@@ -131,7 +119,6 @@ const Homepage: FC = (): JSX.Element => {
     };
   }, [refresh]);
 
-  // useEffect(() => {
   //   const fetchData = async () => {
   //     try {
   //       fetchCustomerPayment();
@@ -171,7 +158,7 @@ const Homepage: FC = (): JSX.Element => {
   const refreshHandler = async () => {
     setRefresh(true);
     setTimeout(async () => {
-      fetchCustomerPayment();
+      refetch();
       setRefresh(false);
     }, 2000);
   };
@@ -187,12 +174,15 @@ const Homepage: FC = (): JSX.Element => {
     dispatch(updateUser({location: newLocation}));
   }, [currentLatitude, currentLongitude]);
 
+  // if (isSuccess) {
+  //   console.log(data);
+  // }
+
   return (
     <CustomStatusBar>
       <HomepageHeader />
 
       {/* Customer Details */}
-
       <View className="w-full h-44">
         <ImageBackground
           source={require('../assets/images/Frame.png')}
@@ -215,12 +205,12 @@ const Homepage: FC = (): JSX.Element => {
               <Text
                 style={{fontFamily: 'Roboto-Regular'}}
                 className="text-zinc-300 font-normal">
-                Meter/Account Number
+                Email Addreess
               </Text>
               <Text
                 style={{fontFamily: 'Roboto-Bold'}}
                 className="text-white font-bold">
-                {selectedUser.user.meter_no_primary}
+                {selectedUser.user.email}
               </Text>
             </View>
 
@@ -228,14 +218,12 @@ const Homepage: FC = (): JSX.Element => {
               <Text
                 style={{fontFamily: 'Roboto-Regular'}}
                 className="text-zinc-300 font-normal">
-                Money Box
+                Phone Number
               </Text>
               <Text
                 style={{fontFamily: 'Roboto-Bold'}}
-                className={`text-white font-bold ${
-                  Platform.OS === 'ios' ? 'text-4xl' : 'text-3xl'
-                }`}>
-                ₦{selectedUser.wallet.wallet_amount}
+                className={`text-white font-bold`}>
+                {selectedUser.user.phone}
               </Text>
             </View>
           </View>
@@ -332,7 +320,10 @@ const Homepage: FC = (): JSX.Element => {
       </View>
 
       {/* Payment History */}
-      <View className="bg-slate-200 w-full px-6 py-3 h-64 flex flex-col items-center space-y-3">
+      <View
+        className={`bg-slate-200 w-full px-6 py-3 ${
+          Platform.OS === 'ios' ? 'h-64' : 'h-56'
+        } flex flex-col items-center space-y-3`}>
         <ScrollView
           refreshControl={
             <RefreshControl refreshing={refresh} onRefresh={refreshHandler} />
@@ -363,51 +354,60 @@ const Homepage: FC = (): JSX.Element => {
           </View>
           {/* Main History */}
           <View style={styles.recharge_container}>
-            <View>
-              {selectedUser.user.email_verified_at === null ? (
-                customerPostpaid?.length === 0 ? (
+            {isLoading && (
+              <React.Fragment>
+                <Text className="text-blue text-lg self-center">
+                  Loading...
+                </Text>
+              </React.Fragment>
+            )}
+
+            {isSuccess && (
+              <View>
+                {data?.length === 0 ? (
                   <NothingPaid />
                 ) : (
-                  customerPostpaid?.slice(0, 7)?.map((payment, index) => (
-                    <View key={payment['AccountNo']} style={styles.recharge}>
-                      <View style={styles.word_amount}>
-                        <Text style={styles.amount_black}>Amount Paid </Text>
-                        <Text style={styles.amount_blue}>
-                          ₦{new Intl.NumberFormat().format(payment['Payments'])}
-                        </Text>
+                  data?.slice(0, 7)?.map((payment: any) => (
+                    <View
+                      key={payment.id}
+                      className="w-full flex flex-row items-center space-x-20">
+                      <View className="flex flex-col items-start space-y-0 my-2">
+                        <View style={styles.word_amount}>
+                          <Text style={styles.amount_black}>Amount Paid </Text>
+                          <Text style={styles.amount_blue}>
+                            ₦{new Intl.NumberFormat().format(payment.amount)}
+                          </Text>
+                        </View>
+                        <View>
+                          <Text style={styles.date_recharged}>
+                            Date: {payment['date_entered'].split('.')[0]}
+                          </Text>
+                        </View>
                       </View>
+
                       <View>
-                        <Text style={styles.date_recharged}>
-                          Date: {payment['PayDate'].split('.')[0]}
+                        <Text
+                          className={`${
+                            payment.status === 'pending' ? 'text-orange' : ''
+                          } ${
+                            payment.status === 'processing' ? 'text-blue' : ''
+                          } ${
+                            payment.status === 'success' ? 'text-green-600' : ''
+                          } ${
+                            payment.status === 'started'
+                              ? 'text-violet-600'
+                              : ''
+                          } ${
+                            payment.status === 'failed' ? 'text-red-600' : ''
+                          }`}>
+                          {payment.status}
                         </Text>
                       </View>
                     </View>
                   ))
-                )
-              ) : customerPrepaid?.length === 0 ? (
-                <NothingPaid />
-              ) : (
-                customerPrepaid?.slice(0, 7)?.map(transaction => (
-                  <View
-                    key={transaction['TransactionNo']}
-                    style={styles.recharge}>
-                    <View style={styles.word_amount}>
-                      <Text style={styles.amount_black}>Recharged </Text>
-                      <Text style={styles.amount_blue}>
-                        ₦{new Intl.NumberFormat().format(transaction['Amount'])}
-                      </Text>
-                    </View>
-                    <View>
-                      <Text style={styles.date_recharged}>
-                        Date:{' '}
-                        {transaction['TransactionDateTime'].split('.')[0] ??
-                          'null'}
-                      </Text>
-                    </View>
-                  </View>
-                ))
-              )}
-            </View>
+                )}
+              </View>
+            )}
           </View>
         </ScrollView>
       </View>
@@ -425,7 +425,6 @@ const styles = StyleSheet.create({
 
   recharge: {
     flexDirection: 'column',
-    // justifyContent: 'space-around',
     alignItems: 'flex-start',
     marginVertical: windowHeight * 0.01,
     marginHorizontal: windowWidth * 0.035,

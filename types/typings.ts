@@ -1,3 +1,5 @@
+import {GestureResponderEvent} from 'react-native';
+
 export type VerificationParams = {
   email: string;
 };
@@ -7,9 +9,25 @@ export type AccountTypeParams = {
 };
 
 export type RedirectParams = {
-  status: 'successful' | 'cancelled';
+  status: 'successful' | 'cancelled' | 'completed';
+  flwRef?: string;
+  txRef?: string;
+  tx_ref?: string;
   transaction_id?: string;
-  tx_ref: string;
+};
+
+export type CompletePaymentParams = {
+  data: RedirectParams;
+  parseData: RedirectParams;
+  accountType: string;
+  Provider: string;
+};
+
+export type FlutterwaveInitError = {
+  code: string;
+  message: string;
+  errorId?: string;
+  errors?: Array<string>;
 };
 
 export type CustomButtonProps = {
@@ -82,53 +100,15 @@ export type UserResponse = {
   message: string;
 };
 
-export type CustomerPaymentPrepaid = {
-  TransactionNo: string;
-  CSPClientID: string;
-  TransactionDateTime: string;
-  OperatorID: string;
-  MeterNo: string;
-  AccountNo: string;
-  TransactionType: string;
-  Units: string;
-  Amount: number;
-  CostOfUnits: string;
-  VAT: string;
-  Token: string;
-  TokenType: string;
-  Reasons: string;
-  TransactionComplete: string;
-  Status: string;
-  Status1: string;
-  BUID: string;
-  Transref: string;
-};
-
-export type CustomerPaymentPostpaid = {
-  PaymentID: string;
-  BillID: string;
-  PaymentTransactionId: string;
-  Receiptnumber: string;
-  PaymentSource: string;
-  MeterNo: string;
-  AccountNo: string;
-  PayDate: string;
-  PayMonth: string;
-  PayYear: string;
-  OperatorID: string;
-  TotalDue: string;
-  Payments: number;
-  Balance: string;
-  Processed: string;
-  ProcessedDate: string;
-  BusinessUnit: string;
-  Reconciled: string;
-  ReconciledBy: string;
-  ReversedBy: string;
-  BatchUniqueID: string;
-  Rowguid: string;
-  DateEngtered: string;
-  CustomerID: string;
+export type CustomerPayment = {
+  transaction_id: string;
+  amount: string;
+  account_type: string;
+  account_number: string;
+  meter_no: string;
+  status: string;
+  customer_name: string;
+  date_entered: string;
 };
 
 export type BillData = {
@@ -192,7 +172,23 @@ export type PaymentPayload = {
   source_type: string;
 };
 
+export type CompletePaymemtPayload = {
+  transacion_id: string;
+  account_type: string;
+  phone: string;
+  amount: string;
+  provider: string;
+  account_id: string;
+  payRef: string | undefined;
+};
 export type FCMBProps = {
   isFCMB: boolean;
   accountType: string;
+};
+
+export type MoreLinks = {
+  id: number;
+  name: string;
+  icon_name: string;
+  onPress: (event: GestureResponderEvent) => void;
 };

@@ -25,6 +25,7 @@ import {hp} from '../utils/globalVariables';
 import {
   AccountTypeParams,
   CustomButtonProps,
+  FlutterwaveInitError,
   RedirectParams,
 } from '../types/typings';
 import numeral from 'numeral';
@@ -62,29 +63,47 @@ const Payment: FC = (): JSX.Element => {
     setIsWallet(true);
   };
 
+  const checkProvider = () => {
+    if (isFCMB && !isPolaris && !isWallet) {
+      return 'FCMB';
+    } else if (!isFCMB && isPolaris && !isWallet) {
+      return 'Polaris';
+    } else if (!isFCMB && !isPolaris && isWallet) {
+      return 'Wallet';
+    }
+  };
+
   const handleOnAbort = () => {
     showMessage({
       message: 'Payment Cancelled',
       type: 'info',
     });
-
     navigation.navigate('Bottomtab');
   };
 
-  const handleInitializeError = (initerror: any) => {
-    //navigation.navigate('InitializeError', {initerror});
+  const handleInitializeError = (initerror: FlutterwaveInitError) => {
+    navigation.navigate('InitializeError', {initerror});
   };
 
-  const handleOnRedirect = async (data: RedirectParams) => {
-    //console.log(data);
-    // navigation.navigate('Flutterwave', {
-    //   data,
-    //   amount,
-    //   accountType,
-    //   Mobile,
-    //   accountNumber,
-    //   MeterNo,
-    // });
+  const handleOnRedirect = async (data: any) => {
+    const Provider = checkProvider();
+    console.log(data);
+
+    if (typeof data.response === 'string') {
+      const parseData = JSON.parse(data.response);
+      console.log('payment page', parseData);
+      navigation.navigate('Complete Payment', {
+        parseData,
+        accountType,
+        Provider,
+      });
+    }
+
+    navigation.navigate('Complete Payment', {
+      data,
+      accountType,
+      Provider,
+    });
   };
 
   return (
@@ -241,7 +260,8 @@ const Payment: FC = (): JSX.Element => {
                 isPolaris ? 'block' : 'hidden'
               } h-14 w-full border-none rounded-3xl justify-center items-center my-6`}
               onPress={props.onPress}
-              isBusy={props.isInitializing}>
+              //isBusy={props.isInitializing}
+            >
               {accountType === 'Postpaid' ? (
                 <Text className="text-white text-lg">Pay Bill</Text>
               ) : (
@@ -273,5 +293,3 @@ const Payment: FC = (): JSX.Element => {
 };
 
 export default Payment;
-
-const styles = StyleSheet.create({});
