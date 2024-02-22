@@ -117,9 +117,14 @@ const CompletePayment: FC = (): JSX.Element => {
               />
               <Text style={styles.text_sucess}>Payment Successful!</Text>
               {accountType === 'Prepaid' && (
-                <Text style={styles.text_token}>
-                  Token Will Be Sent To Your Email and Mobile Number
-                </Text>
+                <>
+                  <Text className="text-gray text-lg text-center">
+                    Token Will Be Sent To Your Email
+                  </Text>
+                  <Text className="text-gray text-lg text-center mb-10">
+                    and Mobile Number
+                  </Text>
+                </>
               )}
               <Pressable
                 style={styles.returnButton}
@@ -191,14 +196,6 @@ const styles = StyleSheet.create({
     fontFamily: 'Roboto',
     fontSize: 28,
     fontWeight: '900',
-    marginBottom: windowHeight * 0.02,
-  },
-
-  text_token: {
-    color: '#FB6A0F',
-    fontFamily: 'Roboto',
-    fontSize: 20,
-    fontWeight: '700',
     marginBottom: windowHeight * 0.02,
   },
 

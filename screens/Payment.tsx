@@ -97,18 +97,19 @@ const Payment: FC = (): JSX.Element => {
         accountType,
         Provider,
       });
+    } else {
+      navigation.navigate('Complete Payment', {
+        data,
+        accountType,
+        Provider,
+      });
     }
-
-    navigation.navigate('Complete Payment', {
-      data,
-      accountType,
-      Provider,
-    });
   };
 
   return (
     <CustomStatusBar>
       <HomepageHeader />
+
       <View className="w-full p-5">
         <Pressable
           onPress={() => navigation.goBack()}

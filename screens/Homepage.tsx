@@ -37,9 +37,7 @@ const Homepage: FC = (): JSX.Element => {
   const [locationStatus, setLocationStatus] = useState<string>('');
   const [refresh, setRefresh] = useState<boolean>(false);
   const {data, isLoading, isSuccess, refetch} = usePayments();
-  // const [customerPo, setCustomerPostpaid] = useState<CustomerPaymentPostpaid[]>(
-  //   [],
-  // );
+
   let watchID = 0;
 
   const getOneTimeLocation = () => {
@@ -370,37 +368,49 @@ const Homepage: FC = (): JSX.Element => {
                   data?.slice(0, 7)?.map((payment: any) => (
                     <View
                       key={payment.id}
-                      className="w-full flex flex-row items-center space-x-20">
-                      <View className="flex flex-col items-start space-y-0 my-2">
+                      className="w-full flex flex-row items-center justify-between">
+                      <View className="flex flex-col w-32 items-start space-y-1 my-3">
                         <View style={styles.word_amount}>
                           <Text style={styles.amount_black}>Amount Paid </Text>
                           <Text style={styles.amount_blue}>
                             ₦{new Intl.NumberFormat().format(payment.amount)}
                           </Text>
                         </View>
+
+                        <View className="flex flex-row items-center">
+                          {/* <Text>Account No:</Text> */}
+                          <Text className="text-gray">
+                            {payment?.account_type === 'Prepaid'
+                              ? payment?.meter_no
+                              : payment?.account_number}
+                          </Text>
+                        </View>
+
                         <View>
                           <Text style={styles.date_recharged}>
-                            Date: {payment['date_entered'].split('.')[0]}
+                            {payment['date_entered'].split('.')[0]}
                           </Text>
                         </View>
                       </View>
 
-                      <View>
+                      <View className="w-20 flex flex-row items-start">
                         <Text
-                          className={`${
-                            payment.status === 'pending' ? 'text-orange' : ''
+                          className={` self-start ${
+                            payment.status === 'pending' ? 'text-orange ' : ''
                           } ${
                             payment.status === 'processing' ? 'text-blue' : ''
                           } ${
                             payment.status === 'success' ? 'text-green-600' : ''
                           } ${
                             payment.status === 'started'
-                              ? 'text-violet-600'
+                              ? 'text-violet-600 '
                               : ''
                           } ${
                             payment.status === 'failed' ? 'text-red-600' : ''
                           }`}>
-                          {payment.status}
+                          {payment.status === 'success'
+                            ? 'successful'
+                            : `${payment?.status}`}
                         </Text>
                       </View>
                     </View>
@@ -434,7 +444,7 @@ const styles = StyleSheet.create({
   word_amount: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: windowHeight * 0.005,
+    // marginBottom: windowHeight * 0.005,
   },
 
   amount_black: {
@@ -448,5 +458,6 @@ const styles = StyleSheet.create({
 
   date_recharged: {
     color: '#9DA8B6',
+    fontSize: 12,
   },
 });

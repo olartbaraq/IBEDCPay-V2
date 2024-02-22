@@ -18,6 +18,8 @@ import CompletePayment from './CompletePayment';
 import InitializeError from './InitializeError';
 import PaymentHistory from './PaymentHistory';
 import PaymentDetailsPage from './PaymentDetailsPage';
+import OutstandingBalance from './OutstandingBalance';
+import Balance from './Balance';
 export {
   OnboardingAll,
   SignIn,
@@ -37,6 +39,8 @@ export {
   CompletePayment,
   PaymentHistory,
   PaymentDetailsPage,
+  OutstandingBalance,
+  Balance,
   Error404,
   InitializeError,
 };

@@ -1,9 +1,10 @@
 import React, {useRef, useState} from 'react';
-import {View, StyleSheet, Button, TouchableOpacity, Text} from 'react-native';
+import {View, StyleSheet, TouchableOpacity, Text} from 'react-native';
 import {WebView} from 'react-native-webview';
 import {FCMBProps} from '../types/typings';
 import {useAppSelector} from '../redux/storehook';
 import {paymentSelector} from '../reduxfeatures/paymentSlice';
+import {publicKey, merchantCode} from '@env';
 
 const PayWithFCMB = ({isFCMB, accountType}: FCMBProps) => {
   const [webViewLoaded, setWebViewLoaded] = useState(false);
@@ -18,8 +19,8 @@ const PayWithFCMB = ({isFCMB, accountType}: FCMBProps) => {
     }
 
     const payload = {
-      merchantCode: '2437355',
-      publicKey: 'FERNKEY_PUB_2437355_23744863-1004-4ab7-a9bf-f5cc4f8851d0',
+      merchantCode: merchantCode,
+      publicKey: publicKey,
       amount: parseInt(paymentToUse.payload.amount),
       email: paymentToUse.payload.email,
       customerName: paymentToUse.payload.customer_name,
@@ -34,12 +35,14 @@ const PayWithFCMB = ({isFCMB, accountType}: FCMBProps) => {
       onFailure: onFailure,
     };
     // Injecting JavaScript code to call payment gateway function
-    const jsCode = `
-      var payload = ${JSON.stringify(payload)};
-      window.fernGatewayPlugin.render(payload);
-    `;
+    // const jsCode =
+    //   //var payload = ${JSON.stringify(payload)};
+    //   `window.fernGatewayPlugin.render(${payload})`;
+
     // Executing injected JavaScript code
-    webViewRef.current?.injectJavaScript(jsCode);
+    webViewRef.current?.injectJavaScript(
+      `window.fernGatewayPlugin.render(${payload});`,
+    );
   };
 
   // Callback function for payment success
@@ -64,7 +67,7 @@ const PayWithFCMB = ({isFCMB, accountType}: FCMBProps) => {
         }}
         javaScriptEnabled={true}
         domStorageEnabled={true}
-        onLoad={() => setWebViewLoaded(true)} // Set webViewLoaded to true when WebView finishes loading
+        onLoad={() => setWebViewLoaded(true)}
       />
       <TouchableOpacity
         className={`${

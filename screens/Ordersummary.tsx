@@ -70,6 +70,8 @@ const Ordersummary: FC = (): JSX.Element => {
       [accountType === 'Prepaid' ? 'MeterNo' : 'account_number']: data.meterNo,
     };
 
+    console.log(body);
+
     try {
       setDisabled(true);
 

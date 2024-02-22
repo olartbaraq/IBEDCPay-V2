@@ -15,4 +15,7 @@ declare module '@env' {
   export const log_out_url: string;
   export const get_balance_url: string;
   export const get_history_url: string;
+  export const show_balance_url: string;
+  export const merchantCode: string;
+  export const publicKey: string;
 }

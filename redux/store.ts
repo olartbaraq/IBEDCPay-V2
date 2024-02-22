@@ -1,7 +1,5 @@
 import {configureStore} from '@reduxjs/toolkit';
 import userReducer from '../reduxfeatures/userSlice';
-import customerPaymentHistoryReducer from '../reduxfeatures/customerPaymentSlice';
-import billReducer from '../reduxfeatures/billSlice';
 import paymentReducer from '../reduxfeatures/paymentSlice';
 
 export const Store = configureStore({
@@ -9,8 +7,6 @@ export const Store = configureStore({
     // our reducers goes here
     userReducer,
     paymentReducer,
-    customerPaymentHistoryReducer,
-    billReducer,
   },
 });
 

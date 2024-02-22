@@ -91,7 +91,27 @@ export const orderSummaryFormSchema = z.object({
   owner: z.enum(['Landlord', 'Tenant']),
 });
 
+export const balanceFormSchema = z.object({
+  accountType: z.enum(['Prepaid', 'Postpaid']),
+  account_no: z
+    .string({
+      invalid_type_error: 'Meter/Account Number must be a string',
+      required_error: FIELD_REQUIRED_STR,
+    })
+    .min(1, 'Meter/Account Number cannot be empty')
+    .min(10, 'Minimum 10 characters')
+    .max(20, 'Maximum 20 characters'),
+
+  email: z
+    .string({
+      invalid_type_error: 'Amount must be a string',
+      required_error: FIELD_REQUIRED_STR,
+    })
+    .min(1, 'Amount cannot be empty'),
+});
+
 export type SignUpFormSchema = z.infer<typeof signUpFormSchema>;
 export type SignInFormSchema = z.infer<typeof signInFormSchema>;
 export type AddMeterFormSchema = z.infer<typeof addMeterFormSchema>;
 export type OrderSummaryFormSchema = z.infer<typeof orderSummaryFormSchema>;
+export type BalanceFormSchema = z.infer<typeof balanceFormSchema>;

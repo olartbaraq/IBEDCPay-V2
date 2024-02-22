@@ -17,8 +17,8 @@ export type RedirectParams = {
 };
 
 export type CompletePaymentParams = {
-  data: RedirectParams;
-  parseData: RedirectParams;
+  data?: RedirectParams;
+  parseData?: RedirectParams;
   accountType: string;
   Provider: string;
 };
@@ -191,4 +191,11 @@ export type MoreLinks = {
   name: string;
   icon_name: string;
   onPress: (event: GestureResponderEvent) => void;
+};
+
+export type BalanceParams = {
+  account_type: string;
+  account_no: string;
+  email: string;
+  pin?: string;
 };

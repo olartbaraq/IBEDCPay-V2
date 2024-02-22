@@ -1,32 +1,27 @@
 import React, {useState, FC, useEffect} from 'react';
-import {View, StyleSheet, Text, Pressable, FlatList} from 'react-native';
-import {hp, windowHeight, windowWidth} from '../utils/globalVariables';
+import {View, Text, Pressable, FlatList} from 'react-native';
+import {hp} from '../utils/globalVariables';
 import HomepageHeader from '../components/HomepageHeader';
 import NothingPaid from '../components/NothingPaid';
 import {ParamListBase, useNavigation} from '@react-navigation/native';
 import CustomStatusBar from '../components/Statusbar';
 import Icons from '../utils/Iconsexport';
 import {StackNavigationProp} from '@react-navigation/stack';
-import {useAppSelector} from '../redux/storehook';
-import {customerPaymentSelector} from '../reduxfeatures/customerPaymentSlice';
-import {CustomerPayment} from '../types/typings';
 import numeral from 'numeral';
-
-type GroupedItems = {[dateEntered: string]: any[]};
+import usePayments from '../hooks/usePayments';
 
 const PaymentHistory: FC = (): JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
   const [refresh, setRefresh] = useState(false);
-  const paymentHistory = useAppSelector(customerPaymentSelector);
+  const {data, isLoading, isSuccess, refetch} = usePayments();
   const [groupedItems, setGroupedItems] = useState<
     {date: string; payments: any[]}[]
   >([]);
-  //console.log(paymentHistory);
 
   useEffect(() => {
     const grouped: {[date: string]: any[]} = {};
-    paymentHistory[0]?.slice(0, 15)?.forEach((payment: any) => {
-      const date = payment.date_entered.split(' ')[0]; // Assuming date_entered format is 'YYYY-MM-DD HH:MM:SS'
+    data?.slice(0, 15)?.forEach((payment: any) => {
+      const date = payment.date_entered.split(' ')[0];
       if (!grouped[date]) {
         grouped[date] = [];
       }
@@ -37,14 +32,14 @@ const PaymentHistory: FC = (): JSX.Element => {
       payments: grouped[date],
     }));
     setGroupedItems(groupedItemsArray);
-  }, [paymentHistory]);
+  }, [data]);
 
   const DetailsHandler = (payment: any) => {
     navigation.navigate('Payment Details Page', {payment: payment});
   };
   const refreshHandler = async () => {
     setRefresh(true);
-
+    refetch();
     setTimeout(() => {
       setRefresh(false);
     }, 2000);
@@ -54,7 +49,7 @@ const PaymentHistory: FC = (): JSX.Element => {
     <CustomStatusBar>
       <HomepageHeader />
       {/* Back function */}
-      <View className="w-full px-6 py-6 flex flex-col items-center space-y-2">
+      <View className="w-full p-6 flex flex-col items-center space-y-2">
         <Pressable
           onPress={() => navigation.goBack()}
           className="flex flex-row space-x-2 items-center self-start">
@@ -64,7 +59,7 @@ const PaymentHistory: FC = (): JSX.Element => {
       </View>
 
       <View className="w-full px-6">
-        {paymentHistory[0]?.length === 0 ? (
+        {data?.length === 0 ? (
           <NothingPaid />
         ) : (
           <FlatList

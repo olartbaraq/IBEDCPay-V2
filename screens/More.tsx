@@ -29,7 +29,7 @@ const More: FC = (): JSX.Element => {
     return;
   };
   const BalanceHandler = () => {
-    return;
+    navigation.navigate('Outstanding Balance');
   };
 
   const LogoutHandler = () => {
