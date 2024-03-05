@@ -4,9 +4,20 @@ import FontAwesomeIcons from 'react-native-vector-icons/FontAwesome5';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import AntDesignIcons from 'react-native-vector-icons/AntDesign';
+import FoundationIcons from 'react-native-vector-icons/Foundation';
 
 const Icons = ({name, size, color, style}) => {
   switch (name) {
+    case 'book-bookmark':
+      return (
+        <FoundationIcons
+          name="book-bookmark"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
     case 'eye':
       return (
         <FeatherIcons name="eye" size={size} color={color} style={style} />
@@ -20,6 +31,41 @@ const Icons = ({name, size, color, style}) => {
     case 'menu':
       return (
         <FeatherIcons name="menu" size={size} color={color} style={style} />
+      );
+      break;
+    case 'arrow-up-right':
+      return (
+        <FeatherIcons
+          name="arrow-up-right"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
+    case 'copy':
+      return (
+        <FeatherIcons name="copy" size={size} color={color} style={style} />
+      );
+      break;
+    case 'book-open':
+      return (
+        <FeatherIcons
+          name="book-open"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
+    case 'arrow-down-left':
+      return (
+        <FeatherIcons
+          name="arrow-down-left"
+          size={size}
+          color={color}
+          style={style}
+        />
       );
       break;
     case 'notifications-red':
@@ -235,6 +281,27 @@ const Icons = ({name, size, color, style}) => {
       return (
         <MaterialCommunityIcons
           name="frequently-asked-questions"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
+
+    case 'subject':
+      return (
+        <MaterialCommunityIcons
+          name="subtitles-outline"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
+    case 'send-circle-outline':
+      return (
+        <MaterialCommunityIcons
+          name="send-circle-outline"
           size={size}
           color={color}
           style={style}

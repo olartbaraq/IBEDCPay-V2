@@ -44,7 +44,7 @@ const PaymentDetailsPage: FC = (): JSX.Element => {
 
         filePath = `${RNFetchBlob.fs.dirs.DocumentDir}/${filename}`;
 
-        await RNFetchBlob.fs.writeFile(filePath, uri);
+        await RNFetchBlob.fs.writeFile(filePath, uri, 'uri');
         showMessage({
           message: 'Receipt Downloaded Successfully',
           type: 'success',
@@ -80,7 +80,7 @@ const PaymentDetailsPage: FC = (): JSX.Element => {
 
               filePath = `${RNFetchBlob.fs.dirs.DownloadDir}/${filename}`;
 
-              await RNFetchBlob.fs.writeFile(filePath, uri);
+              await RNFetchBlob.fs.writeFile(filePath, uri, 'uri');
               showMessage({
                 message: 'Receipt Downloaded Successfully',
                 type: 'success',
@@ -101,7 +101,7 @@ const PaymentDetailsPage: FC = (): JSX.Element => {
 
             filePath = `${RNFetchBlob.fs.dirs.DownloadDir}/${filename}`;
 
-            await RNFetchBlob.fs.writeFile(filePath, uri);
+            await RNFetchBlob.fs.writeFile(filePath, uri, 'uri');
             showMessage({
               message: 'Receipt Downloaded Successfully',
               type: 'success',
@@ -215,7 +215,11 @@ const PaymentDetailsPage: FC = (): JSX.Element => {
 
               <View style={styles.receipt_text}>
                 <Text style={styles.header}>Token: </Text>
-                <Text style={styles.text}>{payment['receiptno']}</Text>
+                <Text style={styles.text}>
+                  {payment.account_type === 'Prepaid'
+                    ? payment['receiptno']
+                    : 'Nil'}
+                </Text>
               </View>
 
               <View style={styles.receipt_text}>

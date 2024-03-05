@@ -19,6 +19,11 @@ import {
   PaymentDetailsPage,
   OutstandingBalance,
   Balance,
+  ContactUs,
+  ForgotPassword,
+  ConfirmPassword,
+  PolarisCompletePayment,
+  Policy,
 } from '../screens';
 import BottomTab from './BottomTab';
 
@@ -55,7 +60,14 @@ function RootStack() {
             <Stack.Screen name="AddMeter" component={AddMeter} />
             <Stack.Screen name="Payment" component={Payment} />
             <Stack.Screen name="Balance" component={Balance} />
+            <Stack.Screen name="Contact Us" component={ContactUs} />
+            <Stack.Screen name="ForgotPassword" component={ForgotPassword} />
+            <Stack.Screen name="Confirm Password" component={ConfirmPassword} />
             <Stack.Screen name="Complete Payment" component={CompletePayment} />
+            <Stack.Screen
+              name="Polaris Complete Payment"
+              component={PolarisCompletePayment}
+            />
             <Stack.Screen name="Payment History" component={PaymentHistory} />
             <Stack.Screen
               name="Payment Details Page"
@@ -67,6 +79,7 @@ function RootStack() {
               component={OutstandingBalance}
             />
             <Stack.Screen name="Wallet Method" component={WalletMethod} />
+            <Stack.Screen name="Policy" component={Policy} />
             <Stack.Screen name="Error404" component={Error404} />
             <Stack.Screen name="InitializeError" component={InitializeError} />
           </Stack.Navigator>

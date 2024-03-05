@@ -1,5 +1,6 @@
 import {
   Image,
+  Linking,
   Pressable,
   StyleSheet,
   Text,
@@ -92,18 +93,26 @@ const Payment: FC = (): JSX.Element => {
     if (typeof data.response === 'string') {
       const parseData = JSON.parse(data.response);
       console.log('payment page', parseData);
-      navigation.navigate('Complete Payment', {
+      navigation.navigate('Polaris Complete Payment', {
         parseData,
         accountType,
         Provider,
       });
     } else {
-      navigation.navigate('Complete Payment', {
+      navigation.navigate('Polaris Complete Payment', {
         data,
         accountType,
         Provider,
       });
     }
+  };
+
+  const handlePayNow = () => {
+    const Provider = checkProvider();
+    navigation.navigate('Complete Payment', {
+      accountType,
+      Provider,
+    });
   };
 
   return (
@@ -216,6 +225,34 @@ const Payment: FC = (): JSX.Element => {
                   <Text className="text-blue ">Pay with Wallet</Text>
                 </View>
               </View>
+
+              <Text className="text-blue line-clamp-2 leading-relaxed text-xs">
+                By clicking the button below, you agree to IBEDC’S
+              </Text>
+
+              <View className="w-auto flex flex-row items-center">
+                <Pressable
+                  //className="-mb-3"
+                  onPress={() => {
+                    Linking.openURL('https://ibedc.com/terms-of-service');
+                  }}>
+                  <Text className="text-orange leading-relaxed text-xs">
+                    terms and conditions
+                  </Text>
+                </Pressable>
+
+                <Text className="text-blue text-xs"> and </Text>
+
+                <Pressable
+                  //className="-mb-1"
+                  onPress={() => {
+                    Linking.openURL('https://ibedc.com/privacy');
+                  }}>
+                  <Text className="text-orange leading-relaxed text-xs">
+                    privacy policy
+                  </Text>
+                </Pressable>
+              </View>
             </View>
           </View>
         </View>
@@ -277,8 +314,7 @@ const Payment: FC = (): JSX.Element => {
           className={`${disabled ? 'bg-gray' : 'bg-orange'} ${
             isWallet ? 'block' : 'hidden'
           } h-14 w-full border-none rounded-3xl justify-center items-center my-6`}
-          //onPress={handlePayNow}
-        >
+          onPress={handlePayNow}>
           {accountType === 'Postpaid' ? (
             <Text className="text-white text-lg">Pay Bill</Text>
           ) : (

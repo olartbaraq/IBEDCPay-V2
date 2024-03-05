@@ -47,6 +47,8 @@ const SignUp: FC = (): React.JSX.Element => {
     navigation.navigate('Sign In');
   };
 
+  const fromWhere: string = 'SignUp';
+
   const methods = useForm<SignUpFormSchema>({
     resolver: zodResolver(signUpFormSchema),
     defaultValues: {
@@ -89,7 +91,7 @@ const SignUp: FC = (): React.JSX.Element => {
           message: 'Registration Successful',
           type: 'success',
         });
-        navigation.navigate('Verification', {email});
+        navigation.navigate('Verification', {email, fromWhere});
         methods.reset();
       }
     } catch (error: any) {

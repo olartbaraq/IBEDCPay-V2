@@ -12,7 +12,7 @@ import usePayments from '../hooks/usePayments';
 
 const PaymentHistory: FC = (): JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
-  const [refresh, setRefresh] = useState(false);
+  const [refresh, setRefresh] = useState<boolean>(false);
   const {data, isLoading, isSuccess, refetch} = usePayments();
   const [groupedItems, setGroupedItems] = useState<
     {date: string; payments: any[]}[]

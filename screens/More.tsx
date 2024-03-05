@@ -20,13 +20,13 @@ const More: FC = (): JSX.Element => {
     return;
   };
   const PolicyHandler = () => {
-    return;
+    navigation.navigate('Policy');
   };
   const FAQHandler = () => {
     return;
   };
   const HelpHandler = () => {
-    return;
+    navigation.navigate('Contact Us');
   };
   const BalanceHandler = () => {
     navigation.navigate('Outstanding Balance');
@@ -59,7 +59,12 @@ const More: FC = (): JSX.Element => {
       onPress: () => PolicyHandler(),
     },
     {id: 4, name: 'FAQ', icon_name: 'FAQ', onPress: () => FAQHandler()},
-    {id: 7, name: 'Help', icon_name: 'help', onPress: () => HelpHandler()},
+    {
+      id: 7,
+      name: 'Contact Us',
+      icon_name: 'help',
+      onPress: () => HelpHandler(),
+    },
     {
       id: 5,
       name: 'Outstanding Balance',

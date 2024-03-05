@@ -260,6 +260,7 @@ const OutstandingBalance: FC = (): JSX.Element => {
                     className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black`}
                     onBlur={onBlur}
                     placeholder={`12/07/01/0000-01`}
+                    keyboardType="numeric"
                     value={value}
                     onChangeText={onChange}
                     errorMessage={error?.message}
@@ -328,45 +329,47 @@ const OutstandingBalance: FC = (): JSX.Element => {
             animationType="slide"
             transparent={true}
             visible={modalVisible}>
-            <View className="w-[90%] px-4 h-2/3 mt-36 flex flex-col items-center justify-center border border-blue rounded-2xl bg-slate-700 opacity-80 self-center">
-              <Pressable onPress={() => setModalVisible(false)}>
-                <Icons
-                  name="close"
-                  size={hp(4)}
-                  color={'#FB6A0F'}
-                  style={{
-                    position: 'absolute',
-                    top: Platform.OS === 'android' ? hp(-4) : hp(-4),
-                    right: wp(-40),
-                  }}
-                />
-              </Pressable>
-
-              {/* Input Code View */}
-              <View className="px-4 w-full">
-                <Text className="text-white text-2xl self-center font-medium text-center leading-relaxed">
-                  Code has been sent to {selectedUser.user.email}
-                </Text>
-                <OtpInput
-                  numberOfDigits={6}
-                  focusColor="white"
-                  focusStickBlinkingDuration={1000}
-                  onTextChange={text => setOTP(text)}
-                  onFilled={text => setOTP(text)}
-                  theme={{
-                    containerStyle: styles.container,
-                    pinCodeTextStyle: styles.pinCodeText,
-                  }}
-                />
-
-                <Pressable
-                  onPress={validateHandler}
-                  className={`${
-                    disabled ? 'bg-gray' : 'bg-orange'
-                  } h-14 w-full border-none rounded-3xl justify-center items-center`}
-                  disabled={disabled}>
-                  <Text className="text-white text-xl">{verifyText}</Text>
+            <View style={styles.modalBackground}>
+              <View className="w-[90%] px-4 h-auto py-10 mt-60 flex flex-col items-center justify-center border border-blue rounded-2xl bg-white opacity-80 self-center">
+                <Pressable onPress={() => setModalVisible(false)}>
+                  <Icons
+                    name="close"
+                    size={hp(4)}
+                    color={'#FB6A0F'}
+                    style={{
+                      position: 'absolute',
+                      top: Platform.OS === 'android' ? hp(-4) : hp(-4),
+                      right: wp(-40),
+                    }}
+                  />
                 </Pressable>
+
+                {/* Input Code View */}
+                <View className="px-4 w-full">
+                  <Text className="text-blue text-2xl self-center font-medium text-center leading-relaxed">
+                    Code has been sent to {selectedUser.user.email}
+                  </Text>
+                  <OtpInput
+                    numberOfDigits={6}
+                    focusColor="red"
+                    focusStickBlinkingDuration={1000}
+                    onTextChange={text => setOTP(text)}
+                    onFilled={text => setOTP(text)}
+                    theme={{
+                      containerStyle: styles.container,
+                      pinCodeTextStyle: styles.pinCodeText,
+                    }}
+                  />
+
+                  <Pressable
+                    onPress={validateHandler}
+                    className={`${
+                      disabled ? 'bg-gray' : 'bg-orange'
+                    } h-14 w-full border-none rounded-3xl justify-center items-center`}
+                    disabled={disabled}>
+                    <Text className="text-white text-xl">{verifyText}</Text>
+                  </Pressable>
+                </View>
               </View>
             </View>
           </Modal>
@@ -377,22 +380,24 @@ const OutstandingBalance: FC = (): JSX.Element => {
             animationType="slide"
             transparent={true}
             visible={modalVisible}>
-            <View className="w-3/4 h-1/3 mt-80 flex flex-col items-center justify-center border border-blue rounded-2xl bg-slate-700 opacity-80 self-center">
-              <Pressable onPress={() => setModalVisible(false)}>
-                <Icons
-                  name="close"
-                  size={hp(3)}
-                  color={'#FB6A0F'}
-                  style={{
-                    position: 'absolute',
-                    top: Platform.OS === 'android' ? hp(-10.5) : hp(-10.5),
-                    right: wp(-30),
-                  }}
-                />
-              </Pressable>
-              <Text className="text-white font-bold text-lg text-center">
-                Kindly visit our office to get your outstanding balance
-              </Text>
+            <View style={styles.modalBackground}>
+              <View className="w-3/4 h-1/3 mt-80 flex flex-col items-center justify-center border border-blue rounded-2xl bg-white opacity-80 self-center">
+                <Pressable onPress={() => setModalVisible(false)}>
+                  <Icons
+                    name="close"
+                    size={hp(3)}
+                    color={'#FB6A0F'}
+                    style={{
+                      position: 'absolute',
+                      top: Platform.OS === 'android' ? hp(-10.5) : hp(-10.5),
+                      right: wp(-30),
+                    }}
+                  />
+                </Pressable>
+                <Text className="text-blue font-bold text-lg text-center">
+                  Kindly visit our office to get your outstanding balance
+                </Text>
+              </View>
             </View>
           </Modal>
         </View>
@@ -408,7 +413,13 @@ const styles = StyleSheet.create({
     marginVertical: hp(5),
   },
   pinCodeText: {
-    color: '#fff',
+    color: '#034273',
     fontFamily: 'Roboto-Regular',
+  },
+
+  modalBackground: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    marginTop: Platform.OS === 'ios' ? windowHeight * 0.05 : 0,
   },
 });

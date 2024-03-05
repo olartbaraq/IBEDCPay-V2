@@ -127,6 +127,7 @@ const AddMeter: FC = (): React.JSX.Element => {
                       className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl`}
                       onBlur={onBlur}
                       placeholder="12/07/01/0000-01"
+                      keyboardType="numeric"
                       value={value}
                       onChangeText={onChange}
                       errorMessage={error?.message}

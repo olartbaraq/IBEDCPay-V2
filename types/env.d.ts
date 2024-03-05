@@ -16,6 +16,11 @@ declare module '@env' {
   export const get_balance_url: string;
   export const get_history_url: string;
   export const show_balance_url: string;
+  export const help_url: string;
+  export const wallet_history_url: string;
+  export const forgot_password_url: string;
+  export const verify_password_url: string;
+  export const change_password_url: string;
   export const merchantCode: string;
   export const publicKey: string;
 }

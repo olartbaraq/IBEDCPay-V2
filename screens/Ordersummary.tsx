@@ -27,6 +27,7 @@ import {StackNavigationProp} from '@react-navigation/stack';
 import {showMessage, hideMessage} from 'react-native-flash-message';
 import HomepageHeader from '../components/HomepageHeader';
 import {updatePayment} from '../reduxfeatures/paymentSlice';
+import numeral from 'numeral';
 
 const Ordersummary: FC = (): JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
@@ -73,6 +74,14 @@ const Ordersummary: FC = (): JSX.Element => {
     console.log(body);
 
     try {
+      if (parseFloat(data.amount) < 500) {
+        showMessage({
+          message: `Amount cannot be below ₦500`,
+          type: 'danger',
+        });
+        return;
+      }
+
       setDisabled(true);
 
       const response = await axios.post(process_payment_url, body, {
@@ -147,7 +156,8 @@ const Ordersummary: FC = (): JSX.Element => {
                     className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl`}
                     onBlur={onBlur}
                     placeholder="1000"
-                    value={value}
+                    keyboardType="numeric"
+                    value={numeral(value).format('0,0')}
                     onChangeText={onChange}
                     errorMessage={error?.message}
                   />
@@ -234,6 +244,7 @@ const Ordersummary: FC = (): JSX.Element => {
                     className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl`}
                     onBlur={onBlur}
                     placeholder="12/07/01/0000-01"
+                    keyboardType="numeric"
                     value={value}
                     onChangeText={onChange}
                     errorMessage={error?.message}

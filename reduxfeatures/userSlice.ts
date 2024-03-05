@@ -22,6 +22,11 @@ const initialState: User = {
     latitude: '',
     longitude: '',
   },
+  account: {
+    account_no: '',
+    account_name: '',
+    bank_name: '',
+  },
 };
 
 export const userSlice = createSlice({

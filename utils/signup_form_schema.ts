@@ -8,9 +8,7 @@ const passwordRegexp = new RegExp(
   /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[\W_]).{8,}$/im,
 );
 
-const amountRegexp = new RegExp(
-  /^(?!0*(?:[0-9]{1,3}|(?:[1-9][0-9]{3,})))\d+$/im,
-);
+//const amountRegexp = new RegExp(/^(?:500|[1-9]\d{2,})/);
 
 const FIELD_REQUIRED_STR = 'This field is required';
 
@@ -80,7 +78,7 @@ export const orderSummaryFormSchema = z.object({
     .min(10, 'Minimum 10 characters')
     .max(20, 'Maximum 20 characters'),
 
-  amount: z
+  amount: z.coerce
     .string({
       invalid_type_error: 'Amount must be a string',
       required_error: FIELD_REQUIRED_STR,
@@ -110,8 +108,48 @@ export const balanceFormSchema = z.object({
     .min(1, 'Amount cannot be empty'),
 });
 
+export const helpFormSchema = z.object({
+  message: z
+    .string({
+      required_error: FIELD_REQUIRED_STR,
+      invalid_type_error: 'Message must be of word of alphabets',
+    })
+    .min(1, {
+      message: 'Message cannot be empty',
+    }),
+  subject: z
+    .string({
+      invalid_type_error: 'Subject must be a string',
+      required_error: FIELD_REQUIRED_STR,
+    })
+    .min(1, 'Subject cannot be empty'),
+  uniqueCode: z
+    .string({
+      invalid_type_error: 'Subject must be a string',
+      required_error: FIELD_REQUIRED_STR,
+    })
+    .min(1, 'Account number cannot be empty'),
+});
+
+export const confirmPassswordSchema = z.object({
+  password: z
+    .string({
+      invalid_type_error: 'Password must be a string',
+      required_error: FIELD_REQUIRED_STR,
+    })
+    .regex(passwordRegexp, "Password doesn't meet requirement"),
+  confirmPassword: z
+    .string({
+      invalid_type_error: 'Confirm Password must be a string',
+      required_error: FIELD_REQUIRED_STR,
+    })
+    .regex(passwordRegexp, "Password doesn't meet requirement"),
+});
+
 export type SignUpFormSchema = z.infer<typeof signUpFormSchema>;
 export type SignInFormSchema = z.infer<typeof signInFormSchema>;
 export type AddMeterFormSchema = z.infer<typeof addMeterFormSchema>;
 export type OrderSummaryFormSchema = z.infer<typeof orderSummaryFormSchema>;
 export type BalanceFormSchema = z.infer<typeof balanceFormSchema>;
+export type HelpFormSchema = z.infer<typeof helpFormSchema>;
+export type ConfirmPassswordSchema = z.infer<typeof confirmPassswordSchema>;

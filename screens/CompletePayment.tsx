@@ -21,11 +21,16 @@ import {
   useRoute,
 } from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
-import {CompletePaymemtPayload, CompletePaymentParams} from '../types/typings';
+import {
+  CompletePaymemtPayload,
+  CompletePaymentParams,
+  CompletePaymentResponse,
+} from '../types/typings';
 import {userSelector} from '../reduxfeatures/userSlice';
 import {hp, windowHeight, windowWidth} from '../utils/globalVariables';
 import LoadingScreen from '../components/LoadingScreen';
 import {showMessage} from 'react-native-flash-message';
+import numeral from 'numeral';
 
 const CompletePayment: FC = (): JSX.Element => {
   const paymentToUse = useAppSelector(paymentSelector);
@@ -34,8 +39,16 @@ const CompletePayment: FC = (): JSX.Element => {
 
   const {data, parseData, accountType, Provider} =
     route.params as CompletePaymentParams;
-  const [completePayment, setCompletePaymentData] = useState<{} | null>(null);
+  const [completePayment, setCompletePaymentData] =
+    useState<CompletePaymentResponse | null>(null);
   const selectedUser = useAppSelector(userSelector);
+
+  function generateSixteenDigit(): string {
+    const min = 100000000000000;
+    const max = 999999999999999;
+
+    return String(Math.floor(Math.random() * (max - min + 1)) + min);
+  }
 
   useEffect(() => {
     const sendToCompletePayment = async () => {
@@ -59,17 +72,34 @@ const CompletePayment: FC = (): JSX.Element => {
           accountType === 'Prepaid'
             ? paymentToUse.payload.meter_no
             : paymentToUse.payload.account_number,
-        payRef: parseData?.flwRef ?? data?.transaction_id,
+        payRef:
+          Provider === 'Polaris'
+            ? parseData?.flwRef ?? data?.transaction_id
+            : generateSixteenDigit(),
       };
 
       console.log(body);
 
       try {
-        if (
-          parseData?.status === 'successful' ||
-          data?.status === 'successful' ||
-          data?.status === 'completed'
-        ) {
+        if (Provider === 'Polaris') {
+          if (
+            parseData?.status === 'successful' ||
+            data?.status === 'successful' ||
+            data?.status === 'completed'
+          ) {
+            const completePaymentdata = await axios.post(
+              complete_payment_url,
+              body,
+              {
+                headers: headers,
+              },
+            );
+
+            setCompletePaymentData(completePaymentdata.data);
+
+            console.log(completePaymentdata.data);
+          }
+        } else {
           const completePaymentdata = await axios.post(
             complete_payment_url,
             body,
@@ -105,11 +135,9 @@ const CompletePayment: FC = (): JSX.Element => {
 
   return (
     <CustomStatusBar>
-      {parseData?.status === 'successful' ||
-      data?.status === 'successful' ||
-      data?.status === 'completed' ? (
+      {completePayment !== null ? (
         <>
-          {completePayment ? (
+          {completePayment?.success === true ? (
             <View style={styles.successView}>
               <Image
                 style={styles.image}
@@ -139,27 +167,27 @@ const CompletePayment: FC = (): JSX.Element => {
               </Pressable>
             </View>
           ) : (
-            <LoadingScreen />
+            <View style={styles.successView}>
+              <Image
+                style={styles.image2}
+                source={require('../assets/images/error.png')}
+              />
+              <Text style={styles.text_sucess}>Payment Failed!</Text>
+
+              <Pressable style={styles.returnButton} onPress={repayHandler}>
+                <Icons
+                  name={'arrowleft'}
+                  color={'#034273'}
+                  size={hp(2.5)}
+                  style={''}
+                />
+                <Text style={styles.returnText}>Go back to Payment!</Text>
+              </Pressable>
+            </View>
           )}
         </>
       ) : (
-        <View style={styles.successView}>
-          <Image
-            style={styles.image2}
-            source={require('../assets/images/error.png')}
-          />
-          <Text style={styles.text_sucess}>Payment Cancelled!</Text>
-
-          <Pressable style={styles.returnButton} onPress={repayHandler}>
-            <Icons
-              name={'arrowleft'}
-              color={'#034273'}
-              size={hp(2.5)}
-              style={''}
-            />
-            <Text style={styles.returnText}>Go back to Payment!</Text>
-          </Pressable>
-        </View>
+        <LoadingScreen />
       )}
     </CustomStatusBar>
   );

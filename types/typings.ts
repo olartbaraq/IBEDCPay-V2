@@ -2,6 +2,7 @@ import {GestureResponderEvent} from 'react-native';
 
 export type VerificationParams = {
   email: string;
+  fromWhere: string;
 };
 
 export type AccountTypeParams = {
@@ -50,7 +51,7 @@ export type SignUpParams = {
 
 export type VerifyParams = {
   email: string;
-  pin: string;
+  pin?: string;
 };
 
 export type User = {
@@ -72,6 +73,11 @@ export type User = {
   location: {
     latitude: string;
     longitude: string;
+  };
+  account: {
+    account_no: string;
+    account_name: string;
+    bank_name: string;
   };
 };
 
@@ -95,6 +101,11 @@ export type UserResponse = {
     location: {
       latitude: string;
       longitude: string;
+    };
+    account: {
+      account_no: string;
+      account_name: string;
+      bank_name: string;
     };
   };
   message: string;
@@ -198,4 +209,27 @@ export type BalanceParams = {
   account_no: string;
   email: string;
   pin?: string;
+};
+
+export type ContactUsParams = {
+  unique_code: string;
+  message: string;
+  subject: string;
+  account_type: string;
+};
+
+export type CompletePaymentResponse = {
+  message: string;
+  success: boolean;
+};
+
+export type ForgotPasswordParams = {
+  email?: string;
+  pin?: string;
+  password: string;
+  confirm_password: string;
+};
+
+export type WalletFundingParams = {
+  Amount: string;
 };

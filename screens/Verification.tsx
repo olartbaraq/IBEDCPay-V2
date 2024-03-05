@@ -11,14 +11,20 @@ import {VerificationParams, VerifyParams} from '../types/typings';
 import {OtpInput} from 'react-native-otp-entry';
 import CustomStatusBar from '../components/Statusbar';
 import {hp, wp} from '../utils/globalVariables';
-import {verify_url, app_secret, app_token, retry_pin_url} from '@env';
+import {
+  verify_url,
+  verify_password_url,
+  app_secret,
+  app_token,
+  retry_pin_url,
+} from '@env';
 import axios from 'axios';
 import {showMessage, hideMessage} from 'react-native-flash-message';
 
 const Verification: FC = (): React.JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
   const route = useRoute<RouteProp<ParamListBase, 'Verification'>>();
-  const {email} = route.params as VerificationParams;
+  const {email, fromWhere} = route.params as VerificationParams;
   const [OTP, setOTP] = useState<string>('');
   const [verifyText, setVerifyText] = useState<string>('Verify');
   const [disabled, setDisabled] = useState<boolean>(false);
@@ -50,22 +56,39 @@ const Verification: FC = (): React.JSX.Element => {
       pin: OTP,
     };
 
+    const gotoWhichUrl = (value: string): string => {
+      if (value === 'ForgotPassword') {
+        return verify_password_url;
+      } else {
+        return verify_url;
+      }
+    };
+
     try {
-      const verifyResponse = await axios.post(verify_url, body, {
+      //console.log(gotoWhichUrl(fromWhere));
+
+      const verifyResponse = await axios.post(gotoWhichUrl(fromWhere), body, {
         headers: headers,
       });
+
+      const pin: string = verifyResponse.data?.payload?.payload?.pin;
+
       if (verifyResponse.status === 200) {
         showMessage({
           message: 'Verification Successful',
           type: 'success',
         });
-        navigation.navigate('AddMeter', {email});
+        if (fromWhere === 'SignUp') {
+          navigation.navigate('AddMeter', {email});
+        } else {
+          navigation.navigate('Confirm Password', {email, pin});
+        }
       }
     } catch (error: any) {
       const errorBody = error.response.data;
 
       showMessage({
-        message: `${errorBody.message}`,
+        message: `${errorBody.payload}`,
         type: 'danger',
       });
     } finally {
@@ -84,7 +107,7 @@ const Verification: FC = (): React.JSX.Element => {
       });
       if (retryResponse.status === 200) {
         showMessage({
-          message: 'Email Sent Successfully',
+          message: 'Code Sent Successfully',
           type: 'info',
         });
       }

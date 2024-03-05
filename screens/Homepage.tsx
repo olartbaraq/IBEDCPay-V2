@@ -42,7 +42,7 @@ const Homepage: FC = (): JSX.Element => {
 
   const getOneTimeLocation = () => {
     Geolocation.getCurrentPosition(
-      position => {
+      (position: any) => {
         const currentLongitude = JSON.stringify(position.coords.longitude);
 
         const currentLatitude = JSON.stringify(position.coords.latitude);
@@ -51,7 +51,7 @@ const Homepage: FC = (): JSX.Element => {
 
         setCurrentLatitude(currentLatitude);
       },
-      error => {
+      (error: any) => {
         setLocationStatus(error.message);
       },
       {
@@ -64,7 +64,7 @@ const Homepage: FC = (): JSX.Element => {
 
   const subscribeLocation = () => {
     watchID = Geolocation.watchPosition(
-      position => {
+      (position: any) => {
         const currentLongitude = JSON.stringify(position.coords.longitude);
 
         const currentLatitude = JSON.stringify(position.coords.latitude);
@@ -73,7 +73,7 @@ const Homepage: FC = (): JSX.Element => {
 
         setCurrentLatitude(currentLatitude);
       },
-      error => {
+      (error: any) => {
         setLocationStatus(error.message);
       },
       {
