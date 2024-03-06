@@ -14,7 +14,7 @@ const More: FC = (): JSX.Element => {
   const {mutate} = useLogout();
 
   const ProfileHandler = () => {
-    return;
+    navigation.navigate('Profile');
   };
   const SettingsHandler = () => {
     return;
@@ -23,7 +23,7 @@ const More: FC = (): JSX.Element => {
     navigation.navigate('Policy');
   };
   const FAQHandler = () => {
-    return;
+    navigation.navigate('FAQ');
   };
   const HelpHandler = () => {
     navigation.navigate('Contact Us');

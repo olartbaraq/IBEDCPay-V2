@@ -33,6 +33,7 @@ export function checkPassword(password: string): boolean {
 }
 
 import {Dimensions} from 'react-native';
+import {FAQ} from '../types/typings';
 
 export const windowHeight = Dimensions.get('window').height;
 export const windowWidth = Dimensions.get('window').width;

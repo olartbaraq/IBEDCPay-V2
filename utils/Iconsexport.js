@@ -169,6 +169,16 @@ const Icons = ({name, size, color, style}) => {
         />
       );
       break;
+    case 'chevron-up':
+      return (
+        <FontAwesomeIcons
+          name="chevron-up"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
     case 'chevron-right':
       return (
         <FontAwesomeIcons

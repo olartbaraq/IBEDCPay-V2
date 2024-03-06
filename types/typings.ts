@@ -233,3 +233,14 @@ export type ForgotPasswordParams = {
 export type WalletFundingParams = {
   Amount: string;
 };
+
+export type FAQ = {
+  title: string;
+  content: string;
+};
+
+export type ProfileParams = {
+  id: number;
+  title: string;
+  value: string;
+};

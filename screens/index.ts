@@ -25,6 +25,7 @@ import ForgotPassword from './ForgotPassword';
 import ConfirmPassword from './ConfirmPassword';
 import PolarisCompletePayment from './PolarisCompletePayment';
 import Policy from './Policy';
+import FAQ from './FAQ';
 export {
   OnboardingAll,
   SignIn,
@@ -51,6 +52,7 @@ export {
   ConfirmPassword,
   PolarisCompletePayment,
   Policy,
+  FAQ,
   Error404,
   InitializeError,
 };

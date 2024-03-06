@@ -24,6 +24,8 @@ import {
   ConfirmPassword,
   PolarisCompletePayment,
   Policy,
+  FAQ,
+  Profile,
 } from '../screens';
 import BottomTab from './BottomTab';
 
@@ -80,6 +82,8 @@ function RootStack() {
             />
             <Stack.Screen name="Wallet Method" component={WalletMethod} />
             <Stack.Screen name="Policy" component={Policy} />
+            <Stack.Screen name="FAQ" component={FAQ} />
+            <Stack.Screen name="Profile" component={Profile} />
             <Stack.Screen name="Error404" component={Error404} />
             <Stack.Screen name="InitializeError" component={InitializeError} />
           </Stack.Navigator>
