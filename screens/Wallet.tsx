@@ -224,11 +224,11 @@ const Wallet: FC = (): JSX.Element => {
         </ScrollView>
       </View>
 
-      <View className="w-full items-center justify-center flex flex-col">
+      <View className="w-auto items-center justify-center flex flex-col">
         <Modal animationType="slide" transparent={true} visible={modalVisible}>
           <View style={styles.modalBackground}>
             <View
-              className={`w-[90%] px-4 h-1/3 ${
+              className={`w-auto mx-6 px-4 h-auto ${
                 Platform.OS === 'ios' ? 'mt-96' : 'mt-80'
               } flex flex-col items-center justify-center border border-blue rounded-2xl bg-slate-100 opacity-80 self-center`}>
               <Pressable onPress={() => setModalVisible(false)}>
@@ -238,15 +238,15 @@ const Wallet: FC = (): JSX.Element => {
                   color={'#FB6A0F'}
                   style={{
                     position: 'absolute',
-                    top: Platform.OS === 'android' ? hp(-5) : hp(-5),
-                    right: wp(-40),
+                    top: Platform.OS === 'android' ? hp(1) : hp(1),
+                    right: Platform.OS === 'android' ? wp(-40) : wp(-42),
                   }}
                 />
               </Pressable>
 
               {/* Input Amount to Fund View */}
-              <View className="px-4 w-auto">
-                <Text className="text-base font-bold">
+              <View className="px-4 py-10 w-auto ">
+                <Text className="text-base font-bold text-black">
                   Kindly input the amount you would like to fund in box below
                 </Text>
 

@@ -133,7 +133,7 @@ const SignUp: FC = (): React.JSX.Element => {
             />
           </View>
           {/* Create account test */}
-          <Text className="text-5xl px-5 self-start text-black font-bold">
+          <Text className="text-3xl px-5 self-start text-black font-bold">
             Create your Account
           </Text>
 
@@ -151,7 +151,7 @@ const SignUp: FC = (): React.JSX.Element => {
                     <View className="w-full relative">
                       <TextInput
                         label="Name"
-                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl "
+                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black"
                         onBlur={onBlur}
                         placeholder="Abolade Nnamdi"
                         value={value}
@@ -184,7 +184,7 @@ const SignUp: FC = (): React.JSX.Element => {
                     <View className="w-full relative">
                       <TextInput
                         label="Email"
-                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl"
+                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black"
                         onBlur={onBlur}
                         placeholder="emeka@example.com"
                         value={value}
@@ -217,7 +217,7 @@ const SignUp: FC = (): React.JSX.Element => {
                     <View className="w-full relative">
                       <TextInput
                         label="Password"
-                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl"
+                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black"
                         onBlur={onBlur}
                         placeholder="***************"
                         secureTextEntry={eyeopen}
@@ -251,13 +251,19 @@ const SignUp: FC = (): React.JSX.Element => {
                       </Pressable>
 
                       <View className="flex flex-col space-y-2 items-start px-2">
-                        <Text>Password must be minimum of 8 characters</Text>
-                        <Text>Password must be contain at least a number</Text>
-                        <Text>Password must be contain at least a symbol</Text>
-                        <Text>
+                        <Text className="text-black">
+                          Password must be minimum of 8 characters
+                        </Text>
+                        <Text className="text-black">
+                          Password must be contain at least a number
+                        </Text>
+                        <Text className="text-black">
+                          Password must be contain at least a symbol
+                        </Text>
+                        <Text className="text-black">
                           Password must be contain an upper case letter
                         </Text>
-                        <Text>
+                        <Text className="text-black">
                           Password must be contain a lower case letter
                         </Text>
                       </View>
@@ -277,7 +283,7 @@ const SignUp: FC = (): React.JSX.Element => {
                     <View className=" mt-4 w-full relative">
                       <TextInput
                         label="Phone Number"
-                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl"
+                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black"
                         onBlur={onBlur}
                         placeholder="08012345678"
                         keyboardType="decimal-pad"

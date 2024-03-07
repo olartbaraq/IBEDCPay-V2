@@ -154,7 +154,7 @@ const SignIn: FC = (): React.JSX.Element => {
                     <View className="w-full relative">
                       <TextInput
                         label="Email"
-                        className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl`}
+                        className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black`}
                         onBlur={onBlur}
                         placeholder="emeka@example.com"
                         value={value}
@@ -189,7 +189,7 @@ const SignIn: FC = (): React.JSX.Element => {
                     <View className="w-full relative">
                       <TextInput
                         label="Password"
-                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl"
+                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black"
                         onBlur={onBlur}
                         placeholder="***************"
                         secureTextEntry={eyeopen}
@@ -241,7 +241,9 @@ const SignIn: FC = (): React.JSX.Element => {
           <Pressable
             onPress={GotoForgotPassword}
             className="w-full items-center justify-center">
-            <Text className="text-xl font-bold">Forgot password?</Text>
+            <Text className="text-xl font-bold text-black">
+              Forgot password?
+            </Text>
           </Pressable>
 
           {/* Already have an account  */}

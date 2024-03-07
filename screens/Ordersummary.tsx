@@ -50,7 +50,7 @@ const Ordersummary: FC = (): JSX.Element => {
 
   const {control, setValue, watch, handleSubmit} = methods;
 
-  const accountType = watch('accountType', 'Prepaid');
+  const accountType = watch('accountType', 'Postpaid');
   const accountNumber = watch('meterNo', '');
 
   const onSubmit: SubmitHandler<OrderSummaryFormSchema> = async data => {
@@ -93,7 +93,7 @@ const Ordersummary: FC = (): JSX.Element => {
         dispatch(updatePayment(data));
         //console.log(data);
         navigation.navigate('Payment', {accountType});
-        methods.reset();
+        //methods.reset();
       }
     } catch (error: any) {
       const errorBody = error.response.data;
@@ -153,7 +153,7 @@ const Ordersummary: FC = (): JSX.Element => {
                 <View className="w-full relative">
                   <TextInput
                     label="Amount"
-                    className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl`}
+                    className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black`}
                     onBlur={onBlur}
                     placeholder="1000"
                     keyboardType="numeric"
@@ -192,7 +192,7 @@ const Ordersummary: FC = (): JSX.Element => {
                   <View
                     className={`outline-none flex items-center justify-center bg-slate-200 h-14 w-full rounded-xl ${
                       Platform.OS === 'android' ? 'px-6' : 'px-12'
-                    } mb-5 text-xl`}>
+                    } mb-5`}>
                     <RNPickerSelect
                       onValueChange={value => onChange(value)}
                       items={[
@@ -212,6 +212,14 @@ const Ordersummary: FC = (): JSX.Element => {
                         )
                       }
                       doneText="OK"
+                      style={{
+                        inputAndroid: {
+                          color: '#000',
+                        },
+                        inputIOS: {
+                          color: '#000',
+                        },
+                      }}
                       placeholder={{
                         label: 'Select Accounttype...',
                         value: null,
@@ -241,7 +249,7 @@ const Ordersummary: FC = (): JSX.Element => {
                 <View className="w-full relative">
                   <TextInput
                     label="Meter/Account Number"
-                    className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl`}
+                    className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black`}
                     onBlur={onBlur}
                     placeholder="12/07/01/0000-01"
                     keyboardType="numeric"
@@ -280,7 +288,7 @@ const Ordersummary: FC = (): JSX.Element => {
                   <View
                     className={`outline-none flex items-center justify-center bg-slate-200 h-14 w-full rounded-xl ${
                       Platform.OS === 'android' ? 'px-6' : 'px-12'
-                    } mb-5 text-xl`}>
+                    } mb-5 text-xl text-black`}>
                     <RNPickerSelect
                       onValueChange={value => setOwnerType(value)}
                       items={[
@@ -300,6 +308,14 @@ const Ordersummary: FC = (): JSX.Element => {
                         )
                       }
                       doneText="OK"
+                      style={{
+                        inputAndroid: {
+                          color: '#000',
+                        },
+                        inputIOS: {
+                          color: '#000',
+                        },
+                      }}
                       placeholder={{label: 'Select User...', value: null}}
                       useNativeAndroidPickerStyle={true}
                     />
@@ -329,5 +345,3 @@ const Ordersummary: FC = (): JSX.Element => {
 };
 
 export default Ordersummary;
-
-const styles = StyleSheet.create({});

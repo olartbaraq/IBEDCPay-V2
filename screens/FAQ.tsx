@@ -33,7 +33,7 @@ const AccordionView: FC = (): JSX.Element => {
         {SECTIONS.map((section, index: number) => (
           <React.Fragment key={index}>
             <AccordionItem title={section.title}>
-              <Text>{section.content} </Text>
+              <Text className="text-black">{section.content} </Text>
             </AccordionItem>
           </React.Fragment>
         ))}

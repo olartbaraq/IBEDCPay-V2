@@ -221,6 +221,7 @@ export type ContactUsParams = {
 export type CompletePaymentResponse = {
   message: string;
   success: boolean;
+  payload?: any;
 };
 
 export type ForgotPasswordParams = {

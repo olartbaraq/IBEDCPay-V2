@@ -109,7 +109,7 @@ const AddMeter: FC = (): React.JSX.Element => {
 
       {/* Add Meter/Account Number View */}
       <View className="p-5 w-full flex flex-col space-y-12 items-center">
-        <Text>Enter Meter/Account Number</Text>
+        <Text className="text-blue">Enter Meter/Account Number</Text>
 
         <View className="flex flex-col space-y-10 items-center w-full">
           <FormProvider {...methods}>
@@ -124,7 +124,7 @@ const AddMeter: FC = (): React.JSX.Element => {
                   <View className="w-full relative">
                     <TextInput
                       label="Meter/Account Number"
-                      className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl`}
+                      className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black`}
                       onBlur={onBlur}
                       placeholder="12/07/01/0000-01"
                       keyboardType="numeric"

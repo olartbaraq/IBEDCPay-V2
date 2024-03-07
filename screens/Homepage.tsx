@@ -248,7 +248,7 @@ const Homepage: FC = (): JSX.Element => {
                 {selectedUser.user.email_verified_at === null ? (
                   <Text className="text-xl text-black">Pay Bills</Text>
                 ) : (
-                  <Text className="">Buy Energy</Text>
+                  <Text className="text-xl text-black">Buy Energy</Text>
                 )}
               </View>
 

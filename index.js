@@ -15,7 +15,7 @@ const inAppUpdates = new SpInAppUpdates(
 );
 
 // curVersion is optional if you don't provide it will automatically take from the app using react-native-device-info
-inAppUpdates.checkNeedsUpdate({curVersion: '1.0.0'}).then(result => {
+inAppUpdates.checkNeedsUpdate({curVersion: '2.0.0'}).then(result => {
   if (result.shouldUpdate) {
     let updateOptions = {};
     if (Platform.OS === 'android') {

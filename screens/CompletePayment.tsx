@@ -72,46 +72,23 @@ const CompletePayment: FC = (): JSX.Element => {
           accountType === 'Prepaid'
             ? paymentToUse.payload.meter_no
             : paymentToUse.payload.account_number,
-        payRef:
-          Provider === 'Polaris'
-            ? parseData?.flwRef ?? data?.transaction_id
-            : generateSixteenDigit(),
+        payRef: generateSixteenDigit(),
       };
 
       console.log(body);
 
       try {
-        if (Provider === 'Polaris') {
-          if (
-            parseData?.status === 'successful' ||
-            data?.status === 'successful' ||
-            data?.status === 'completed'
-          ) {
-            const completePaymentdata = await axios.post(
-              complete_payment_url,
-              body,
-              {
-                headers: headers,
-              },
-            );
+        const completePaymentdata = await axios.post(
+          complete_payment_url,
+          body,
+          {
+            headers: headers,
+          },
+        );
 
-            setCompletePaymentData(completePaymentdata.data);
+        setCompletePaymentData(completePaymentdata.data);
 
-            console.log(completePaymentdata.data);
-          }
-        } else {
-          const completePaymentdata = await axios.post(
-            complete_payment_url,
-            body,
-            {
-              headers: headers,
-            },
-          );
-
-          setCompletePaymentData(completePaymentdata.data);
-
-          console.log(completePaymentdata.data);
-        }
+        console.log(completePaymentdata.data);
       } catch (error: any) {
         console.log(error);
         const errorBody = error.response.data;
@@ -173,6 +150,9 @@ const CompletePayment: FC = (): JSX.Element => {
                 source={require('../assets/images/error.png')}
               />
               <Text style={styles.text_sucess}>Payment Failed!</Text>
+              <Text className="text-red-600 text-base mb-5">
+                {completePayment.payload}
+              </Text>
 
               <Pressable style={styles.returnButton} onPress={repayHandler}>
                 <Icons

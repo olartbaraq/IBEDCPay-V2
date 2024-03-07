@@ -60,7 +60,7 @@ const WalletMethod: FC = (): JSX.Element => {
 
       <Text className="w-full px-6 flex flex-row items-center">
         <Text className="text-gray text-lg">Kindly pay </Text>
-        <Text className="text-xl font-bold">
+        <Text className="text-xl font-bold text-black">
           ₦{numeral(Amount).format('0,0.00')}{' '}
         </Text>
         <Text className="text-gray text-lg">

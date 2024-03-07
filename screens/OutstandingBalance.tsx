@@ -228,6 +228,14 @@ const OutstandingBalance: FC = (): JSX.Element => {
                         )
                       }
                       doneText="OK"
+                      style={{
+                        inputAndroid: {
+                          color: '#000',
+                        },
+                        inputIOS: {
+                          color: '#000',
+                        },
+                      }}
                       placeholder={{
                         label: 'Select Accounttype...',
                         value: null,
@@ -330,7 +338,7 @@ const OutstandingBalance: FC = (): JSX.Element => {
             transparent={true}
             visible={modalVisible}>
             <View style={styles.modalBackground}>
-              <View className="w-[90%] px-4 h-auto py-10 mt-60 flex flex-col items-center justify-center border border-blue rounded-2xl bg-white opacity-80 self-center">
+              <View className="w-auto px-4 h-auto py-10 mt-60 flex flex-col items-center justify-center border border-blue rounded-2xl bg-white opacity-80 self-center">
                 <Pressable onPress={() => setModalVisible(false)}>
                   <Icons
                     name="close"
@@ -365,7 +373,7 @@ const OutstandingBalance: FC = (): JSX.Element => {
                     onPress={validateHandler}
                     className={`${
                       disabled ? 'bg-gray' : 'bg-orange'
-                    } h-14 w-full border-none rounded-3xl justify-center items-center`}
+                    } h-14 w-auto border-none rounded-3xl justify-center items-center`}
                     disabled={disabled}>
                     <Text className="text-white text-xl">{verifyText}</Text>
                   </Pressable>

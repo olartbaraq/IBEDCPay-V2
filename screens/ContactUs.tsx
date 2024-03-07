@@ -2,6 +2,7 @@ import {
   Linking,
   Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -128,151 +129,155 @@ const ContactUs: FC = (): JSX.Element => {
         </Pressable>
       </View>
 
-      <View className="w-full px-6 flex flex-col items-center">
-        <Text className="text-blue text-2xl">GET IN TOUCH</Text>
-      </View>
-
-      <View className="flex flex-col p-6 space-y-10 items-center w-full">
-        <FormProvider {...methods}>
-          <Controller
-            control={methods.control}
-            name="subject"
-            render={({
-              field: {onChange, onBlur, value},
-              fieldState: {error},
-            }) => {
-              return (
-                <View className="w-full relative">
-                  <TextInput
-                    label="Subject"
-                    className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl`}
-                    onBlur={onBlur}
-                    placeholder=""
-                    value={value}
-                    onChangeText={onChange}
-                    errorMessage={error?.message}
-                  />
-                  <Icons
-                    name={'subject'}
-                    size={hp(2)}
-                    color={'#FF8000'}
-                    style={{
-                      position: 'absolute',
-                      top: Platform.OS === 'android' ? hp(5) : hp(4.5),
-                      left: wp(2),
-                    }}
-                  />
-                </View>
-              );
-            }}
-          />
-
-          <Controller
-            control={methods.control}
-            name="uniqueCode"
-            render={({
-              field: {onChange, onBlur, value},
-              fieldState: {error},
-            }) => {
-              return (
-                <View className="w-full relative">
-                  <TextInput
-                    label="Meter/Account Number"
-                    className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl"
-                    onBlur={onBlur}
-                    //placeholder="***************"
-                    //secureTextEntry={eyeopen}
-                    value={value}
-                    onChangeText={onChange}
-                    //importantForAutofill="yes"
-                    errorMessage={error?.message}
-                  />
-                  <Icons
-                    name={'edit-name'}
-                    size={hp(2)}
-                    color={'#FF8000'}
-                    style={{
-                      position: 'absolute',
-                      top: Platform.OS === 'android' ? hp(4.3) : hp(4),
-                      left: wp(2),
-                    }}
-                  />
-                </View>
-              );
-            }}
-          />
-          <Controller
-            control={methods.control}
-            name="message"
-            render={({
-              field: {onChange, onBlur, value},
-              fieldState: {error},
-            }) => {
-              return (
-                <View className="w-full relative">
-                  <TextInput
-                    label="Message"
-                    style={{textAlignVertical: 'top'}}
-                    className={`outline-none flex items-center justify-center bg-slate-200 h-32 rounded-xl px-12 ${
-                      Platform.OS === 'ios' ? 'py-3' : ''
-                    } mb-5`}
-                    onBlur={onBlur}
-                    keyboardType="default"
-                    inputMode="text"
-                    multiline={true}
-                    numberOfLines={10}
-                    value={value}
-                    onChangeText={onChange}
-                    errorMessage={error?.message}
-                  />
-                  <Icons
-                    name={'edit-name'}
-                    size={hp(2)}
-                    color={'#FF8000'}
-                    style={{
-                      position: 'absolute',
-                      top: Platform.OS === 'android' ? hp(4.3) : hp(4),
-                      left: wp(2),
-                    }}
-                  />
-                </View>
-              );
-            }}
-          />
-          <TouchableOpacity
-            onPress={methods.handleSubmit(onSubmit, onError)}
-            className={`${
-              disabled ? 'bg-gray' : 'bg-blue'
-            } h-20 w-20 rounded-full items-center justify-center`}
-            disabled={disabled}>
-            <Icons
-              name={'send-circle-outline'}
-              size={hp(5)}
-              color={'#FF8000'}
-              style={''}
-            />
-          </TouchableOpacity>
-        </FormProvider>
-      </View>
-
-      <View className="w-full px-6 flex flex-col items-start">
-        <Text className="text-gray text-sm leading-relaxed">
-          You can also reach us at our other media channels below
-        </Text>
-
-        <View className="w-full flex flex-col items-start">
-          {Channels.map(channel => (
-            <Pressable
-              onPress={() => {
-                Linking.openURL(`${channel.link}`);
-              }}
-              className="flex flex-row items-center space-x-2"
-              key={channel.id}>
-              <Text className="self-start text-xs">{channel.name}</Text>
-            </Pressable>
-          ))}
+      <ScrollView>
+        <View className="w-full px-6 flex flex-col items-center">
+          <Text className="text-blue text-2xl">GET IN TOUCH</Text>
         </View>
-      </View>
+
+        <View className="flex flex-col p-6 space-y-10 items-center w-full">
+          <FormProvider {...methods}>
+            <Controller
+              control={methods.control}
+              name="subject"
+              render={({
+                field: {onChange, onBlur, value},
+                fieldState: {error},
+              }) => {
+                return (
+                  <View className="w-full relative">
+                    <TextInput
+                      label="Subject"
+                      className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-lg text-black`}
+                      onBlur={onBlur}
+                      placeholder=""
+                      value={value}
+                      onChangeText={onChange}
+                      errorMessage={error?.message}
+                    />
+                    <Icons
+                      name={'subject'}
+                      size={hp(2)}
+                      color={'#FF8000'}
+                      style={{
+                        position: 'absolute',
+                        top: Platform.OS === 'android' ? hp(5) : hp(4.5),
+                        left: wp(2),
+                      }}
+                    />
+                  </View>
+                );
+              }}
+            />
+
+            <Controller
+              control={methods.control}
+              name="uniqueCode"
+              render={({
+                field: {onChange, onBlur, value},
+                fieldState: {error},
+              }) => {
+                return (
+                  <View className="w-full relative">
+                    <TextInput
+                      label="Meter/Account Number"
+                      className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-lg text-black"
+                      onBlur={onBlur}
+                      //placeholder="***************"
+                      //secureTextEntry={eyeopen}
+                      value={value}
+                      onChangeText={onChange}
+                      //importantForAutofill="yes"
+                      errorMessage={error?.message}
+                    />
+                    <Icons
+                      name={'edit-name'}
+                      size={hp(2)}
+                      color={'#FF8000'}
+                      style={{
+                        position: 'absolute',
+                        top: Platform.OS === 'android' ? hp(4.3) : hp(4),
+                        left: wp(2),
+                      }}
+                    />
+                  </View>
+                );
+              }}
+            />
+            <Controller
+              control={methods.control}
+              name="message"
+              render={({
+                field: {onChange, onBlur, value},
+                fieldState: {error},
+              }) => {
+                return (
+                  <View className="w-full relative">
+                    <TextInput
+                      label="Message"
+                      style={{textAlignVertical: 'top'}}
+                      className={`outline-none flex items-center justify-center bg-slate-200 h-32 rounded-xl px-12 ${
+                        Platform.OS === 'ios' ? 'py-3' : ''
+                      } mb-5 text-black`}
+                      onBlur={onBlur}
+                      keyboardType="default"
+                      inputMode="text"
+                      multiline={true}
+                      numberOfLines={10}
+                      value={value}
+                      onChangeText={onChange}
+                      errorMessage={error?.message}
+                    />
+                    <Icons
+                      name={'edit-name'}
+                      size={hp(2)}
+                      color={'#FF8000'}
+                      style={{
+                        position: 'absolute',
+                        top: Platform.OS === 'android' ? hp(4.3) : hp(4),
+                        left: wp(2),
+                      }}
+                    />
+                  </View>
+                );
+              }}
+            />
+            <TouchableOpacity
+              onPress={methods.handleSubmit(onSubmit, onError)}
+              className={`${
+                disabled ? 'bg-gray' : 'bg-blue'
+              } h-20 w-20 rounded-full items-center justify-center`}
+              disabled={disabled}>
+              <Icons
+                name={'send-circle-outline'}
+                size={hp(5)}
+                color={'#FF8000'}
+                style={''}
+              />
+            </TouchableOpacity>
+          </FormProvider>
+        </View>
+
+        <View className="w-full px-6 flex flex-col items-start mb-20">
+          <Text className="text-gray text-sm leading-relaxed">
+            You can also reach us at our other media channels below
+          </Text>
+
+          <View className="w-full flex flex-col items-start">
+            {Channels.map(channel => (
+              <Pressable
+                onPress={() => {
+                  Linking.openURL(`${channel.link}`);
+                }}
+                className="flex flex-row items-center space-x-2"
+                key={channel.id}>
+                <Text className="self-start text-xs text-black">
+                  {channel.name}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+      </ScrollView>
     </CustomStatusBar>
   );
 };
