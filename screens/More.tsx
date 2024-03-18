@@ -25,6 +25,9 @@ const More: FC = (): JSX.Element => {
   const FAQHandler = () => {
     navigation.navigate('FAQ');
   };
+  const FeedbackHandler = () => {
+    navigation.navigate('Feedback');
+  };
   const HelpHandler = () => {
     navigation.navigate('Contact Us');
   };
@@ -66,6 +69,12 @@ const More: FC = (): JSX.Element => {
       onPress: () => HelpHandler(),
     },
     {
+      id: 8,
+      name: 'Feedback',
+      icon_name: 'feedback',
+      onPress: () => FeedbackHandler(),
+    },
+    {
       id: 5,
       name: 'Outstanding Balance',
       icon_name: 'carryout',
@@ -98,7 +107,13 @@ const More: FC = (): JSX.Element => {
 
       <View className="h-full">
         <View
-          className={`w-full h-2/3 flex flex-col space-y-7 items-start p-5`}>
+          className={`w-full h-2/3 flex flex-col ${
+            Platform.OS === 'android' && Platform.Version <= 28
+              ? 'space-y-4'
+              : Platform.OS === 'ios' && Platform.Version <= '16.0'
+              ? 'space-y-4'
+              : 'space-y-7'
+          } items-start p-5`}>
           {links.map(eachLink => (
             <View key={eachLink.id}>
               <Pressable
@@ -106,12 +121,27 @@ const More: FC = (): JSX.Element => {
                 onPress={eachLink.onPress}>
                 <Icons
                   name={eachLink.icon_name}
-                  size={hp(3)}
+                  size={
+                    Platform.OS === 'android' && Platform.Version <= 28
+                      ? hp(2.3)
+                      : Platform.OS === 'ios' && Platform.Version <= '16.0'
+                      ? hp(2.3)
+                      : hp(3)
+                  }
                   color={'#FF8000'}
                   style={''}
                 />
                 <View className="w-64 flex flex-row items-center justify-start">
-                  <Text className="text-blue text-2xl">{eachLink.name}</Text>
+                  <Text
+                    className={`text-blue ${
+                      Platform.OS === 'android' && Platform.Version <= 28
+                        ? 'text-base'
+                        : Platform.OS === 'ios' && Platform.Version <= '16.0'
+                        ? 'text-base'
+                        : 'text-2xl'
+                    }`}>
+                    {eachLink.name}
+                  </Text>
                 </View>
               </Pressable>
             </View>

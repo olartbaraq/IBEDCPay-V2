@@ -20,12 +20,14 @@ import PaymentHistory from './PaymentHistory';
 import PaymentDetailsPage from './PaymentDetailsPage';
 import OutstandingBalance from './OutstandingBalance';
 import Balance from './Balance';
-import ContactUs from './ContactUs';
+import Feedback from './Feedback';
 import ForgotPassword from './ForgotPassword';
 import ConfirmPassword from './ConfirmPassword';
 import PolarisCompletePayment from './PolarisCompletePayment';
 import Policy from './Policy';
 import FAQ from './FAQ';
+import PayWithFCMB from './PayWithFCMB';
+import ContactUs from './ContactUs';
 export {
   OnboardingAll,
   SignIn,
@@ -47,12 +49,14 @@ export {
   PaymentDetailsPage,
   OutstandingBalance,
   Balance,
-  ContactUs,
+  Feedback,
   ForgotPassword,
   ConfirmPassword,
   PolarisCompletePayment,
   Policy,
   FAQ,
+  PayWithFCMB,
+  ContactUs,
   Error404,
   InitializeError,
 };

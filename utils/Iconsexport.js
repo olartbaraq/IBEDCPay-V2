@@ -48,6 +48,11 @@ const Icons = ({name, size, color, style}) => {
         <FeatherIcons name="copy" size={size} color={color} style={style} />
       );
       break;
+    case 'lock':
+      return (
+        <FeatherIcons name="lock" size={size} color={color} style={style} />
+      );
+      break;
     case 'book-open':
       return (
         <FeatherIcons
@@ -142,6 +147,16 @@ const Icons = ({name, size, color, style}) => {
       return (
         <MaterialIcons
           name="more-horiz"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
+    case 'feedback':
+      return (
+        <MaterialIcons
+          name="feedback"
           size={size}
           color={color}
           style={style}

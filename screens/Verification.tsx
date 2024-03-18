@@ -144,6 +144,7 @@ const Verification: FC = (): React.JSX.Element => {
             onFilled={text => setOTP(text)}
             theme={{
               containerStyle: styles.container,
+              pinCodeTextStyle: styles.pinCodeText,
             }}
           />
 
@@ -175,5 +176,8 @@ export default Verification;
 const styles = StyleSheet.create({
   container: {
     marginVertical: hp(5),
+  },
+  pinCodeText: {
+    color: '#28231D',
   },
 });

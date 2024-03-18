@@ -76,11 +76,11 @@ const HomepageHeader: FC = (): JSX.Element => {
   // }
 
   return (
-    <View className="w-full h-20">
+    <View className="w-full h-12">
       <ImageBackground
         source={require('../assets/images/Frame.png')}
-        className="w-full h-20 bg-blue">
-        <View className="px-6 flex flex-row self-center h-20 items-center justify-between w-full">
+        className="w-full h-12 bg-blue">
+        <View className="px-6 flex flex-row self-center h-12 items-center justify-between w-full">
           <Pressable
           //onPress={() => navigation.openDrawer()}
           >

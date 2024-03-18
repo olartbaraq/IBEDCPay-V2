@@ -32,7 +32,8 @@ import {
 import numeral from 'numeral';
 import {PayWithFlutterwave} from 'flutterwave-react-native';
 import {CheckBox} from 'react-native-elements';
-import PayWithFCMB from '../components/PayWithFCMB';
+import PayWithFCMB from './PayWithFCMB';
+import FCMBButton from '../components/FCMBButton';
 
 const Payment: FC = (): JSX.Element => {
   const paymentToUse = useAppSelector(paymentSelector);
@@ -323,7 +324,7 @@ const Payment: FC = (): JSX.Element => {
         </TouchableOpacity>
 
         {/* FCMB Button */}
-        <PayWithFCMB isFCMB={isFCMB} accountType={accountType} />
+        <FCMBButton isFCMB={isFCMB} accountType={accountType} />
       </View>
     </CustomStatusBar>
   );

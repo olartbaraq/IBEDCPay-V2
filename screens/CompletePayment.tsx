@@ -30,14 +30,13 @@ import {userSelector} from '../reduxfeatures/userSlice';
 import {hp, windowHeight, windowWidth} from '../utils/globalVariables';
 import LoadingScreen from '../components/LoadingScreen';
 import {showMessage} from 'react-native-flash-message';
-import numeral from 'numeral';
 
 const CompletePayment: FC = (): JSX.Element => {
   const paymentToUse = useAppSelector(paymentSelector);
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
   const route = useRoute<RouteProp<ParamListBase, 'completePayment'>>();
 
-  const {data, parseData, accountType, Provider} =
+  const {accountType, Provider, transactionRef} =
     route.params as CompletePaymentParams;
   const [completePayment, setCompletePaymentData] =
     useState<CompletePaymentResponse | null>(null);
@@ -59,9 +58,6 @@ const CompletePayment: FC = (): JSX.Element => {
         Authorization: `Bearer ${selectedUser.token}`,
       };
 
-      console.log('polaris res', parseData);
-      console.log('normal flutterwave res', data);
-
       const body: CompletePaymemtPayload = {
         transacion_id: paymentToUse.payload.transaction_id,
         account_type: accountType,
@@ -72,7 +68,7 @@ const CompletePayment: FC = (): JSX.Element => {
           accountType === 'Prepaid'
             ? paymentToUse.payload.meter_no
             : paymentToUse.payload.account_number,
-        payRef: generateSixteenDigit(),
+        payRef: transactionRef || generateSixteenDigit(),
       };
 
       console.log(body);
@@ -90,12 +86,13 @@ const CompletePayment: FC = (): JSX.Element => {
 
         console.log(completePaymentdata.data);
       } catch (error: any) {
-        console.log(error);
         const errorBody = error.response.data;
+        console.log(errorBody);
         showMessage({
           message: `${errorBody.message}`,
           type: 'danger',
         });
+        navigation.navigate('Bottomtab');
       }
     };
 

@@ -88,9 +88,10 @@ const ConfirmPassword: FC = (): React.JSX.Element => {
 
       if (response.status === 200) {
         showMessage({
-          message: `${response.data.payload}`,
+          message: `${response.data.payload.message}`,
           type: 'success',
         });
+        navigation.navigate('Sign In');
         methods.reset();
       }
     } catch (error: any) {
@@ -98,7 +99,7 @@ const ConfirmPassword: FC = (): React.JSX.Element => {
       //console.log(JSON.stringify(errorBody));
       console.log(errorBody);
       showMessage({
-        message: `${errorBody.payload}`,
+        message: `${errorBody.payload.confirm_password}`,
         type: 'danger',
       });
     } finally {

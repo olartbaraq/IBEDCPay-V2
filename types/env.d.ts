@@ -23,4 +23,5 @@ declare module '@env' {
   export const change_password_url: string;
   export const merchantCode: string;
   export const publicKey: string;
+  export const publicKeyTest: string;
 }

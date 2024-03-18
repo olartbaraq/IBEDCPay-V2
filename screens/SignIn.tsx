@@ -1,10 +1,9 @@
-import React, {FC, useEffect, useState} from 'react';
+import React, {FC, useState} from 'react';
 import {
   Text,
   View,
   Image,
   TouchableOpacity,
-  Alert,
   ScrollView,
   Pressable,
   Platform,
@@ -18,12 +17,10 @@ import {
 } from 'react-hook-form';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {SignInFormSchema, signInFormSchema} from '../utils/signup_form_schema';
-import {getReadableValidationErrorMessage} from '../utils/myzod';
 import Icons from '../utils/Iconsexport';
 import CustomStatusBar from '../components/Statusbar';
 import {TextInput} from '../components/CustomTextInput';
 import {hp, wp} from '../utils/globalVariables';
-import SelectDropdown from 'react-native-select-dropdown';
 import {app_secret, app_token, auth_url} from '@env';
 import axios from 'axios';
 import {SignInParams, User, UserResponse} from '../types/typings';
@@ -31,7 +28,7 @@ import {useAppDispatch} from '../redux/storehook';
 import {updateUser} from '../reduxfeatures/userSlice';
 import {ParamListBase, useNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
-import {showMessage, hideMessage} from 'react-native-flash-message';
+import {showMessage} from 'react-native-flash-message';
 
 const SignIn: FC = (): React.JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
@@ -95,7 +92,7 @@ const SignIn: FC = (): React.JSX.Element => {
       }
     } catch (error: any) {
       const errorBody = error.response.data;
-      //console.log(JSON.stringify(errorBody));
+      console.log(JSON.stringify(errorBody));
       showMessage({
         message: `${errorBody.payload}`,
         type: 'danger',
@@ -154,7 +151,11 @@ const SignIn: FC = (): React.JSX.Element => {
                     <View className="w-full relative">
                       <TextInput
                         label="Email"
-                        className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black`}
+                        className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl ${
+                          Platform.OS === 'ios' && Platform.Version <= '16.0'
+                            ? 'px-10'
+                            : 'px-12'
+                        } mb-5 text-xl text-black`}
                         onBlur={onBlur}
                         placeholder="emeka@example.com"
                         value={value}
@@ -169,7 +170,16 @@ const SignIn: FC = (): React.JSX.Element => {
                         color={'#FF8000'}
                         style={{
                           position: 'absolute',
-                          top: Platform.OS === 'android' ? hp(5) : hp(4.5),
+                          top:
+                            Platform.OS === 'android' && Platform.Version <= 28
+                              ? hp(6)
+                              : Platform.OS === 'android' &&
+                                Platform.Version > 28
+                              ? hp(5)
+                              : Platform.OS === 'ios' &&
+                                Platform.Version <= '16.0'
+                              ? hp(6.5)
+                              : hp(4),
                           left: wp(2),
                         }}
                       />
@@ -204,7 +214,16 @@ const SignIn: FC = (): React.JSX.Element => {
                         color={'#FF8000'}
                         style={{
                           position: 'absolute',
-                          top: Platform.OS === 'android' ? hp(4.3) : hp(4),
+                          top:
+                            Platform.OS === 'android' && Platform.Version <= 28
+                              ? hp(6)
+                              : Platform.OS === 'android' &&
+                                Platform.Version > 28
+                              ? hp(5)
+                              : Platform.OS === 'ios' &&
+                                Platform.Version <= '16.0'
+                              ? hp(6.5)
+                              : hp(4),
                           left: wp(2),
                         }}
                       />
@@ -212,7 +231,16 @@ const SignIn: FC = (): React.JSX.Element => {
                         onPress={togglePasswordVisibility}
                         style={{
                           position: 'absolute',
-                          top: Platform.OS === 'android' ? hp(4.5) : hp(4),
+                          top:
+                            Platform.OS === 'android' && Platform.Version <= 28
+                              ? hp(6)
+                              : Platform.OS === 'android' &&
+                                Platform.Version > 28
+                              ? hp(5)
+                              : Platform.OS === 'ios' &&
+                                Platform.Version <= '16.0'
+                              ? hp(6.5)
+                              : hp(4),
                           left: wp(80),
                         }}>
                         <Icons
@@ -241,7 +269,7 @@ const SignIn: FC = (): React.JSX.Element => {
           <Pressable
             onPress={GotoForgotPassword}
             className="w-full items-center justify-center">
-            <Text className="text-xl font-bold text-black">
+            <Text className="text-xl font-bold text-blue">
               Forgot password?
             </Text>
           </Pressable>

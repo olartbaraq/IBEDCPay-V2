@@ -18,8 +18,7 @@ export type RedirectParams = {
 };
 
 export type CompletePaymentParams = {
-  data?: RedirectParams;
-  parseData?: RedirectParams;
+  transactionRef?: string;
   accountType: string;
   Provider: string;
 };
@@ -33,7 +32,7 @@ export type FlutterwaveInitError = {
 
 export type CustomButtonProps = {
   disabled: boolean;
-  isInitializing: boolean;
+  isInitializing?: boolean;
   onPress: () => void;
 };
 
@@ -244,4 +243,9 @@ export type ProfileParams = {
   id: number;
   title: string;
   value: string;
+};
+
+export type NetworkState = {
+  status: boolean | null;
+  type: string;
 };

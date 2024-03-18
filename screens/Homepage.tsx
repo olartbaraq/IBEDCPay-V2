@@ -10,6 +10,8 @@ import {
   Linking,
   View,
   Image,
+  Alert,
+  BackHandler,
 } from 'react-native';
 import React, {FC, useEffect, useState} from 'react';
 import Icons from '../utils/Iconsexport';
@@ -17,7 +19,11 @@ import CustomStatusBar from '../components/Statusbar';
 import {useAppSelector} from '../redux/storehook';
 import {userSelector} from '../reduxfeatures/userSlice';
 import HomepageHeader from '../components/HomepageHeader';
-import {ParamListBase, useNavigation} from '@react-navigation/native';
+import {
+  CommonActions,
+  ParamListBase,
+  useNavigation,
+} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
 import {hp, windowHeight, windowWidth} from '../utils/globalVariables';
 import Swiper from 'react-native-swiper';
@@ -26,6 +32,9 @@ import NothingPaid from '../components/NothingPaid';
 import {useAppDispatch} from '../redux/storehook';
 import {updateUser} from '../reduxfeatures/userSlice';
 import usePayments from '../hooks/usePayments';
+import {app_secret, app_token, log_out_url} from '@env';
+import axios from 'axios';
+import {showMessage} from 'react-native-flash-message';
 
 const Homepage: FC = (): JSX.Element => {
   const selectedUser = useAppSelector(userSelector);
@@ -117,34 +126,6 @@ const Homepage: FC = (): JSX.Element => {
     };
   }, [refresh]);
 
-  //   const fetchData = async () => {
-  //     try {
-  //       fetchCustomerPayment();
-  //       fetchCustomerBills();
-
-  //       if (selectedUser.customer.AccountType === 'Postpaid') {
-  //         const selectedUserPaymentsPostpaid = useAppSelector(
-  //           postpaidPaymentSelector,
-  //         );
-  //         setCustomerPostpaid(selectedUserPaymentsPostpaid);
-  //       }
-
-  //       if (selectedUser.customer.AccountType === 'Prepaid') {
-  //         const selectedUserPaymentsPrepaid = useAppSelector(
-  //           prepaidPaymentSelector,
-  //         );
-  //         setCustomerPrepaid(selectedUserPaymentsPrepaid);
-  //       }
-  //     } catch (error: any) {
-  //       navigation.navigate('Error404', {
-  //         errorId: '404',
-  //         message: error.message,
-  //       });
-  //     }
-  //   };
-  //   fetchData();
-  // }, [refresh]);
-
   const MenuHandler = () => {
     screenNavigation.navigate('Pay Bills');
   };
@@ -172,42 +153,121 @@ const Homepage: FC = (): JSX.Element => {
     dispatch(updateUser({location: newLocation}));
   }, [currentLatitude, currentLongitude]);
 
-  // if (isSuccess) {
-  //   console.log(data);
-  // }
+  useEffect(() => {
+    const backAction = () => {
+      if (screenNavigation.isFocused()) {
+        Alert.alert(
+          'Confirm Logout',
+          'Are you sure you want to log out?',
+          [
+            {
+              text: 'Cancel',
+              onPress: () => {},
+              style: 'cancel',
+            },
+            {
+              text: 'Logout',
+              onPress: async () => {
+                // Perform the logout action here
+
+                const authorization = selectedUser.token;
+
+                const data = {
+                  Authorization: authorization,
+                };
+
+                const headers = {
+                  Accept: 'application/json',
+                  'app-secret': app_secret,
+                  'app-token': app_token,
+                  Authorization: authorization,
+                };
+
+                try {
+                  const logoutCustomer = await axios.post(log_out_url, data, {
+                    headers: headers,
+                  });
+                } catch (error: any) {
+                  const errorBody = error.response.data;
+                  showMessage({
+                    message: `${errorBody.message}`,
+                    type: 'danger',
+                  });
+                }
+
+                // Reset the navigation stack and navigate to Homepage
+                screenNavigation.dispatch(
+                  CommonActions.reset({
+                    index: 0,
+                    routes: [{name: 'Sign In'}],
+                  }),
+                );
+              },
+            },
+          ],
+          {cancelable: false},
+        );
+        return true;
+      }
+      return false;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction,
+    );
+
+    return () => backHandler.remove(); // Clean up the event listener on unmount
+  }, [screenNavigation]);
 
   return (
     <CustomStatusBar>
       <HomepageHeader />
 
       {/* Customer Details */}
-      <View className="w-full h-44">
+      <View
+        className={`w-full ${
+          Platform.OS === 'ios' && Platform.Version <= '16.0' ? 'h-36' : 'h-44'
+        }`}>
         <ImageBackground
           source={require('../assets/images/Frame.png')}
-          className="w-full h-44 bg-blue">
-          <View className="w-full px-6 h-44 flex flex-col py-4 space-y-2 items-center">
+          className={`w-full ${
+            Platform.OS === 'ios' && Platform.Version <= '16.0'
+              ? 'h-36'
+              : 'h-44'
+          } bg-blue`}>
+          <View
+            className={`w-full px-6 ${
+              Platform.OS === 'ios' && Platform.Version <= '16.0'
+                ? 'h-36'
+                : 'h-44'
+            } flex flex-col py-2 ${
+              Platform.OS === 'ios' && Platform.Version <= '16.0'
+                ? 'space-y-2'
+                : 'space-y-4'
+            } items-center`}>
             <View className="flex flex-col w-full space-y-1 items-start">
               <Text
                 style={{fontFamily: 'Roboto-Regular'}}
-                className="text-zinc-300 font-normal">
+                className="text-orange italic">
                 Account Name
               </Text>
               <Text
                 style={{fontFamily: 'Roboto-Bold'}}
-                className="text-white font-bold">
+                className="text-white font-bold font-serif">
                 {selectedUser.user.name}
               </Text>
             </View>
 
-            <View className="flex flex-col w-full space-y-1 items-start">
+            <View className="flex flex-col w-full space-y-0 items-start">
               <Text
                 style={{fontFamily: 'Roboto-Regular'}}
-                className="text-zinc-300 font-normal">
-                Email Addreess
+                className="text-orange italic">
+                Email Address
               </Text>
               <Text
                 style={{fontFamily: 'Roboto-Bold'}}
-                className="text-white font-bold">
+                className="text-white font-bold font-serif">
                 {selectedUser.user.email}
               </Text>
             </View>
@@ -215,12 +275,12 @@ const Homepage: FC = (): JSX.Element => {
             <View className="flex flex-col w-full space-y-1 items-start">
               <Text
                 style={{fontFamily: 'Roboto-Regular'}}
-                className="text-zinc-300 font-normal">
+                className="text-orange italic">
                 Phone Number
               </Text>
               <Text
                 style={{fontFamily: 'Roboto-Bold'}}
-                className={`text-white font-bold`}>
+                className={`text-white font-bold font-serif`}>
                 {selectedUser.user.phone}
               </Text>
             </View>
@@ -229,15 +289,32 @@ const Homepage: FC = (): JSX.Element => {
       </View>
 
       {/* Quick Action */}
-      <View className="bg-slate-100 w-full px-6 py-3 h-72 flex flex-col items-center space-y-2">
+      <View
+        className={`bg-slate-100 w-full px-6 py-3 ${
+          Platform.OS === 'ios' && Platform.Version <= '16.0' ? 'h-56' : 'h-72'
+        } flex flex-col items-center space-y-2`}>
         <Text
           style={{fontFamily: 'Roboto-Regular'}}
-          className="text-blue self-start text-xl">
+          className={`text-blue self-start ${
+            Platform.OS === 'ios' && Platform.Version <= '16.0'
+              ? 'text-base'
+              : 'text-xl'
+          }`}>
           Quick Actions
         </Text>
-        <View className="h-56 w-full flex flex-col space-y-2 items-center">
+        <View
+          className={`${
+            Platform.OS === 'ios' && Platform.Version <= '16.0'
+              ? 'h-32'
+              : 'h-56'
+          } w-full flex flex-col space-y-2 items-center`}>
           <Pressable onPress={MenuHandler}>
-            <View className="h-16 w-full flex flex-row items-center px-3 justify-between border border-slate-200 rounded-xl">
+            <View
+              className={`${
+                Platform.OS === 'ios' && Platform.Version <= '16.0'
+                  ? 'h-12'
+                  : 'h-16'
+              } w-full flex flex-row items-center px-3 justify-between border border-slate-200 rounded-xl`}>
               <View className="flex flex-row w-32 items-center space-x-4">
                 <Icons
                   name={'payments'}
@@ -245,11 +322,14 @@ const Homepage: FC = (): JSX.Element => {
                   color={'#034273'}
                   style={''}
                 />
-                {selectedUser.user.email_verified_at === null ? (
-                  <Text className="text-xl text-black">Pay Bills</Text>
-                ) : (
-                  <Text className="text-xl text-black">Buy Energy</Text>
-                )}
+                <Text
+                  className={`${
+                    Platform.OS === 'ios' && Platform.Version <= '16.0'
+                      ? 'text-base'
+                      : 'text-xl'
+                  } text-black`}>
+                  Pay Bills
+                </Text>
               </View>
 
               <Icons
@@ -261,7 +341,12 @@ const Homepage: FC = (): JSX.Element => {
             </View>
           </Pressable>
 
-          <View className="h-40 w-full items-center rounded-2xl">
+          <View
+            className={`${
+              Platform.OS === 'ios' && Platform.Version <= '16.0'
+                ? 'h-28'
+                : 'h-40'
+            } w-full items-center rounded-2xl`}>
             <Swiper
               autoplay={true}
               autoplayTimeout={2.5}
@@ -320,7 +405,7 @@ const Homepage: FC = (): JSX.Element => {
       {/* Payment History */}
       <View
         className={`bg-slate-200 w-full px-6 py-3 ${
-          Platform.OS === 'ios' ? 'h-64' : 'h-56'
+          Platform.OS === 'ios' ? 'h-80' : 'h-64'
         } flex flex-col items-center space-y-3`}>
         <ScrollView
           refreshControl={

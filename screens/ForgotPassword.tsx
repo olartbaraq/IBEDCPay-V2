@@ -71,7 +71,7 @@ const ForgotPassword: FC = (): React.JSX.Element => {
       }
     } catch (error: any) {
       const errorBody = error.response.data;
-      //console.log(JSON.stringify(errorBody));
+      console.log(JSON.stringify(errorBody.payload));
       showMessage({
         message: `${errorBody.payload}`,
         type: 'danger',
@@ -146,7 +146,15 @@ const ForgotPassword: FC = (): React.JSX.Element => {
                       color={'#FF8000'}
                       style={{
                         position: 'absolute',
-                        top: Platform.OS === 'android' ? hp(5) : hp(4.5),
+                        top:
+                          Platform.OS === 'android' && Platform.Version <= 28
+                            ? hp(6)
+                            : Platform.OS === 'android' && Platform.Version > 28
+                            ? hp(5)
+                            : Platform.OS === 'ios' &&
+                              Platform.Version <= '16.0'
+                            ? hp(6.5)
+                            : hp(4),
                         left: wp(2),
                       }}
                     />

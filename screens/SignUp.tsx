@@ -164,7 +164,16 @@ const SignUp: FC = (): React.JSX.Element => {
                         color={'#FF8000'}
                         style={{
                           position: 'absolute',
-                          top: hp(4.5),
+                          top:
+                            Platform.OS === 'android' && Platform.Version <= 28
+                              ? hp(6)
+                              : Platform.OS === 'android' &&
+                                Platform.Version > 28
+                              ? hp(5)
+                              : Platform.OS === 'ios' &&
+                                Platform.Version <= '16.0'
+                              ? hp(6.5)
+                              : hp(4),
                           left: wp(2),
                         }}
                       />
@@ -197,7 +206,16 @@ const SignUp: FC = (): React.JSX.Element => {
                         color={'#FF8000'}
                         style={{
                           position: 'absolute',
-                          top: hp(4.5),
+                          top:
+                            Platform.OS === 'android' && Platform.Version <= 28
+                              ? hp(6)
+                              : Platform.OS === 'android' &&
+                                Platform.Version > 28
+                              ? hp(5)
+                              : Platform.OS === 'ios' &&
+                                Platform.Version <= '16.0'
+                              ? hp(6.5)
+                              : hp(4),
                           left: wp(2),
                         }}
                       />
@@ -231,7 +249,16 @@ const SignUp: FC = (): React.JSX.Element => {
                         color={'#FF8000'}
                         style={{
                           position: 'absolute',
-                          top: hp(4.5),
+                          top:
+                            Platform.OS === 'android' && Platform.Version <= 28
+                              ? hp(6)
+                              : Platform.OS === 'android' &&
+                                Platform.Version > 28
+                              ? hp(5)
+                              : Platform.OS === 'ios' &&
+                                Platform.Version <= '16.0'
+                              ? hp(6.5)
+                              : hp(4),
                           left: wp(2),
                         }}
                       />
@@ -239,7 +266,16 @@ const SignUp: FC = (): React.JSX.Element => {
                         onPress={togglePasswordVisibility}
                         style={{
                           position: 'absolute',
-                          top: hp(4.5),
+                          top:
+                            Platform.OS === 'android' && Platform.Version <= 28
+                              ? hp(6)
+                              : Platform.OS === 'android' &&
+                                Platform.Version > 28
+                              ? hp(5)
+                              : Platform.OS === 'ios' &&
+                                Platform.Version <= '16.0'
+                              ? hp(6.5)
+                              : hp(4),
                           left: wp(80),
                         }}>
                         <Icons
@@ -297,7 +333,16 @@ const SignUp: FC = (): React.JSX.Element => {
                         color={'#FF8000'}
                         style={{
                           position: 'absolute',
-                          top: hp(4.5),
+                          top:
+                            Platform.OS === 'android' && Platform.Version <= 28
+                              ? hp(6)
+                              : Platform.OS === 'android' &&
+                                Platform.Version > 28
+                              ? hp(5)
+                              : Platform.OS === 'ios' &&
+                                Platform.Version <= '16.0'
+                              ? hp(6.5)
+                              : hp(4),
                           left: wp(2),
                         }}
                       />

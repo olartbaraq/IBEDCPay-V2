@@ -74,13 +74,13 @@ const Ordersummary: FC = (): JSX.Element => {
     console.log(body);
 
     try {
-      if (parseFloat(data.amount) < 500) {
-        showMessage({
-          message: `Amount cannot be below ₦500`,
-          type: 'danger',
-        });
-        return;
-      }
+      // if (parseFloat(data.amount) < 500) {
+      //   showMessage({
+      //     message: `Amount cannot be below ₦500`,
+      //     type: 'danger',
+      //   });
+      //   return;
+      // }
 
       setDisabled(true);
 

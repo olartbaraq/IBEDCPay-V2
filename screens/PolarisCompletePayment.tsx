@@ -121,9 +121,6 @@ const PolarisCompletePayment: FC = (): JSX.Element => {
                   <Text className="text-gray text-lg text-center">
                     Token Will Be Sent To Your Email
                   </Text>
-                  <Text className="text-gray text-lg text-center mb-10">
-                    and Mobile Number
-                  </Text>
                 </>
               )}
               <Pressable
@@ -142,6 +139,24 @@ const PolarisCompletePayment: FC = (): JSX.Element => {
             <LoadingScreen />
           )}
         </>
+      ) : data?.status === 'cancelled' ? (
+        <View style={styles.successView}>
+          <Image
+            style={styles.image2}
+            source={require('../assets/images/error.png')}
+          />
+          <Text style={styles.text_sucess}>Payment Cancelled!</Text>
+
+          <Pressable style={styles.returnButton} onPress={repayHandler}>
+            <Icons
+              name={'arrowleft'}
+              color={'#034273'}
+              size={hp(2.5)}
+              style={''}
+            />
+            <Text style={styles.returnText}>Go back to Payment!</Text>
+          </Pressable>
+        </View>
       ) : (
         <View style={styles.successView}>
           <Image

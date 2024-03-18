@@ -206,7 +206,11 @@ const OutstandingBalance: FC = (): JSX.Element => {
                     Account Type
                   </Text>
                   <View
-                    className={`outline-none flex items-center justify-center bg-slate-200 h-14 w-full rounded-xl ${
+                    className={`outline-none flex items-center justify-center bg-slate-200 ${
+                      Platform.OS === 'ios' && Platform.Version <= '16.0'
+                        ? 'h-12 px-10'
+                        : 'h-14 px-12'
+                    } w-full rounded-xl ${
                       Platform.OS === 'android' ? 'px-6 ' : 'px-12'
                     } mb-5 text-xl`}>
                     <RNPickerSelect
@@ -246,7 +250,19 @@ const OutstandingBalance: FC = (): JSX.Element => {
                       name={'electric-meter'}
                       size={hp(3)}
                       color={'#FF8000'}
-                      style={{position: 'absolute', top: hp(2), left: wp(2)}}
+                      style={{
+                        position: 'absolute',
+                        top:
+                          Platform.OS === 'android' && Platform.Version <= 28
+                            ? hp(2.5)
+                            : Platform.OS === 'android' && Platform.Version > 28
+                            ? hp(2)
+                            : Platform.OS === 'ios' &&
+                              Platform.Version <= '16.0'
+                            ? hp(3)
+                            : hp(1.5),
+                        left: wp(2),
+                      }}
                     />
                   </View>
                 </View>
@@ -265,7 +281,11 @@ const OutstandingBalance: FC = (): JSX.Element => {
                 <View className="w-full relative">
                   <TextInput
                     label="Meter/Account Number"
-                    className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black`}
+                    className={`outline-none flex items-center justify-center bg-slate-200 ${
+                      Platform.OS === 'ios' && Platform.Version <= '16.0'
+                        ? 'h-12 px-10'
+                        : 'h-14 px-12'
+                    } rounded-xl mb-5 text-xl text-black`}
                     onBlur={onBlur}
                     placeholder={`12/07/01/0000-01`}
                     keyboardType="numeric"
@@ -279,7 +299,14 @@ const OutstandingBalance: FC = (): JSX.Element => {
                     color={'#FF8000'}
                     style={{
                       position: 'absolute',
-                      top: Platform.OS === 'android' ? hp(5) : hp(4.5),
+                      top:
+                        Platform.OS === 'android' && Platform.Version <= 28
+                          ? hp(6)
+                          : Platform.OS === 'android' && Platform.Version > 28
+                          ? hp(5)
+                          : Platform.OS === 'ios' && Platform.Version <= '16.0'
+                          ? hp(6)
+                          : hp(4),
                       left: wp(2),
                     }}
                   />
@@ -299,7 +326,11 @@ const OutstandingBalance: FC = (): JSX.Element => {
                 <View className="w-full relative">
                   <TextInput
                     label="Email"
-                    className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-gray`}
+                    className={`outline-none flex items-center justify-center bg-slate-200 ${
+                      Platform.OS === 'ios' && Platform.Version <= '16.0'
+                        ? 'h-12 px-10'
+                        : 'h-14 px-12'
+                    } rounded-xl mb-5 text-xl text-gray`}
                     onBlur={onBlur}
                     value={value}
                     onChangeText={onChange}
@@ -312,7 +343,14 @@ const OutstandingBalance: FC = (): JSX.Element => {
                     color={'#FF8000'}
                     style={{
                       position: 'absolute',
-                      top: Platform.OS === 'android' ? hp(5) : hp(4.5),
+                      top:
+                        Platform.OS === 'android' && Platform.Version <= 28
+                          ? hp(6)
+                          : Platform.OS === 'android' && Platform.Version > 28
+                          ? hp(5)
+                          : Platform.OS === 'ios' && Platform.Version <= '16.0'
+                          ? hp(6)
+                          : hp(4),
                       left: wp(2),
                     }}
                   />

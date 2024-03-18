@@ -1,120 +1,55 @@
 import {
+  Image,
   Linking,
   Platform,
   Pressable,
-  ScrollView,
   StyleSheet,
   Text,
-  TouchableOpacity,
   View,
 } from 'react-native';
-import React, {FC, useState} from 'react';
+import React, {FC} from 'react';
 import CustomStatusBar from '../components/Statusbar';
 import HomepageHeader from '../components/HomepageHeader';
 import Icons from '../utils/Iconsexport';
-import {hp, wp} from '../utils/globalVariables';
+import {hp, windowHeight, windowWidth} from '../utils/globalVariables';
 import {ParamListBase, useNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
-import {
-  Controller,
-  FormProvider,
-  SubmitErrorHandler,
-  SubmitHandler,
-  useForm,
-} from 'react-hook-form';
-import {zodResolver} from '@hookform/resolvers/zod';
-import {HelpFormSchema, helpFormSchema} from '../utils/signup_form_schema';
-import {TextInput} from '../components/CustomTextInput';
-import {app_secret, app_token, help_url} from '@env';
-import axios from 'axios';
-import {useAppSelector} from '../redux/storehook';
-import {userSelector} from '../reduxfeatures/userSlice';
-import {ContactUsParams} from '../types/typings';
-import {showMessage} from 'react-native-flash-message';
+
+const gap = 12;
+const itemPerRow = 3;
+const totalGapSize = (itemPerRow - 1) * gap;
+const childWidth = (windowWidth - totalGapSize) / itemPerRow;
 
 const ContactUs: FC = (): JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
-  const selectedUser = useAppSelector(userSelector);
-
-  const [disabled, setDisabled] = useState<boolean>(false);
 
   let phone = '';
   if (Platform.OS === 'ios') {
     phone = 'telprompt:${07001239999}';
   } else {
-    phone = 'tel:${07001239999}';
+    phone = 'tel:${}';
   }
 
   const Channels = [
-    {id: 1, name: 'Facebook', link: 'https://www.facebook.com/ibedc.ng'},
-    {id: 2, name: 'Instagram', link: 'https://www.instagram.com/ibedc.ng'},
-    {id: 3, name: 'Twitter', link: 'https://www.twitter.com/ibedc_ng'},
     {
-      id: 4,
-      name: 'Email',
-      link: 'mailto:customercare@ibedc.com?subject=yourSubject&body=yourMessage',
+      id: 1,
+      name: 'Facebook',
+      image: require('../assets/images/facebook.png'),
+      link: 'https://www.facebook.com/ibedc.ng',
     },
-    {id: 5, name: 'Phone Number', link: phone},
+    {
+      id: 2,
+      name: 'Instagram',
+      image: require('../assets/images/instagram.png'),
+      link: 'https://www.instagram.com/ibedc.ng',
+    },
+    {
+      id: 3,
+      name: 'Twitter',
+      image: require('../assets/images/twitter.png'),
+      link: 'https://www.twitter.com/ibedc_ng',
+    },
   ];
-
-  const methods = useForm<HelpFormSchema>({
-    resolver: zodResolver(helpFormSchema),
-    defaultValues: {
-      subject: '',
-      message: '',
-      uniqueCode: '',
-    },
-    mode: 'onBlur',
-  });
-
-  const onSubmit: SubmitHandler<HelpFormSchema> = async data => {
-    const headers = {
-      Accept: 'application/json',
-      appsecret: app_secret,
-      apptoken: app_token,
-      Authorization: `Bearer ${selectedUser.token}`,
-    };
-
-    const body: ContactUsParams = {
-      message: data.message,
-      subject: data.subject,
-      unique_code: data.uniqueCode,
-      account_type: 'Prepaid',
-    };
-
-    console.log(body);
-
-    try {
-      setDisabled(true);
-
-      const response = await axios.post(help_url, body, {
-        headers: headers,
-      });
-
-      if (response.status === 200) {
-        showMessage({
-          message: 'Message Sent Successfully',
-          type: 'success',
-        });
-        methods.reset();
-      }
-    } catch (error: any) {
-      const errorBody = error.response.data;
-
-      //console.log(JSON.stringify(errorBody));
-      showMessage({
-        message: `${errorBody.message}`,
-        type: 'danger',
-      });
-    } finally {
-      setDisabled(false);
-    }
-  };
-
-  const onError: SubmitErrorHandler<HelpFormSchema> = errors => {
-    // console.log(JSON.stringify(errors));
-    // Alert.alert('Warning', getReadableValidationErrorMessage(errors));
-  };
 
   return (
     <CustomStatusBar>
@@ -129,157 +64,67 @@ const ContactUs: FC = (): JSX.Element => {
         </Pressable>
       </View>
 
-      <ScrollView>
-        <View className="w-full px-6 flex flex-col items-center">
-          <Text className="text-blue text-2xl">GET IN TOUCH</Text>
+      <View className="w-full px-6 my-5 flex flex-col items-start">
+        <Text className="text-gray text-xl leading-relaxed">
+          For Support and other enquires, Kindly reach us via our channels
+          below:
+        </Text>
+      </View>
+
+      <View className="w-full px-6 mb-6 flex flex-col items-center">
+        <View className="w-full flex flex-row">
+          <Text className="text-gray text-xl">Phone Number - </Text>
+          <Text className="text-blue text-xl">07001239999</Text>
         </View>
-
-        <View className="flex flex-col p-6 space-y-10 items-center w-full">
-          <FormProvider {...methods}>
-            <Controller
-              control={methods.control}
-              name="subject"
-              render={({
-                field: {onChange, onBlur, value},
-                fieldState: {error},
-              }) => {
-                return (
-                  <View className="w-full relative">
-                    <TextInput
-                      label="Subject"
-                      className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-lg text-black`}
-                      onBlur={onBlur}
-                      placeholder=""
-                      value={value}
-                      onChangeText={onChange}
-                      errorMessage={error?.message}
-                    />
-                    <Icons
-                      name={'subject'}
-                      size={hp(2)}
-                      color={'#FF8000'}
-                      style={{
-                        position: 'absolute',
-                        top: Platform.OS === 'android' ? hp(5) : hp(4.5),
-                        left: wp(2),
-                      }}
-                    />
-                  </View>
-                );
-              }}
-            />
-
-            <Controller
-              control={methods.control}
-              name="uniqueCode"
-              render={({
-                field: {onChange, onBlur, value},
-                fieldState: {error},
-              }) => {
-                return (
-                  <View className="w-full relative">
-                    <TextInput
-                      label="Meter/Account Number"
-                      className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-lg text-black"
-                      onBlur={onBlur}
-                      //placeholder="***************"
-                      //secureTextEntry={eyeopen}
-                      value={value}
-                      onChangeText={onChange}
-                      //importantForAutofill="yes"
-                      errorMessage={error?.message}
-                    />
-                    <Icons
-                      name={'edit-name'}
-                      size={hp(2)}
-                      color={'#FF8000'}
-                      style={{
-                        position: 'absolute',
-                        top: Platform.OS === 'android' ? hp(4.3) : hp(4),
-                        left: wp(2),
-                      }}
-                    />
-                  </View>
-                );
-              }}
-            />
-            <Controller
-              control={methods.control}
-              name="message"
-              render={({
-                field: {onChange, onBlur, value},
-                fieldState: {error},
-              }) => {
-                return (
-                  <View className="w-full relative">
-                    <TextInput
-                      label="Message"
-                      style={{textAlignVertical: 'top'}}
-                      className={`outline-none flex items-center justify-center bg-slate-200 h-32 rounded-xl px-12 ${
-                        Platform.OS === 'ios' ? 'py-3' : ''
-                      } mb-5 text-black`}
-                      onBlur={onBlur}
-                      keyboardType="default"
-                      inputMode="text"
-                      multiline={true}
-                      numberOfLines={10}
-                      value={value}
-                      onChangeText={onChange}
-                      errorMessage={error?.message}
-                    />
-                    <Icons
-                      name={'edit-name'}
-                      size={hp(2)}
-                      color={'#FF8000'}
-                      style={{
-                        position: 'absolute',
-                        top: Platform.OS === 'android' ? hp(4.3) : hp(4),
-                        left: wp(2),
-                      }}
-                    />
-                  </View>
-                );
-              }}
-            />
-            <TouchableOpacity
-              onPress={methods.handleSubmit(onSubmit, onError)}
-              className={`${
-                disabled ? 'bg-gray' : 'bg-blue'
-              } h-20 w-20 rounded-full items-center justify-center`}
-              disabled={disabled}>
-              <Icons
-                name={'send-circle-outline'}
-                size={hp(5)}
-                color={'#FF8000'}
-                style={''}
-              />
-            </TouchableOpacity>
-          </FormProvider>
+        <View className="w-full flex flex-row">
+          <Text className="text-gray text-xl">Email - </Text>
+          <Text className="text-blue text-xl">customercare@ibedc.com</Text>
         </View>
+      </View>
 
-        <View className="w-full px-6 flex flex-col items-start mb-20">
-          <Text className="text-gray text-sm leading-relaxed">
-            You can also reach us at our other media channels below
-          </Text>
+      <View style={styles.services_container}>
+        {Channels.map(channel => (
+          <View key={channel.id} style={styles.iconButton}>
+            <Pressable
+              onPress={() => {
+                Linking.openURL(`${channel.link}`);
+              }}
+              className="flex flex-row items-center space-x-2">
+              <View className="w-auto flex flex-col items-center">
+                <Image
+                  source={channel.image}
+                  className={` ${
+                    Platform.OS === 'android' ? 'w-24 h-24' : 'w-20 h-20'
+                  }  self-center`}
+                />
 
-          <View className="w-full flex flex-col items-start">
-            {Channels.map(channel => (
-              <Pressable
-                onPress={() => {
-                  Linking.openURL(`${channel.link}`);
-                }}
-                className="flex flex-row items-center space-x-2"
-                key={channel.id}>
-                <Text className="self-start text-xs text-black">
+                <Text className="self-center text-xs text-black">
                   {channel.name}
                 </Text>
-              </Pressable>
-            ))}
+              </View>
+            </Pressable>
           </View>
-        </View>
-      </ScrollView>
+        ))}
+      </View>
     </CustomStatusBar>
   );
 };
+
+const styles = StyleSheet.create({
+  services_container: {
+    display: 'flex',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    marginVertical: gap / 3,
+    marginHorizontal: gap / 3,
+    marginTop: windowHeight * 0.01,
+  },
+  iconButton: {
+    marginHorizontal: gap / 12,
+    marginVertical: gap / 1,
+    minWidth: childWidth,
+    maxWidth: childWidth,
+  },
+});
 
 export default ContactUs;

@@ -26,7 +26,7 @@ const Policy: FC = (): JSX.Element => {
     },
     {
       id: 2,
-      name: 'Terms and Condition',
+      name: 'Terms Of Service',
       icon_name: 'book-bookmark',
       onPress: TermsHandler,
     },

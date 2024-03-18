@@ -5,6 +5,7 @@ import {hp, wp} from '../utils/globalVariables';
 import {useTheme} from 'react-native-paper';
 import {Homepage, Wallet, Ordersummary, History, More} from '../screens';
 import Leftdrawer from './Leftdrawer';
+import {Platform} from 'react-native';
 
 const Tab = createMaterialBottomTabNavigator();
 
@@ -46,7 +47,12 @@ const BottomTab: FC = (): JSX.Element => {
         inactiveColor="#034273"
         barStyle={{
           backgroundColor: '#F3F3F3',
-          height: hp(9),
+          height:
+            Platform.OS === 'android' && Platform.Version <= 28
+              ? hp(10)
+              : Platform.OS === 'ios' && Platform.Version <= '16.0'
+              ? hp(10)
+              : hp(9),
           width: wp(100),
           // paddingHorizontal: 10
         }}>
@@ -83,7 +89,7 @@ const BottomTab: FC = (): JSX.Element => {
           name="More"
           component={More}
           options={{
-            tabBarLabel: 'More',
+            tabBarLabel: 'Menu',
           }}
         />
       </Tab.Navigator>

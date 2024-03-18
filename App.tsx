@@ -1,10 +1,67 @@
-import React from 'react';
-import {View} from 'react-native';
+import NetInfo, {NetInfoState} from '@react-native-community/netinfo';
+import React, {useEffect, useState} from 'react';
+import {StyleSheet, Text, View} from 'react-native';
 import {Provider} from 'react-redux';
 import {Store} from './redux/store';
 import RootStack from './navigations/RootStack';
-import colors from 'tailwindcss/colors';
-import FlashMessage from 'react-native-flash-message';
+import FlashMessage, {showMessage} from 'react-native-flash-message';
+import {NetworkState} from './types/typings';
+
+const colors = {
+  connected: '#4CAF50',
+  internetReachable: '#FFEB3B',
+  disconnected: '#F44336',
+};
+
+const NetworkCheck = () => {
+  const [Connected, setConnected] = useState<NetInfoState | null>(null);
+  const [type, setType] = useState<string>('');
+  const [color, setColor] = useState(colors.disconnected);
+
+  // Define a function to update the color based on network state
+  const updateColor = (state: NetInfoState) => {
+    if (state.isConnected && state.isInternetReachable) {
+      setColor(colors.connected);
+    } else if (state.isConnected && !state.isInternetReachable) {
+      setColor(colors.internetReachable);
+    } else {
+      setColor(colors.disconnected);
+    }
+  };
+
+  // Use useEffect hook to subscribe and unsubscribe to network state updates
+  useEffect(() => {
+    // Get the network state once
+    NetInfo.fetch().then(state => {
+      setConnected(state);
+      updateColor(state);
+    });
+
+    // Subscribe to network state updates
+    const unsubscribe = NetInfo.addEventListener(state => {
+      setConnected(state);
+      updateColor(state);
+      if (state.isConnected) {
+        showMessage({
+          message: 'Connected',
+          type: 'success',
+        });
+      }
+      if (!state.isConnected) {
+        showMessage({
+          message: 'You are offline. Some features may not be available.',
+          type: 'danger',
+        });
+      }
+    });
+
+    // Unsubscribe from network state updates
+    return () => {
+      unsubscribe();
+    };
+  }, []);
+  return <></>;
+};
 
 function App(): React.JSX.Element {
   return (
@@ -12,9 +69,28 @@ function App(): React.JSX.Element {
       <View className="flex-1">
         <RootStack />
         <FlashMessage position="top" />
+        <NetworkCheck />
       </View>
     </Provider>
   );
 }
 
 export default App;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  text: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    margin: 20,
+  },
+  indicator: {
+    width: 100,
+    height: 100,
+    borderRadius: 50,
+  },
+});

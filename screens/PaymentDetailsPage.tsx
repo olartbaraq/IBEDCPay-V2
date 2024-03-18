@@ -144,6 +144,7 @@ const PaymentDetailsPage: FC = (): JSX.Element => {
               source={require('../assets/images/IBEDClogo.png')}
             />
             <Text style={styles.text}>Transaction receipt</Text>
+
             <View style={styles.receipt_details}>
               <View style={styles.receipt_text}>
                 <Text style={styles.header}>Customer Name: </Text>
@@ -152,7 +153,7 @@ const PaymentDetailsPage: FC = (): JSX.Element => {
 
               <View style={styles.receipt_text}>
                 <Text style={styles.header}>Customer Email: </Text>
-                <Text style={styles.text_address}>{payment.email}</Text>
+                <Text style={styles.text}>{payment.email}</Text>
               </View>
 
               <View style={styles.receipt_text}>
@@ -192,6 +193,15 @@ const PaymentDetailsPage: FC = (): JSX.Element => {
               </View>
 
               <View style={styles.receipt_text}>
+                <Text style={styles.header}>Token: </Text>
+                <Text style={styles.text}>
+                  {payment.account_type === 'Prepaid'
+                    ? payment['receiptno']
+                    : 'Nil'}
+                </Text>
+              </View>
+
+              <View style={styles.receipt_text}>
                 <Text style={styles.header}>Units: </Text>
                 <Text style={styles.text}>Nil KWh</Text>
               </View>
@@ -214,15 +224,6 @@ const PaymentDetailsPage: FC = (): JSX.Element => {
               </View>
 
               <View style={styles.receipt_text}>
-                <Text style={styles.header}>Token: </Text>
-                <Text style={styles.text}>
-                  {payment.account_type === 'Prepaid'
-                    ? payment['receiptno']
-                    : 'Nil'}
-                </Text>
-              </View>
-
-              <View style={styles.receipt_text}>
                 <Text style={styles.header}>Status: </Text>
                 <Text style={styles.text}>{payment.status}</Text>
               </View>
@@ -237,6 +238,20 @@ const PaymentDetailsPage: FC = (): JSX.Element => {
               <View style={styles.receipt_text}>
                 <Text style={styles.header}>Business Hub: </Text>
                 <Text style={styles.text}>{payment['BUID']}</Text>
+              </View>
+
+              <View className="h-auto w-full flex flex-row items-center space-x-1 justify-center">
+                <Icons
+                  name={'lock'}
+                  size={hp(2.5)}
+                  color={'#FB6A0F'}
+                  style={''}
+                />
+                <Text className="text-blue text-lg">Secured by</Text>
+                <Image
+                  className="w-14 h-6 self-start"
+                  source={require('../assets/images/IBEDClogo.png')}
+                />
               </View>
             </View>
           </ImageBackground>
@@ -257,17 +272,27 @@ const styles = StyleSheet.create({
   container: {
     height: windowHeight * 0.72,
     width: windowWidth,
-    marginVertical: windowHeight * 0.05,
+    marginVertical: windowHeight * 0.03,
     alignSelf: 'center',
     alignItems: 'center',
     justifyContent: 'center',
   },
 
   logo: {
-    height: Platform.OS === 'android' ? hp(6) : hp(7),
-    width: Platform.OS === 'android' ? wp(28) : wp(34),
+    height:
+      Platform.OS === 'android' && Platform.Version <= 28
+        ? hp(6)
+        : Platform.OS === 'ios' && Platform.Version <= '16.0'
+        ? hp(6)
+        : hp(7),
+    width:
+      Platform.OS === 'android' && Platform.Version <= 28
+        ? wp(26)
+        : Platform.OS === 'ios' && Platform.Version <= '16.0'
+        ? wp(24)
+        : wp(34),
     alignSelf: 'center',
-    marginVertical: hp(1),
+    marginVertical: hp(0.5),
   },
 
   image: {
@@ -280,13 +305,12 @@ const styles = StyleSheet.create({
     color: '#034273',
     textAlign: 'center',
     fontFamily: 'Roboto',
-  },
-
-  text_address: {
-    color: '#034273',
-    textAlign: 'center',
-    fontFamily: 'Roboto',
-    flexShrink: 1,
+    fontSize:
+      Platform.OS === 'android' && Platform.Version <= 28
+        ? hp(1.4)
+        : Platform.OS === 'ios' && Platform.Version <= '16.0'
+        ? hp(1.4)
+        : hp(1.5),
   },
 
   receipt_details: {
@@ -307,10 +331,16 @@ const styles = StyleSheet.create({
   header: {
     fontFamily: 'Roboto',
     color: '#000',
+    fontSize:
+      Platform.OS === 'android' && Platform.Version <= 28
+        ? hp(1.4)
+        : Platform.OS === 'ios' && Platform.Version <= '16.0'
+        ? hp(1.4)
+        : hp(1.5),
   },
 
   download: {
-    marginTop: Platform.OS === 'android' ? hp(-5) : hp(-15),
+    marginTop: Platform.OS === 'ios' ? hp(-10) : hp(-5),
     backgroundColor: '#034273',
     height: windowHeight * 0.05,
     width: windowWidth * 0.5,
