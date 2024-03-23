@@ -1,30 +1,83 @@
-import {Pressable, StyleSheet, Text, View} from 'react-native';
-import React, {FC} from 'react';
+import {
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import React, {FC, useState} from 'react';
 import CustomStatusBar from '../components/Statusbar';
 import HomepageHeader from '../components/HomepageHeader';
 import {ParamListBase, useNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
 import Icons from '../utils/Iconsexport';
-import {hp} from '../utils/globalVariables';
+import {hp, wp} from '../utils/globalVariables';
 import {useAppSelector} from '../redux/storehook';
 import {userSelector} from '../reduxfeatures/userSlice';
 import {ProfileParams} from '../types/typings';
+import {
+  Controller,
+  FormProvider,
+  SubmitErrorHandler,
+  SubmitHandler,
+  useForm,
+} from 'react-hook-form';
+import {zodResolver} from '@hookform/resolvers/zod';
+import {
+  UpdateAccountSchema,
+  updateAccountSchema,
+} from '../utils/signup_form_schema';
+import {TextInput} from '../components/CustomTextInput';
 
 const Profile: FC = (): JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
   const selectedUser = useAppSelector(userSelector);
+  const [eyeopen, setEyeOpen] = useState<boolean>(true);
+  const [disabled, setDisabled] = useState<boolean>(false);
+  const [buttonText, setButtonText] = useState<string>('Update Account');
+
+  const togglePasswordVisibility = () => {
+    setEyeOpen(prevValue => !prevValue);
+  };
 
   const ProfileInfo: ProfileParams[] = [
     {
       id: 1,
       title: 'Account Number',
-      value: `${selectedUser.account.account_no}`,
+      value: `${selectedUser?.account?.account_no}` ?? 'Null',
     },
-    {id: 2, title: 'Name', value: `${selectedUser.user.name}`},
-    {id: 3, title: 'Email', value: `${selectedUser.user.email}`},
-    {id: 4, title: 'Mobile Phone', value: `${selectedUser.user.phone}`},
-    {id: 5, title: 'Address', value: `${'Not yet filled'}`},
+    {id: 2, title: 'Name', value: `${selectedUser?.user?.name}` ?? 'Null'},
+    {id: 3, title: 'Email', value: `${selectedUser?.user?.email}` ?? 'Null'},
+    {
+      id: 4,
+      title: 'Mobile Phone',
+      value: `${selectedUser?.user?.phone}` ?? 'Null',
+    },
+    {id: 5, title: 'Address', value: `${'Not yet filled'}` ?? 'Null'},
+    {
+      id: 6,
+      title: 'Meter Number',
+      value: `${selectedUser.user.meter_no_primary}`,
+    },
   ];
+
+  const methods = useForm<UpdateAccountSchema>({
+    resolver: zodResolver(updateAccountSchema),
+    defaultValues: {
+      password: '',
+      meterno: '',
+    },
+    mode: 'onBlur',
+  });
+
+  const onSubmit: SubmitHandler<UpdateAccountSchema> = async data => {};
+
+  const onError: SubmitErrorHandler<UpdateAccountSchema> = errors => {
+    // console.log(JSON.stringify(errors));
+    // Alert.alert('Warning', getReadableValidationErrorMessage(errors));
+  };
 
   return (
     <CustomStatusBar>
@@ -40,20 +93,140 @@ const Profile: FC = (): JSX.Element => {
         </Pressable>
       </View>
 
-      <View className="w-full px-6 py-4 flex flex-col space-y-4">
-        {ProfileInfo.map(info => (
-          <View
-            className="w-full justify-between flex flex-row items-center border-gray rounded-xl border p-4"
-            key={info.id}>
-            <Text className="text-blue text-lg">{info.title}</Text>
-            <Text className="text-gray text-lg">{info.value}</Text>
+      <ScrollView>
+        <View className="w-full px-6 py-4 flex flex-col space-y-4">
+          {ProfileInfo.map(info => (
+            <View
+              className="w-full justify-between flex flex-row items-center border-gray rounded-xl border p-4"
+              key={info.id}>
+              <Text className="text-blue text-lg">{info.title}</Text>
+              <Text className="text-gray text-lg">{info.value}</Text>
+            </View>
+          ))}
+        </View>
+
+        {/* Change Password */}
+        <View className="w-full px-6 py-4 flex flex-col space-y-4">
+          <Text className="text-2xl text-orange leading-relaxed">
+            Update Account (Optional)
+          </Text>
+          <View className="flex flex-col space-y-10 items-center w-full">
+            <FormProvider {...methods}>
+              <Controller
+                control={methods.control}
+                name="password"
+                render={({
+                  field: {onChange, onBlur, value},
+                  fieldState: {error},
+                }) => {
+                  return (
+                    <View className="w-full relative">
+                      <TextInput
+                        label="Password"
+                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black"
+                        onBlur={onBlur}
+                        placeholder="***************"
+                        secureTextEntry={eyeopen}
+                        value={value}
+                        onChangeText={onChange}
+                        importantForAutofill="yes"
+                        errorMessage={error?.message}
+                      />
+                      <Icons
+                        name={'password'}
+                        size={hp(3)}
+                        color={'#FF8000'}
+                        style={{
+                          position: 'absolute',
+                          top:
+                            Platform.OS === 'android' && Platform.Version <= 29
+                              ? hp(5.5)
+                              : Platform.OS === 'android' &&
+                                Platform.Version > 29
+                              ? hp(5)
+                              : Platform.OS === 'ios' &&
+                                Platform.Version <= '16.0'
+                              ? hp(5.5)
+                              : hp(3.5),
+                          left: wp(2),
+                        }}
+                      />
+                      <Pressable
+                        onPress={togglePasswordVisibility}
+                        style={{
+                          position: 'absolute',
+                          top:
+                            Platform.OS === 'android' && Platform.Version <= 29
+                              ? hp(5.5)
+                              : Platform.OS === 'android' &&
+                                Platform.Version > 29
+                              ? hp(5)
+                              : Platform.OS === 'ios' &&
+                                Platform.Version <= '16.0'
+                              ? hp(5.5)
+                              : hp(3.5),
+                          left: wp(80),
+                        }}>
+                        <Icons
+                          name={eyeopen ? 'eye-off' : 'eye'}
+                          size={hp(3)}
+                          color={'#FF8000'}
+                          style={''}
+                        />
+                      </Pressable>
+                    </View>
+                  );
+                }}
+              />
+
+              <Controller
+                control={methods.control}
+                name="meterno"
+                render={({
+                  field: {onChange, onBlur, value},
+                  fieldState: {error},
+                }) => {
+                  return (
+                    <View className="w-full relative">
+                      <TextInput
+                        label="Meter/Account Number"
+                        className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black`}
+                        onBlur={onBlur}
+                        placeholder="12/07/01/0000-01"
+                        keyboardType="numeric"
+                        value={value}
+                        onChangeText={onChange}
+                        errorMessage={error?.message}
+                      />
+                      <Icons
+                        name={'edit-name'}
+                        size={hp(3)}
+                        color={'#FF8000'}
+                        style={{
+                          position: 'absolute',
+                          top: Platform.OS === 'android' ? hp(4.5) : hp(4),
+                          left: wp(2),
+                        }}
+                      />
+                    </View>
+                  );
+                }}
+              />
+
+              <TouchableOpacity
+                onPress={methods.handleSubmit(onSubmit, onError)}
+                className={`${
+                  disabled ? 'bg-gray' : 'bg-orange'
+                } h-14 w-full border-none rounded-3xl justify-center items-center mb-16`}
+                disabled={disabled}>
+                <Text className="text-white text-xl">{buttonText}</Text>
+              </TouchableOpacity>
+            </FormProvider>
           </View>
-        ))}
-      </View>
+        </View>
+      </ScrollView>
     </CustomStatusBar>
   );
 };
 
 export default Profile;
-
-const styles = StyleSheet.create({});

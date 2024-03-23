@@ -89,7 +89,7 @@ const More: FC = (): JSX.Element => {
   ];
 
   const deleteAccount = () => {
-    return;
+    navigation.navigate('Delete Account');
   };
 
   return (
@@ -101,14 +101,14 @@ const More: FC = (): JSX.Element => {
           onPress={() => navigation.goBack()}
           className="flex flex-row space-x-2 items-center self-start">
           <Icons name={'arrowleft'} size={hp(2)} color={'#034273'} style={''} />
-          <Text className="text-black font-medium">More</Text>
+          <Text className="text-black font-medium">Menu</Text>
         </Pressable>
       </View>
 
       <View className="h-full">
         <View
           className={`w-full h-2/3 flex flex-col ${
-            Platform.OS === 'android' && Platform.Version <= 28
+            Platform.OS === 'android' && Platform.Version <= 29
               ? 'space-y-4'
               : Platform.OS === 'ios' && Platform.Version <= '16.0'
               ? 'space-y-4'
@@ -122,7 +122,7 @@ const More: FC = (): JSX.Element => {
                 <Icons
                   name={eachLink.icon_name}
                   size={
-                    Platform.OS === 'android' && Platform.Version <= 28
+                    Platform.OS === 'android' && Platform.Version <= 29
                       ? hp(2.3)
                       : Platform.OS === 'ios' && Platform.Version <= '16.0'
                       ? hp(2.3)
@@ -134,7 +134,7 @@ const More: FC = (): JSX.Element => {
                 <View className="w-64 flex flex-row items-center justify-start">
                   <Text
                     className={`text-blue ${
-                      Platform.OS === 'android' && Platform.Version <= 28
+                      Platform.OS === 'android' && Platform.Version <= 29
                         ? 'text-base'
                         : Platform.OS === 'ios' && Platform.Version <= '16.0'
                         ? 'text-base'

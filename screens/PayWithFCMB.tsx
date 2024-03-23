@@ -1,5 +1,4 @@
 import React, {FC, useEffect, useRef, useState} from 'react';
-import {Alert, View} from 'react-native';
 import {WebView} from 'react-native-webview';
 import {useAppSelector} from '../redux/storehook';
 import {paymentSelector} from '../reduxfeatures/paymentSlice';
@@ -25,34 +24,34 @@ const PayWithFCMB: FC = (): JSX.Element => {
       // This function will be called from the HTML script
 
       const script = `
-    const completeSuccess = (info) => {
-      alert(JSON.stringify(info), "success");
-      window.ReactNativeWebView.postMessage(JSON.stringify(info))
-    };
-    const completeFailure = (info) => {
-      alert(JSON.stringify(info), "failure");
-      window.ReactNativeWebView.postMessage(JSON.stringify(info))
-      
-    };
-    // sample payload
-    const payload = {
-        amount: "${paymentToUse.payload.amount}",
-        email: "${paymentToUse.payload.email}",
-        merchantCode: "${merchantCode}",
-        publicKey: "${publicKeyTest}",
-        orderId: "${paymentToUse.payload.transaction_id}",
-        customerName: "${paymentToUse.payload.customer_name}",
-        onSuccess: completeSuccess,
-        onFailure: completeFailure
-    };
+        const completeSuccess = (info) => {
+          //alert(JSON.stringify(info), "success");
+          window.ReactNativeWebView.postMessage(JSON.stringify(info))
+        };
+        const completeFailure = (info) => {
+          //alert(JSON.stringify(info), "failure");
+          window.ReactNativeWebView.postMessage(JSON.stringify(info))
+          
+        };
+        // sample payload
+        const payload = {
+            amount: "${paymentToUse.payload.amount}",
+            email: "${paymentToUse.payload.email}",
+            merchantCode: "${merchantCode}",
+            publicKey: "${publicKey}",
+            orderId: "${paymentToUse.payload.transaction_id}",
+            customerName: "${paymentToUse.payload.customer_name}",
+            onSuccess: completeSuccess,
+            onFailure: completeFailure
+        };
 
-    try {
-      window.fernGatewayPlugin.render(payload);
-    } catch(e) {
-      alert(e)
-    }
-    true;
-  `;
+        try {
+          window.fernGatewayPlugin.render(payload);
+        } catch(e) {
+          alert(e)
+        }
+        true;
+      `;
       setTimeout(() => {
         webViewRef.current?.injectJavaScript(script);
       }, 3000);

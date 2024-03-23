@@ -28,6 +28,7 @@ import {
   Profile,
   PayWithFCMB,
   ContactUs,
+  DeleteAccount,
 } from '../screens';
 import BottomTab from './BottomTab';
 
@@ -69,6 +70,7 @@ function RootStack() {
             <Stack.Screen name="ForgotPassword" component={ForgotPassword} />
             <Stack.Screen name="Confirm Password" component={ConfirmPassword} />
             <Stack.Screen name="Complete Payment" component={CompletePayment} />
+            <Stack.Screen name="Delete Account" component={DeleteAccount} />
             <Stack.Screen
               name="Polaris Complete Payment"
               component={PolarisCompletePayment}

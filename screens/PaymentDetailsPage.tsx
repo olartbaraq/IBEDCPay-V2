@@ -52,9 +52,9 @@ const PaymentDetailsPage: FC = (): JSX.Element => {
       } else {
         console.error('View ref is not available.');
       }
-    } else {
+    } else if (Platform.OS === 'android') {
       try {
-        if (Platform.Version <= '29') {
+        if (Platform.Version <= 29) {
           const granted = await PermissionsAndroid.request(
             PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
             {
@@ -280,13 +280,13 @@ const styles = StyleSheet.create({
 
   logo: {
     height:
-      Platform.OS === 'android' && Platform.Version <= 28
+      Platform.OS === 'android' && Platform.Version <= 29
         ? hp(6)
         : Platform.OS === 'ios' && Platform.Version <= '16.0'
         ? hp(6)
         : hp(7),
     width:
-      Platform.OS === 'android' && Platform.Version <= 28
+      Platform.OS === 'android' && Platform.Version <= 29
         ? wp(26)
         : Platform.OS === 'ios' && Platform.Version <= '16.0'
         ? wp(24)
@@ -306,7 +306,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontFamily: 'Roboto',
     fontSize:
-      Platform.OS === 'android' && Platform.Version <= 28
+      Platform.OS === 'android' && Platform.Version <= 29
         ? hp(1.4)
         : Platform.OS === 'ios' && Platform.Version <= '16.0'
         ? hp(1.4)
@@ -332,7 +332,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Roboto',
     color: '#000',
     fontSize:
-      Platform.OS === 'android' && Platform.Version <= 28
+      Platform.OS === 'android' && Platform.Version <= 29
         ? hp(1.4)
         : Platform.OS === 'ios' && Platform.Version <= '16.0'
         ? hp(1.4)

@@ -2,7 +2,6 @@ import {
   Image,
   Linking,
   Pressable,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -20,19 +19,17 @@ import {
   RouteProp,
 } from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
-import {showMessage, hideMessage} from 'react-native-flash-message';
+import {showMessage} from 'react-native-flash-message';
 import Icons from '../utils/Iconsexport';
 import {hp} from '../utils/globalVariables';
 import {
   AccountTypeParams,
   CustomButtonProps,
   FlutterwaveInitError,
-  RedirectParams,
 } from '../types/typings';
 import numeral from 'numeral';
 import {PayWithFlutterwave} from 'flutterwave-react-native';
 import {CheckBox} from 'react-native-elements';
-import PayWithFCMB from './PayWithFCMB';
 import FCMBButton from '../components/FCMBButton';
 
 const Payment: FC = (): JSX.Element => {

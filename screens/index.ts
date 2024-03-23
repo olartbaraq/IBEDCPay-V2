@@ -28,6 +28,7 @@ import Policy from './Policy';
 import FAQ from './FAQ';
 import PayWithFCMB from './PayWithFCMB';
 import ContactUs from './ContactUs';
+import DeleteAccount from './DeleteAccount';
 export {
   OnboardingAll,
   SignIn,
@@ -57,6 +58,7 @@ export {
   FAQ,
   PayWithFCMB,
   ContactUs,
+  DeleteAccount,
   Error404,
   InitializeError,
 };

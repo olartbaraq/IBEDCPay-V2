@@ -165,10 +165,10 @@ const SignUp: FC = (): React.JSX.Element => {
                         style={{
                           position: 'absolute',
                           top:
-                            Platform.OS === 'android' && Platform.Version <= 28
+                            Platform.OS === 'android' && Platform.Version <= 29
                               ? hp(6)
                               : Platform.OS === 'android' &&
-                                Platform.Version > 28
+                                Platform.Version > 29
                               ? hp(5)
                               : Platform.OS === 'ios' &&
                                 Platform.Version <= '16.0'
@@ -207,10 +207,10 @@ const SignUp: FC = (): React.JSX.Element => {
                         style={{
                           position: 'absolute',
                           top:
-                            Platform.OS === 'android' && Platform.Version <= 28
+                            Platform.OS === 'android' && Platform.Version <= 29
                               ? hp(6)
                               : Platform.OS === 'android' &&
-                                Platform.Version > 28
+                                Platform.Version > 29
                               ? hp(5)
                               : Platform.OS === 'ios' &&
                                 Platform.Version <= '16.0'
@@ -250,15 +250,15 @@ const SignUp: FC = (): React.JSX.Element => {
                         style={{
                           position: 'absolute',
                           top:
-                            Platform.OS === 'android' && Platform.Version <= 28
-                              ? hp(6)
+                            Platform.OS === 'android' && Platform.Version <= 29
+                              ? hp(5.5)
                               : Platform.OS === 'android' &&
-                                Platform.Version > 28
-                              ? hp(5)
+                                Platform.Version > 29
+                              ? hp(4.5)
                               : Platform.OS === 'ios' &&
                                 Platform.Version <= '16.0'
-                              ? hp(6.5)
-                              : hp(4),
+                              ? hp(6)
+                              : hp(3.7),
                           left: wp(2),
                         }}
                       />
@@ -267,15 +267,15 @@ const SignUp: FC = (): React.JSX.Element => {
                         style={{
                           position: 'absolute',
                           top:
-                            Platform.OS === 'android' && Platform.Version <= 28
-                              ? hp(6)
+                            Platform.OS === 'android' && Platform.Version <= 29
+                              ? hp(5.5)
                               : Platform.OS === 'android' &&
-                                Platform.Version > 28
-                              ? hp(5)
+                                Platform.Version > 29
+                              ? hp(4.5)
                               : Platform.OS === 'ios' &&
                                 Platform.Version <= '16.0'
-                              ? hp(6.5)
-                              : hp(4),
+                              ? hp(6)
+                              : hp(3.7),
                           left: wp(80),
                         }}>
                         <Icons
@@ -334,10 +334,10 @@ const SignUp: FC = (): React.JSX.Element => {
                         style={{
                           position: 'absolute',
                           top:
-                            Platform.OS === 'android' && Platform.Version <= 28
+                            Platform.OS === 'android' && Platform.Version <= 29
                               ? hp(6)
                               : Platform.OS === 'android' &&
-                                Platform.Version > 28
+                                Platform.Version > 29
                               ? hp(5)
                               : Platform.OS === 'ios' &&
                                 Platform.Version <= '16.0'

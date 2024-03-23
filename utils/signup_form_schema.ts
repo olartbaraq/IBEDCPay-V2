@@ -146,6 +146,21 @@ export const confirmPassswordSchema = z.object({
     .regex(passwordRegexp, "Password doesn't meet requirement"),
 });
 
+export const updateAccountSchema = z.object({
+  password: z
+    .string({
+      invalid_type_error: 'Password must be a string',
+      required_error: FIELD_REQUIRED_STR,
+    })
+    .regex(passwordRegexp, "Password doesn't meet requirement"),
+  meterno: z
+    .string({
+      invalid_type_error: 'Confirm Password must be a string',
+      required_error: FIELD_REQUIRED_STR,
+    })
+    .regex(passwordRegexp, "Password doesn't meet requirement"),
+});
+
 export type SignUpFormSchema = z.infer<typeof signUpFormSchema>;
 export type SignInFormSchema = z.infer<typeof signInFormSchema>;
 export type AddMeterFormSchema = z.infer<typeof addMeterFormSchema>;
@@ -153,3 +168,4 @@ export type OrderSummaryFormSchema = z.infer<typeof orderSummaryFormSchema>;
 export type BalanceFormSchema = z.infer<typeof balanceFormSchema>;
 export type HelpFormSchema = z.infer<typeof helpFormSchema>;
 export type ConfirmPassswordSchema = z.infer<typeof confirmPassswordSchema>;
+export type UpdateAccountSchema = z.infer<typeof updateAccountSchema>;

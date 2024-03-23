@@ -2,9 +2,9 @@ import React, {FC, useEffect, useState} from 'react';
 import {View, ImageBackground, StatusBar} from 'react-native';
 import {ParamListBase, useNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
-import EncryptedStorage from 'react-native-encrypted-storage';
 import PushNotification from 'react-native-push-notification';
 import PushNotificationIOS from '@react-native-community/push-notification-ios';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const Onboarding: FC = (): React.JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
@@ -20,11 +20,11 @@ const Onboarding: FC = (): React.JSX.Element => {
     const checkIfFirstTime = async () => {
       try {
         // Check if the 'firstTime' flag is set in AsyncStorage
-        const isFirstTime = await EncryptedStorage.getItem('firstTime');
+        const isFirstTime = await AsyncStorage.getItem('firstTime');
 
         if (isFirstTime === null) {
           // If it's the first time, set the flag and navigate to onboarding
-          await EncryptedStorage.setItem('firstTime', 'false');
+          await AsyncStorage.setItem('firstTime', 'false');
           setTimeout(() => {
             navigation.navigate('Onboarding All');
           }, 10);

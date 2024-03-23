@@ -8,13 +8,12 @@ import {
   StyleSheet,
   Text,
   TextInput,
+  TouchableWithoutFeedback,
   View,
 } from 'react-native';
 import React, {FC, useState} from 'react';
 import CustomStatusBar from '../components/Statusbar';
 import HomepageHeader from '../components/HomepageHeader';
-import {useAppSelector} from '../redux/storehook';
-import {userSelector} from '../reduxfeatures/userSlice';
 import {ParamListBase, useNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
 import {hp, wp} from '../utils/globalVariables';
@@ -226,49 +225,60 @@ const Wallet: FC = (): JSX.Element => {
 
       <View className="w-auto items-center justify-center flex flex-col">
         <Modal animationType="slide" transparent={true} visible={modalVisible}>
-          <View style={styles.modalBackground}>
-            <View
-              className={`w-auto mx-6 px-4 h-auto ${
-                Platform.OS === 'ios' ? 'mt-96' : 'mt-80'
-              } flex flex-col items-center justify-center border border-blue rounded-2xl bg-slate-100 opacity-80 self-center`}>
-              <Pressable onPress={() => setModalVisible(false)}>
-                <Icons
-                  name="close"
-                  size={hp(4)}
-                  color={'#FB6A0F'}
-                  style={{
-                    position: 'absolute',
-                    top: Platform.OS === 'android' ? hp(1) : hp(1),
-                    right: Platform.OS === 'android' ? wp(-40) : wp(-42),
-                  }}
-                />
-              </Pressable>
-
-              {/* Input Amount to Fund View */}
-              <View className="px-4 py-10 w-auto ">
-                <Text className="text-base font-bold text-black">
-                  Kindly input the amount you would like to fund in box below
-                </Text>
-
-                <TextInput
-                  className={`outline-none flex items-center justify-center bg-slate-500 h-14 rounded-xl px-4 mb-5 text-xl my-3 text-white caret-white`}
-                  value={numeral(Amount).format('0,0')}
-                  onChangeText={name => setAmount(name)}
-                  keyboardType="numeric"
-                  inputMode="numeric"
-                />
-
-                <Pressable
-                  onPress={fundWalletHandler}
-                  className={`${
-                    disabled ? 'bg-gray' : 'bg-orange'
-                  } h-12 w-auto px-8 border-none rounded-3xl self-end justify-center items-center`}
-                  disabled={disabled}>
-                  <Text className="text-white text-xl">Proceed</Text>
+          <TouchableWithoutFeedback onPress={() => setModalVisible(false)}>
+            <View style={styles.modalBackground}>
+              <View
+                className={`w-auto mx-6 px-4 h-auto ${
+                  Platform.OS === 'ios' && Platform.Version <= '16.0'
+                    ? 'mt-56'
+                    : Platform.OS === 'android' && Platform.Version <= 29
+                    ? 'mt-60'
+                    : 'mt-80'
+                } flex flex-col items-center justify-center border border-blue rounded-2xl bg-slate-100 opacity-80 self-center`}>
+                <Pressable onPress={() => setModalVisible(false)}>
+                  <Icons
+                    name="close"
+                    size={hp(4)}
+                    color={'#FB6A0F'}
+                    style={{
+                      position: 'absolute',
+                      top: Platform.OS === 'android' ? hp(1) : hp(1),
+                      right:
+                        Platform.OS === 'android' && Platform.Version <= 29
+                          ? wp(-35)
+                          : Platform.OS === 'ios' && Platform.Version <= '16.0'
+                          ? wp(-35)
+                          : wp(-40),
+                    }}
+                  />
                 </Pressable>
+
+                {/* Input Amount to Fund View */}
+                <View className="px-4 py-10 w-auto ">
+                  <Text className="text-base font-bold text-black">
+                    Kindly input the amount you would like to fund in box below
+                  </Text>
+
+                  <TextInput
+                    className={`outline-none flex items-center justify-center bg-slate-500 h-14 rounded-xl px-4 mb-5 text-xl my-3 text-white caret-white`}
+                    value={numeral(Amount).format('0,0')}
+                    onChangeText={name => setAmount(name)}
+                    keyboardType="numeric"
+                    inputMode="numeric"
+                  />
+
+                  <Pressable
+                    onPress={fundWalletHandler}
+                    className={`${
+                      disabled ? 'bg-gray' : 'bg-orange'
+                    } h-12 w-auto px-8 border-none rounded-3xl self-end justify-center items-center`}
+                    disabled={disabled}>
+                    <Text className="text-white text-xl">Proceed</Text>
+                  </Pressable>
+                </View>
               </View>
             </View>
-          </View>
+          </TouchableWithoutFeedback>
         </Modal>
       </View>
     </CustomStatusBar>

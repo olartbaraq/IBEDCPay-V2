@@ -21,6 +21,8 @@ export type CompletePaymentParams = {
   transactionRef?: string;
   accountType: string;
   Provider: string;
+  data: RedirectParams;
+  parseData: RedirectParams;
 };
 
 export type FlutterwaveInitError = {

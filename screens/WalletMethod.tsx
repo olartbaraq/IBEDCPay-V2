@@ -1,11 +1,4 @@
-import {
-  Alert,
-  Pressable,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import {Pressable, Text, TouchableOpacity, View} from 'react-native';
 import React, {FC, useState} from 'react';
 import CustomStatusBar from '../components/Statusbar';
 import HomepageHeader from '../components/HomepageHeader';
@@ -33,7 +26,7 @@ const WalletMethod: FC = (): JSX.Element => {
   const [copiedText, setCopiedText] = useState('');
 
   const copyToClipboard = () => {
-    Clipboard.setString(`${selectedUser.account.account_no}`);
+    Clipboard.setString(`${selectedUser?.account?.account_no}`);
     showMessage({
       message: `Copied Successfully`,
       type: 'success',
@@ -76,11 +69,11 @@ const WalletMethod: FC = (): JSX.Element => {
             Account Details:
           </Text>
           <Text className="text-xl text-gray">
-            {selectedUser.account.account_name}
+            {selectedUser?.account?.account_name}
           </Text>
           <View className="flex flex-row space-x-2 items-center">
             <Text className="text-3xl text-black font-bold">
-              {selectedUser.account.account_no}
+              {selectedUser?.account?.account_no}
             </Text>
 
             <TouchableOpacity onPress={copyToClipboard}>
@@ -88,7 +81,7 @@ const WalletMethod: FC = (): JSX.Element => {
             </TouchableOpacity>
           </View>
           <Text className="text-xl text-gray">
-            {selectedUser.account.bank_name}
+            {selectedUser?.account?.bank_name}
           </Text>
         </View>
 
@@ -103,5 +96,3 @@ const WalletMethod: FC = (): JSX.Element => {
 };
 
 export default WalletMethod;
-
-const styles = StyleSheet.create({});
