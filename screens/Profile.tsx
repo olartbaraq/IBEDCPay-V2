@@ -30,6 +30,8 @@ import {
   updateAccountSchema,
 } from '../utils/signup_form_schema';
 import {TextInput} from '../components/CustomTextInput';
+import EncryptedStorage from 'react-native-encrypted-storage';
+import {showMessage} from 'react-native-flash-message';
 
 const Profile: FC = (): JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
@@ -72,7 +74,19 @@ const Profile: FC = (): JSX.Element => {
     mode: 'onBlur',
   });
 
-  const onSubmit: SubmitHandler<UpdateAccountSchema> = async data => {};
+  const onSubmit: SubmitHandler<UpdateAccountSchema> = async data => {
+    const connected = await EncryptedStorage.getItem('isConnected');
+
+    if (connected != 'true') {
+      showMessage({
+        message: 'You are offline. Some features may not be available.',
+        type: 'danger',
+        animated: true,
+        animationDuration: 1000,
+      });
+      return;
+    }
+  };
 
   const onError: SubmitErrorHandler<UpdateAccountSchema> = errors => {
     // console.log(JSON.stringify(errors));

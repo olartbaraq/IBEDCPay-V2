@@ -35,6 +35,7 @@ import {app_secret, app_token, add_meter_url} from '@env';
 import axios from 'axios';
 import {showMessage} from 'react-native-flash-message';
 import {VerificationParams} from '../types/typings';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 const AddMeter: FC = (): React.JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
@@ -52,6 +53,18 @@ const AddMeter: FC = (): React.JSX.Element => {
   });
 
   const onSubmit: SubmitHandler<AddMeterFormSchema> = async data => {
+    const connected = await EncryptedStorage.getItem('isConnected');
+
+    if (connected != 'true') {
+      showMessage({
+        message: 'You are offline. Some features may not be available.',
+        type: 'danger',
+        animated: true,
+        animationDuration: 1000,
+      });
+      return;
+    }
+
     setButtonText('Processing...');
     setDisabled(true);
 

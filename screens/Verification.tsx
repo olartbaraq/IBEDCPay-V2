@@ -20,6 +20,7 @@ import {
 } from '@env';
 import axios from 'axios';
 import {showMessage, hideMessage} from 'react-native-flash-message';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 const Verification: FC = (): React.JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
@@ -48,6 +49,18 @@ const Verification: FC = (): React.JSX.Element => {
   };
 
   const validateHandler = async () => {
+    const connected = await EncryptedStorage.getItem('isConnected');
+
+    if (connected != 'true') {
+      showMessage({
+        message: 'You are offline. Some features may not be available.',
+        type: 'danger',
+        animated: true,
+        animationDuration: 1000,
+      });
+      return;
+    }
+
     setVerifyText('Verifying...');
     setDisabled(true);
 

@@ -27,6 +27,7 @@ import {VerifyParams} from '../types/typings';
 import {app_secret, app_token, forgot_password_url} from '@env';
 import axios from 'axios';
 import {showMessage} from 'react-native-flash-message';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 const ForgotPassword: FC = (): React.JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
@@ -45,6 +46,18 @@ const ForgotPassword: FC = (): React.JSX.Element => {
   });
 
   const onSubmit: SubmitHandler<SignInFormSchema> = async data => {
+    const connected = await EncryptedStorage.getItem('isConnected');
+
+    if (connected != 'true') {
+      showMessage({
+        message: 'You are offline. Some features may not be available.',
+        type: 'danger',
+        animated: true,
+        animationDuration: 1000,
+      });
+      return;
+    }
+
     setButtonText('Processing...');
     setDisabled(true);
 

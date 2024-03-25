@@ -29,6 +29,7 @@ import {updateUser} from '../reduxfeatures/userSlice';
 import {ParamListBase, useNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
 import {showMessage} from 'react-native-flash-message';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 const SignIn: FC = (): React.JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
@@ -50,6 +51,8 @@ const SignIn: FC = (): React.JSX.Element => {
     navigation.navigate('ForgotPassword');
   };
 
+  const fromWhere: string = 'SignUp';
+
   const methods = useForm<SignInFormSchema>({
     resolver: zodResolver(signInFormSchema),
     defaultValues: {
@@ -60,6 +63,18 @@ const SignIn: FC = (): React.JSX.Element => {
   });
 
   const onSubmit: SubmitHandler<SignInFormSchema> = async data => {
+    const connected = await EncryptedStorage.getItem('isConnected');
+
+    if (connected != 'true') {
+      showMessage({
+        message: 'You are offline. Some features may not be available.',
+        type: 'danger',
+        animated: true,
+        animationDuration: 1000,
+      });
+      return;
+    }
+
     setButtonText('Signing In...');
     setDisabled(true);
 
@@ -73,6 +88,8 @@ const SignIn: FC = (): React.JSX.Element => {
       appsecret: app_secret,
       apptoken: app_token,
     };
+
+    const email: string = data.email;
 
     try {
       const response = await axios.post(auth_url, body, {
@@ -91,12 +108,15 @@ const SignIn: FC = (): React.JSX.Element => {
         methods.reset();
       }
     } catch (error: any) {
-      const errorBody = error.response.data;
-      console.log(JSON.stringify(errorBody));
+      const errorBody = error.response?.data;
+      console.log(errorBody);
       showMessage({
         message: `${errorBody.payload}`,
         type: 'danger',
       });
+      if (errorBody.payload === 'Enter Pin To Activate') {
+        navigation.navigate('Verification', {email, fromWhere});
+      }
     } finally {
       setButtonText('Sign In');
       setDisabled(false);

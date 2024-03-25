@@ -19,7 +19,7 @@ inAppUpdates.checkNeedsUpdate({curVersion: '2.0.0'}).then(result => {
   if (result.shouldUpdate) {
     let updateOptions = {};
     if (Platform.OS === 'android') {
-      // android only, on iOS the user will be promped to go to your app store page
+      // android only, on iOS the user will be prompted to go to your app store page
       updateOptions = {
         updateType: IAUUpdateKind.IMMEDIATE,
       };

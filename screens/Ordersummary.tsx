@@ -28,6 +28,7 @@ import {showMessage, hideMessage} from 'react-native-flash-message';
 import HomepageHeader from '../components/HomepageHeader';
 import {updatePayment} from '../reduxfeatures/paymentSlice';
 import numeral from 'numeral';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 const Ordersummary: FC = (): JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
@@ -54,6 +55,18 @@ const Ordersummary: FC = (): JSX.Element => {
   const accountNumber = watch('meterNo', '');
 
   const onSubmit: SubmitHandler<OrderSummaryFormSchema> = async data => {
+    const connected = await EncryptedStorage.getItem('isConnected');
+
+    if (connected != 'true') {
+      showMessage({
+        message: 'You are offline. Some features may not be available.',
+        type: 'danger',
+        animated: true,
+        animationDuration: 1000,
+      });
+      return;
+    }
+
     const headers = {
       Accept: 'application/json',
       appsecret: app_secret,
@@ -74,13 +87,13 @@ const Ordersummary: FC = (): JSX.Element => {
     console.log(body);
 
     try {
-      // if (parseFloat(data.amount) < 500) {
-      //   showMessage({
-      //     message: `Amount cannot be below ₦500`,
-      //     type: 'danger',
-      //   });
-      //   return;
-      // }
+      if (parseFloat(data.amount) < 500) {
+        showMessage({
+          message: `Amount cannot be below ₦500`,
+          type: 'danger',
+        });
+        return;
+      }
 
       setDisabled(true);
 

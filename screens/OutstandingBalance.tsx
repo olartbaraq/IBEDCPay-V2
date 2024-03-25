@@ -36,6 +36,7 @@ import {userSelector} from '../reduxfeatures/userSlice';
 import {showMessage} from 'react-native-flash-message';
 import {BalanceParams} from '../types/typings';
 import {OtpInput} from 'react-native-otp-entry';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 const OutstandingBalance: FC = (): JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
@@ -71,6 +72,18 @@ const OutstandingBalance: FC = (): JSX.Element => {
   };
 
   const onSubmit: SubmitHandler<BalanceFormSchema> = async data => {
+    const connected = await EncryptedStorage.getItem('isConnected');
+
+    if (connected != 'true') {
+      showMessage({
+        message: 'You are offline. Some features may not be available.',
+        type: 'danger',
+        animated: true,
+        animationDuration: 1000,
+      });
+      return;
+    }
+
     const body: BalanceParams = {
       account_type: accountType,
       email: data.email,

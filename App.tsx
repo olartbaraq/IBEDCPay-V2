@@ -5,7 +5,7 @@ import {Provider} from 'react-redux';
 import {Store} from './redux/store';
 import RootStack from './navigations/RootStack';
 import FlashMessage, {showMessage} from 'react-native-flash-message';
-import {NetworkState} from './types/typings';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 const colors = {
   connected: '#4CAF50',
@@ -38,9 +38,15 @@ const NetworkCheck = () => {
     });
 
     // Subscribe to network state updates
-    const unsubscribe = NetInfo.addEventListener(state => {
+    const unsubscribe = NetInfo.addEventListener(async state => {
       setConnected(state);
       updateColor(state);
+
+      await EncryptedStorage.setItem(
+        'isConnected',
+        JSON.stringify(Connected?.isConnected),
+      );
+
       if (state.isConnected) {
         showMessage({
           message: 'Connected',
@@ -51,6 +57,8 @@ const NetworkCheck = () => {
         showMessage({
           message: 'You are offline. Some features may not be available.',
           type: 'danger',
+          animated: true,
+          animationDuration: 1000,
         });
       }
     });

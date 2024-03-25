@@ -31,6 +31,7 @@ import {useAppSelector} from '../redux/storehook';
 import {userSelector} from '../reduxfeatures/userSlice';
 import {ContactUsParams} from '../types/typings';
 import {showMessage} from 'react-native-flash-message';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 const Feedback: FC = (): JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
@@ -49,6 +50,18 @@ const Feedback: FC = (): JSX.Element => {
   });
 
   const onSubmit: SubmitHandler<HelpFormSchema> = async data => {
+    const connected = await EncryptedStorage.getItem('isConnected');
+
+    if (connected != 'true') {
+      showMessage({
+        message: 'You are offline. Some features may not be available.',
+        type: 'danger',
+        animated: true,
+        animationDuration: 1000,
+      });
+      return;
+    }
+
     const headers = {
       Accept: 'application/json',
       appsecret: app_secret,

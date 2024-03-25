@@ -1,10 +1,7 @@
 import {
-  Alert,
-  StyleSheet,
   Text,
   View,
   ScrollView,
-  KeyboardAvoidingView,
   Platform,
   Pressable,
   TouchableOpacity,
@@ -21,16 +18,16 @@ import {
   SubmitHandler,
   useForm,
 } from 'react-hook-form';
-import {showMessage, hideMessage} from 'react-native-flash-message';
+import {showMessage} from 'react-native-flash-message';
 import {signup_url, app_secret, app_token} from '@env';
 import {TextInput} from '../components/CustomTextInput';
 import {SignUpFormSchema, signUpFormSchema} from '../utils/signup_form_schema';
-import {getReadableValidationErrorMessage} from '../utils/myzod';
 import Icons from '../utils/Iconsexport';
 import {hp, wp} from '../utils/globalVariables';
 import CustomStatusBar from '../components/Statusbar';
 import {SignUpParams} from '../types/typings';
 import axios from 'axios';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 const SignUp: FC = (): React.JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
@@ -61,6 +58,18 @@ const SignUp: FC = (): React.JSX.Element => {
   });
 
   const onSubmit: SubmitHandler<SignUpFormSchema> = async data => {
+    const connected = await EncryptedStorage.getItem('isConnected');
+
+    if (connected != 'true') {
+      showMessage({
+        message: 'You are offline. Some features may not be available.',
+        type: 'danger',
+        animated: true,
+        animationDuration: 1000,
+      });
+      return;
+    }
+
     setSignUpText('Creating Account...');
     setDisabled(true);
 
