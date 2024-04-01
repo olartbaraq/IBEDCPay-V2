@@ -1119,6 +1119,8 @@ PODS:
     - glog
     - RCT-Folly (= 2022.05.16.00)
     - React-Core
+  - RNShare (10.1.0):
+    - React-Core
   - SocketRocket (0.6.1)
   - TouchID (4.4.1):
     - React
@@ -1194,6 +1196,7 @@ DEPENDENCIES:
   - RNGestureHandler (from `../node_modules/react-native-gesture-handler`)
   - RNReanimated (from `../node_modules/react-native-reanimated`)
   - RNScreens (from `../node_modules/react-native-screens`)
+  - RNShare (from `../node_modules/react-native-share`)
   - TouchID (from `../node_modules/react-native-touch-id`)
   - Yoga (from `../node_modules/react-native/ReactCommon/yoga`)
 
@@ -1342,6 +1345,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-reanimated"
   RNScreens:
     :path: "../node_modules/react-native-screens"
+  RNShare:
+    :path: "../node_modules/react-native-share"
   TouchID:
     :path: "../node_modules/react-native-touch-id"
   Yoga:
@@ -1421,6 +1426,7 @@ SPEC CHECKSUMS:
   RNGestureHandler: 2e3251b41d462552997c61afd680220d019fea65
   RNReanimated: 440ca83ef0a79a3376455663fc4a01300e131240
   RNScreens: a4d9ce8f68f833f4e42410140eafd88e38bba163
+  RNShare: b674d9f1cb0dc11116983bebd8712908a226a3ee
   SocketRocket: f32cd54efbe0f095c4d7594881e52619cfe80b17
   TouchID: ba4c656d849cceabc2e4eef722dea5e55959ecf4
   Yoga: 9e6a04eacbd94f97d94577017e9f23b3ab41cf6c

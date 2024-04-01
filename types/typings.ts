@@ -247,3 +247,7 @@ export type NotificationParams = {
     };
   };
 };
+
+export type ShareProps = {
+  token: string;
+};

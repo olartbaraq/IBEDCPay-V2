@@ -29,11 +29,11 @@ const BiometricAuth = () => {
   rnBiometrics
     .isSensorAvailable()
     .then(result => {
+      EncryptedStorage.setItem('hasBio', JSON.stringify(result.available));
       if (result.available) {
         console.log('biometric boolean', result.available);
         setBiometricAvailable(result.available);
       } else {
-        console.log(biometricAvailable);
         console.log('biometric error', result.error);
       }
     })
@@ -130,7 +130,7 @@ const BiometricAuth = () => {
           />
         </Pressable>
       ) : (
-        <Text>No BioMetric</Text>
+        <></>
       )}
     </View>
   );

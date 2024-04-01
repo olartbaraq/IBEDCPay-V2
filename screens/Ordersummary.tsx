@@ -102,6 +102,7 @@ const Ordersummary: FC = (): JSX.Element => {
 
     try {
       if (parseFloat(realAmount) < 500) {
+        Vibration.vibrate();
         showMessage({
           message: `Amount cannot be below ₦500`,
           type: 'danger',

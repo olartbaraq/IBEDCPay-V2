@@ -37,7 +37,22 @@ const SignIn: FC = (): React.JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
   const dispatch = useAppDispatch();
 
-  const [eyeopen, setEyeOpen] = React.useState<boolean>(true);
+  useEffect(() => {
+    const fetchBio = async () => {
+      try {
+        const hasBio = await Promise.resolve(
+          EncryptedStorage.getItem('hasBio'),
+        );
+        setBio(hasBio);
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    fetchBio();
+  }, []);
+
+  const [bio, setBio] = useState<string | null>('');
+  const [eyeopen, setEyeOpen] = useState<boolean>(true);
   const [disabled, setDisabled] = useState<boolean>(false);
   const [buttonText, setButtonText] = useState<string>('Sign In');
 
@@ -283,9 +298,9 @@ const SignIn: FC = (): React.JSX.Element => {
               <View className="flex flex-row space-x-4 items-center w-full">
                 <TouchableOpacity
                   onPress={methods.handleSubmit(onSubmit, onError)}
-                  className={`${
-                    disabled ? 'bg-gray' : 'bg-orange'
-                  } h-14 w-60 border-none rounded-3xl justify-center items-center`}
+                  className={`${disabled ? 'bg-gray' : 'bg-orange'} h-14 ${
+                    bio === 'true' ? 'w-60' : 'w-full'
+                  } border-none rounded-3xl justify-center items-center`}
                   disabled={disabled}>
                   <Text className="text-white text-xl">{buttonText}</Text>
                 </TouchableOpacity>

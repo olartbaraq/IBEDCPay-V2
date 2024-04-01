@@ -5,6 +5,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import AntDesignIcons from 'react-native-vector-icons/AntDesign';
 import FoundationIcons from 'react-native-vector-icons/Foundation';
+import EntypoIcons from 'react-native-vector-icons/Entypo';
 
 const Icons = ({name, size, color, style}) => {
   switch (name) {
@@ -21,6 +22,11 @@ const Icons = ({name, size, color, style}) => {
     case 'eye':
       return (
         <FeatherIcons name="eye" size={size} color={color} style={style} />
+      );
+      break;
+    case 'share':
+      return (
+        <EntypoIcons name="share" size={size} color={color} style={style} />
       );
       break;
     case 'eye-off':
