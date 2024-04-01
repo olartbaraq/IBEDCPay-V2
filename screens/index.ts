@@ -29,6 +29,8 @@ import FAQ from './FAQ';
 import PayWithFCMB from './PayWithFCMB';
 import ContactUs from './ContactUs';
 import DeleteAccount from './DeleteAccount';
+import Notification from './Notification';
+import ComingSoon from './ComingSoon';
 export {
   OnboardingAll,
   SignIn,
@@ -59,6 +61,8 @@ export {
   PayWithFCMB,
   ContactUs,
   DeleteAccount,
+  Notification,
+  ComingSoon,
   Error404,
   InitializeError,
 };

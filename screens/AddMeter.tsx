@@ -4,6 +4,7 @@ import {
   StyleSheet,
   Text,
   TouchableOpacity,
+  Vibration,
   View,
 } from 'react-native';
 import React, {FC, useState} from 'react';
@@ -53,9 +54,10 @@ const AddMeter: FC = (): React.JSX.Element => {
   });
 
   const onSubmit: SubmitHandler<AddMeterFormSchema> = async data => {
-    const connected = await EncryptedStorage.getItem('isConnected');
+    const connected = await EncryptedStorage.getItem('connected');
 
     if (connected != 'true') {
+      Vibration.vibrate();
       showMessage({
         message: 'You are offline. Some features may not be available.',
         type: 'danger',

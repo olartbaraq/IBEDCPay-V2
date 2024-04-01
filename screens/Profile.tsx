@@ -5,6 +5,7 @@ import {
   StyleSheet,
   Text,
   TouchableOpacity,
+  Vibration,
   View,
 } from 'react-native';
 import React, {FC, useState} from 'react';
@@ -16,7 +17,7 @@ import Icons from '../utils/Iconsexport';
 import {hp, wp} from '../utils/globalVariables';
 import {useAppSelector} from '../redux/storehook';
 import {userSelector} from '../reduxfeatures/userSlice';
-import {ProfileParams} from '../types/typings';
+import {ProfileParams, UpdateAccountParams} from '../types/typings';
 import {
   Controller,
   FormProvider,
@@ -32,6 +33,8 @@ import {
 import {TextInput} from '../components/CustomTextInput';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import {showMessage} from 'react-native-flash-message';
+import {app_secret, app_token, update_profile_url} from '@env';
+import axios from 'axios';
 
 const Profile: FC = (): JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
@@ -75,9 +78,10 @@ const Profile: FC = (): JSX.Element => {
   });
 
   const onSubmit: SubmitHandler<UpdateAccountSchema> = async data => {
-    const connected = await EncryptedStorage.getItem('isConnected');
+    const connected = await EncryptedStorage.getItem('connected');
 
     if (connected != 'true') {
+      Vibration.vibrate();
       showMessage({
         message: 'You are offline. Some features may not be available.',
         type: 'danger',
@@ -85,6 +89,46 @@ const Profile: FC = (): JSX.Element => {
         animationDuration: 1000,
       });
       return;
+    }
+
+    const body: UpdateAccountParams = {
+      meter_no_primary: data.meterno,
+      password: data.password,
+    };
+
+    const headers = {
+      Accept: 'application/json',
+      appsecret: app_secret,
+      apptoken: app_token,
+      Authorization: `Bearer ${selectedUser.token}`,
+    };
+
+    try {
+      setButtonText('Processing...');
+      setDisabled(true);
+
+      const response = await axios.post(update_profile_url, body, {
+        headers: headers,
+      });
+      // console.log(response.data);
+      if (response.status === 200) {
+        showMessage({
+          message: `${response.data?.message} SUCCESSFULLY`,
+          type: 'success',
+        });
+      }
+    } catch (error: any) {
+      const errorBody = error.response.data;
+
+      // console.log(errorBody);
+
+      showMessage({
+        message: `${errorBody?.message} Succesfully`,
+        type: 'success',
+      });
+    } finally {
+      setButtonText('Update Account');
+      setDisabled(false);
     }
   };
 
@@ -159,7 +203,7 @@ const Profile: FC = (): JSX.Element => {
                                 Platform.Version > 29
                               ? hp(5)
                               : Platform.OS === 'ios' &&
-                                Platform.Version <= '16.0'
+                                Platform.Version <= '13.0'
                               ? hp(5.5)
                               : hp(3.5),
                           left: wp(2),
@@ -176,7 +220,7 @@ const Profile: FC = (): JSX.Element => {
                                 Platform.Version > 29
                               ? hp(5)
                               : Platform.OS === 'ios' &&
-                                Platform.Version <= '16.0'
+                                Platform.Version <= '13.0'
                               ? hp(5.5)
                               : hp(3.5),
                           left: wp(80),
@@ -231,7 +275,7 @@ const Profile: FC = (): JSX.Element => {
                 onPress={methods.handleSubmit(onSubmit, onError)}
                 className={`${
                   disabled ? 'bg-gray' : 'bg-orange'
-                } h-14 w-full border-none rounded-3xl justify-center items-center mb-16`}
+                } h-14 w-full border-none rounded-3xl justify-center items-center my-14`}
                 disabled={disabled}>
                 <Text className="text-white text-xl">{buttonText}</Text>
               </TouchableOpacity>

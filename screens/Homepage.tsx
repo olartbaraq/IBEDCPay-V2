@@ -227,22 +227,22 @@ const Homepage: FC = (): JSX.Element => {
       {/* Customer Details */}
       <View
         className={`w-full ${
-          Platform.OS === 'ios' && Platform.Version <= '16.0' ? 'h-36' : 'h-44'
+          Platform.OS === 'ios' && Platform.Version <= '13.0' ? 'h-36' : 'h-44'
         }`}>
         <ImageBackground
           source={require('../assets/images/Frame.png')}
           className={`w-full ${
-            Platform.OS === 'ios' && Platform.Version <= '16.0'
+            Platform.OS === 'ios' && Platform.Version <= '13.0'
               ? 'h-36'
               : 'h-44'
           } bg-blue`}>
           <View
             className={`w-full px-6 ${
-              Platform.OS === 'ios' && Platform.Version <= '16.0'
+              Platform.OS === 'ios' && Platform.Version <= '13.0'
                 ? 'h-36'
                 : 'h-44'
             } flex flex-col py-2 ${
-              Platform.OS === 'ios' && Platform.Version <= '16.0'
+              Platform.OS === 'ios' && Platform.Version <= '13.0'
                 ? 'space-y-2'
                 : 'space-y-4'
             } items-center`}>
@@ -291,12 +291,12 @@ const Homepage: FC = (): JSX.Element => {
       {/* Quick Action */}
       <View
         className={`bg-slate-100 w-full px-6 py-3 ${
-          Platform.OS === 'ios' && Platform.Version <= '16.0' ? 'h-56' : 'h-72'
+          Platform.OS === 'ios' && Platform.Version <= '13.0' ? 'h-56' : 'h-72'
         } flex flex-col items-center space-y-2`}>
         <Text
           style={{fontFamily: 'Roboto-Regular'}}
           className={`text-blue self-start ${
-            Platform.OS === 'ios' && Platform.Version <= '16.0'
+            Platform.OS === 'ios' && Platform.Version <= '13.0'
               ? 'text-base'
               : 'text-xl'
           }`}>
@@ -304,14 +304,14 @@ const Homepage: FC = (): JSX.Element => {
         </Text>
         <View
           className={`${
-            Platform.OS === 'ios' && Platform.Version <= '16.0'
+            Platform.OS === 'ios' && Platform.Version <= '13.0'
               ? 'h-32'
               : 'h-56'
           } w-full flex flex-col space-y-2 items-center`}>
           <Pressable onPress={MenuHandler}>
             <View
               className={`${
-                Platform.OS === 'ios' && Platform.Version <= '16.0'
+                Platform.OS === 'ios' && Platform.Version <= '13.0'
                   ? 'h-12'
                   : 'h-16'
               } w-full flex flex-row items-center px-3 justify-between border border-slate-200 rounded-xl`}>
@@ -324,7 +324,7 @@ const Homepage: FC = (): JSX.Element => {
                 />
                 <Text
                   className={`${
-                    Platform.OS === 'ios' && Platform.Version <= '16.0'
+                    Platform.OS === 'ios' && Platform.Version <= '13.0'
                       ? 'text-base'
                       : 'text-xl'
                   } text-black`}>
@@ -343,7 +343,7 @@ const Homepage: FC = (): JSX.Element => {
 
           <View
             className={`${
-              Platform.OS === 'ios' && Platform.Version <= '16.0'
+              Platform.OS === 'ios' && Platform.Version <= '13.0'
                 ? 'h-28'
                 : 'h-40'
             } w-full items-center rounded-2xl`}>

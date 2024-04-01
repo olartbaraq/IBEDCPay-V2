@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
     paddingVertical: 17,
     width: windowWidth * 0.85,
     height:
-      Platform.OS === 'ios' && Platform.Version > '16.0'
+      Platform.OS === 'ios' && Platform.Version > '13.0'
         ? windowHeight * 0.06
         : Platform.OS === 'android' && Platform.Version > 29
         ? windowHeight * 0.07
@@ -194,7 +194,7 @@ const styles = StyleSheet.create({
     paddingVertical: 17,
     width: windowWidth * 0.85,
     height:
-      Platform.OS === 'ios' && Platform.Version > '16.0'
+      Platform.OS === 'ios' && Platform.Version > '13.0'
         ? windowHeight * 0.06
         : Platform.OS === 'android' && Platform.Version > 29
         ? windowHeight * 0.07
@@ -211,7 +211,7 @@ const styles = StyleSheet.create({
     //paddingVertical: 17,
     width: windowWidth * 0.85,
     height:
-      Platform.OS === 'ios' && Platform.Version > '16.0'
+      Platform.OS === 'ios' && Platform.Version > '13.0'
         ? windowHeight * 0.06
         : Platform.OS === 'android' && Platform.Version > 29
         ? windowHeight * 0.07

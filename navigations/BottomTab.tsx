@@ -3,7 +3,14 @@ import Icons from '../utils/Iconsexport';
 import {createMaterialBottomTabNavigator} from '@react-navigation/material-bottom-tabs';
 import {hp, wp} from '../utils/globalVariables';
 import {useTheme} from 'react-native-paper';
-import {Homepage, Wallet, Ordersummary, History, More} from '../screens';
+import {
+  Homepage,
+  Wallet,
+  Ordersummary,
+  History,
+  More,
+  ComingSoon,
+} from '../screens';
 import Leftdrawer from './Leftdrawer';
 import {Platform} from 'react-native';
 
@@ -50,7 +57,7 @@ const BottomTab: FC = (): JSX.Element => {
           height:
             Platform.OS === 'android' && Platform.Version <= 28
               ? hp(10)
-              : Platform.OS === 'ios' && Platform.Version <= '16.0'
+              : Platform.OS === 'ios' && Platform.Version <= '13.0'
               ? hp(10)
               : hp(9),
           width: wp(100),
@@ -80,7 +87,8 @@ const BottomTab: FC = (): JSX.Element => {
         />
         <Tab.Screen
           name="Wallet"
-          component={Wallet}
+          //component={Wallet}
+          component={ComingSoon}
           options={{
             tabBarLabel: 'Wallet',
           }}

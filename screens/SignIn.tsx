@@ -1,4 +1,4 @@
-import React, {FC, useState} from 'react';
+import React, {FC, useEffect, useState} from 'react';
 import {
   Text,
   View,
@@ -7,6 +7,7 @@ import {
   ScrollView,
   Pressable,
   Platform,
+  Vibration,
 } from 'react-native';
 import {
   Controller,
@@ -30,6 +31,7 @@ import {ParamListBase, useNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
 import {showMessage} from 'react-native-flash-message';
 import EncryptedStorage from 'react-native-encrypted-storage';
+import BiometricAuth from '../components/BiometricAuth';
 
 const SignIn: FC = (): React.JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
@@ -63,9 +65,10 @@ const SignIn: FC = (): React.JSX.Element => {
   });
 
   const onSubmit: SubmitHandler<SignInFormSchema> = async data => {
-    const connected = await EncryptedStorage.getItem('isConnected');
+    const connected = await EncryptedStorage.getItem('connected');
 
     if (connected != 'true') {
+      Vibration.vibrate();
       showMessage({
         message: 'You are offline. Some features may not be available.',
         type: 'danger',
@@ -90,6 +93,7 @@ const SignIn: FC = (): React.JSX.Element => {
     };
 
     const email: string = data.email;
+    const password: string = data.password;
 
     try {
       const response = await axios.post(auth_url, body, {
@@ -104,6 +108,8 @@ const SignIn: FC = (): React.JSX.Element => {
           message: 'Login Successful',
           type: 'success',
         });
+        EncryptedStorage.setItem('savedEmail', email);
+        EncryptedStorage.setItem('savedPassword', password);
         navigation.navigate('Bottomtab');
         methods.reset();
       }
@@ -172,7 +178,7 @@ const SignIn: FC = (): React.JSX.Element => {
                       <TextInput
                         label="Email"
                         className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl ${
-                          Platform.OS === 'ios' && Platform.Version <= '16.0'
+                          Platform.OS === 'ios' && Platform.Version <= '13.0'
                             ? 'px-10'
                             : 'px-12'
                         } mb-5 text-xl text-black`}
@@ -194,10 +200,10 @@ const SignIn: FC = (): React.JSX.Element => {
                             Platform.OS === 'android' && Platform.Version <= 29
                               ? hp(6)
                               : Platform.OS === 'android' &&
-                                Platform.Version > 28
+                                Platform.Version > 29
                               ? hp(5)
                               : Platform.OS === 'ios' &&
-                                Platform.Version <= '16.0'
+                                Platform.Version <= '13.0'
                               ? hp(6.5)
                               : hp(4.5),
                           left: wp(2),
@@ -238,10 +244,10 @@ const SignIn: FC = (): React.JSX.Element => {
                             Platform.OS === 'android' && Platform.Version <= 29
                               ? hp(5.5)
                               : Platform.OS === 'android' &&
-                                Platform.Version > 28
+                                Platform.Version > 29
                               ? hp(4.5)
                               : Platform.OS === 'ios' &&
-                                Platform.Version <= '16.0'
+                                Platform.Version <= '13.0'
                               ? hp(6)
                               : hp(4),
                           left: wp(2),
@@ -255,10 +261,10 @@ const SignIn: FC = (): React.JSX.Element => {
                             Platform.OS === 'android' && Platform.Version <= 29
                               ? hp(5.5)
                               : Platform.OS === 'android' &&
-                                Platform.Version > 28
+                                Platform.Version > 29
                               ? hp(4.5)
                               : Platform.OS === 'ios' &&
-                                Platform.Version <= '16.0'
+                                Platform.Version <= '13.0'
                               ? hp(6)
                               : hp(4),
                           left: wp(80),
@@ -274,14 +280,18 @@ const SignIn: FC = (): React.JSX.Element => {
                   );
                 }}
               />
-              <TouchableOpacity
-                onPress={methods.handleSubmit(onSubmit, onError)}
-                className={`${
-                  disabled ? 'bg-gray' : 'bg-orange'
-                } h-14 w-full border-none rounded-3xl justify-center items-center`}
-                disabled={disabled}>
-                <Text className="text-white text-xl">{buttonText}</Text>
-              </TouchableOpacity>
+              <View className="flex flex-row space-x-4 items-center w-full">
+                <TouchableOpacity
+                  onPress={methods.handleSubmit(onSubmit, onError)}
+                  className={`${
+                    disabled ? 'bg-gray' : 'bg-orange'
+                  } h-14 w-60 border-none rounded-3xl justify-center items-center`}
+                  disabled={disabled}>
+                  <Text className="text-white text-xl">{buttonText}</Text>
+                </TouchableOpacity>
+
+                <BiometricAuth />
+              </View>
             </FormProvider>
           </View>
 

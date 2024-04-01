@@ -39,8 +39,8 @@ export type CustomButtonProps = {
 };
 
 export type SignInParams = {
-  email: string;
-  password: string;
+  email: string | null;
+  password: string | null;
 };
 
 export type SignUpParams = {
@@ -121,34 +121,6 @@ export type CustomerPayment = {
   status: string;
   customer_name: string;
   date_entered: string;
-};
-
-export type BillData = {
-  BillID: string;
-  BUName1: string;
-  AcctTye: string;
-  AccountNo: string;
-  BillYear: string;
-  BillMonth: string;
-  BillMonthName: string;
-  CustomerName: string;
-  PrevBalance: string;
-  Payment: string;
-  ServiceAddress1: string;
-  ServiceAddress2: string;
-  ServiceAddress3: string;
-  NetArrears: string;
-  TariffCode: string;
-  ConsumptionKWH: string;
-  CurrentKWH: string;
-  Rate: string;
-  CurrentChgTotal: string;
-  VAT: string;
-  TotalDue: string;
-  LastPayAmount: string;
-  Billdate: string;
-  GrandTotaldue: string;
-  ServiceID: string;
 };
 
 export type InitiatePayment = {
@@ -250,4 +222,28 @@ export type ProfileParams = {
 export type NetworkState = {
   status: boolean | null;
   type: string;
+};
+
+export type UpdateAccountParams = {
+  meter_no_primary?: string;
+  password?: string;
+};
+
+type NotificationData = {
+  account_number: string;
+  account_type: string;
+  amount: string;
+  customer_name: string;
+  meter_no: string;
+  receiptno: string;
+}[];
+
+export type NotificationParams = {
+  data: {
+    message: string;
+    sucess: boolean;
+    payload: {
+      token: NotificationData;
+    };
+  };
 };

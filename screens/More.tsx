@@ -46,15 +46,15 @@ const More: FC = (): JSX.Element => {
     {
       id: 2,
       name: 'Profile',
-      icon_name: 'profile',
+      icon_name: 'account-settings',
       onPress: () => ProfileHandler(),
     },
-    {
-      id: 3,
-      name: 'Settings',
-      icon_name: 'account-settings',
-      onPress: () => SettingsHandler(),
-    },
+    // {
+    //   id: 3,
+    //   name: 'Settings',
+    //   icon_name: 'profile',
+    //   onPress: () => SettingsHandler(),
+    // },
     {
       id: 1,
       name: 'Policy',
@@ -110,7 +110,7 @@ const More: FC = (): JSX.Element => {
           className={`w-full h-2/3 flex flex-col ${
             Platform.OS === 'android' && Platform.Version <= 29
               ? 'space-y-4'
-              : Platform.OS === 'ios' && Platform.Version <= '16.0'
+              : Platform.OS === 'ios' && Platform.Version <= '13.0'
               ? 'space-y-4'
               : 'space-y-7'
           } items-start p-5`}>
@@ -124,7 +124,7 @@ const More: FC = (): JSX.Element => {
                   size={
                     Platform.OS === 'android' && Platform.Version <= 29
                       ? hp(2.3)
-                      : Platform.OS === 'ios' && Platform.Version <= '16.0'
+                      : Platform.OS === 'ios' && Platform.Version <= '13.0'
                       ? hp(2.3)
                       : hp(3)
                   }
@@ -136,7 +136,7 @@ const More: FC = (): JSX.Element => {
                     className={`text-blue ${
                       Platform.OS === 'android' && Platform.Version <= 29
                         ? 'text-base'
-                        : Platform.OS === 'ios' && Platform.Version <= '16.0'
+                        : Platform.OS === 'ios' && Platform.Version <= '13.0'
                         ? 'text-base'
                         : 'text-2xl'
                     }`}>

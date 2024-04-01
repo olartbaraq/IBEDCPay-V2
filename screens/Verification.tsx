@@ -1,4 +1,11 @@
-import {Image, Pressable, StyleSheet, Text, View} from 'react-native';
+import {
+  Image,
+  Pressable,
+  StyleSheet,
+  Text,
+  Vibration,
+  View,
+} from 'react-native';
 import React, {FC, useState} from 'react';
 import {
   useNavigation,
@@ -49,9 +56,10 @@ const Verification: FC = (): React.JSX.Element => {
   };
 
   const validateHandler = async () => {
-    const connected = await EncryptedStorage.getItem('isConnected');
+    const connected = await EncryptedStorage.getItem('connected');
 
     if (connected != 'true') {
+      Vibration.vibrate();
       showMessage({
         message: 'You are offline. Some features may not be available.',
         type: 'danger',

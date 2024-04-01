@@ -152,13 +152,15 @@ export const updateAccountSchema = z.object({
       invalid_type_error: 'Password must be a string',
       required_error: FIELD_REQUIRED_STR,
     })
-    .regex(passwordRegexp, "Password doesn't meet requirement"),
+    .regex(passwordRegexp, "Password doesn't meet requirement")
+    .optional(),
   meterno: z
     .string({
-      invalid_type_error: 'Confirm Password must be a string',
+      invalid_type_error: 'Meter/Account Number must be a string',
       required_error: FIELD_REQUIRED_STR,
     })
-    .regex(passwordRegexp, "Password doesn't meet requirement"),
+    .max(20, 'Maximum 20 characters')
+    .optional(),
 });
 
 export type SignUpFormSchema = z.infer<typeof signUpFormSchema>;

@@ -6,6 +6,7 @@ import {
   StyleSheet,
   Text,
   TouchableOpacity,
+  Vibration,
   View,
 } from 'react-native';
 import React, {FC, useEffect, useState} from 'react';
@@ -72,9 +73,10 @@ const OutstandingBalance: FC = (): JSX.Element => {
   };
 
   const onSubmit: SubmitHandler<BalanceFormSchema> = async data => {
-    const connected = await EncryptedStorage.getItem('isConnected');
+    const connected = await EncryptedStorage.getItem('connected');
 
     if (connected != 'true') {
+      Vibration.vibrate();
       showMessage({
         message: 'You are offline. Some features may not be available.',
         type: 'danger',
@@ -220,7 +222,7 @@ const OutstandingBalance: FC = (): JSX.Element => {
                   </Text>
                   <View
                     className={`outline-none flex items-center justify-center bg-slate-200 ${
-                      Platform.OS === 'ios' && Platform.Version <= '16.0'
+                      Platform.OS === 'ios' && Platform.Version <= '13.0'
                         ? 'h-12 px-10'
                         : 'h-14 px-12'
                     } w-full rounded-xl ${
@@ -271,7 +273,7 @@ const OutstandingBalance: FC = (): JSX.Element => {
                             : Platform.OS === 'android' && Platform.Version > 28
                             ? hp(2)
                             : Platform.OS === 'ios' &&
-                              Platform.Version <= '16.0'
+                              Platform.Version <= '13.0'
                             ? hp(3)
                             : hp(1.5),
                         left: wp(2),
@@ -295,7 +297,7 @@ const OutstandingBalance: FC = (): JSX.Element => {
                   <TextInput
                     label="Meter/Account Number"
                     className={`outline-none flex items-center justify-center bg-slate-200 ${
-                      Platform.OS === 'ios' && Platform.Version <= '16.0'
+                      Platform.OS === 'ios' && Platform.Version <= '13.0'
                         ? 'h-12 px-10'
                         : 'h-14 px-12'
                     } rounded-xl mb-5 text-xl text-black`}
@@ -317,7 +319,7 @@ const OutstandingBalance: FC = (): JSX.Element => {
                           ? hp(6)
                           : Platform.OS === 'android' && Platform.Version > 28
                           ? hp(5)
-                          : Platform.OS === 'ios' && Platform.Version <= '16.0'
+                          : Platform.OS === 'ios' && Platform.Version <= '13.0'
                           ? hp(6)
                           : hp(4),
                       left: wp(2),
@@ -340,7 +342,7 @@ const OutstandingBalance: FC = (): JSX.Element => {
                   <TextInput
                     label="Email"
                     className={`outline-none flex items-center justify-center bg-slate-200 ${
-                      Platform.OS === 'ios' && Platform.Version <= '16.0'
+                      Platform.OS === 'ios' && Platform.Version <= '13.0'
                         ? 'h-12 px-10'
                         : 'h-14 px-12'
                     } rounded-xl mb-5 text-xl text-gray`}
@@ -361,7 +363,7 @@ const OutstandingBalance: FC = (): JSX.Element => {
                           ? hp(6)
                           : Platform.OS === 'android' && Platform.Version > 28
                           ? hp(5)
-                          : Platform.OS === 'ios' && Platform.Version <= '16.0'
+                          : Platform.OS === 'ios' && Platform.Version <= '13.0'
                           ? hp(6)
                           : hp(4),
                       left: wp(2),

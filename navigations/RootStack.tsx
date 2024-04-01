@@ -29,6 +29,7 @@ import {
   PayWithFCMB,
   ContactUs,
   DeleteAccount,
+  Notification,
 } from '../screens';
 import BottomTab from './BottomTab';
 
@@ -66,6 +67,7 @@ function RootStack() {
             <Stack.Screen name="Payment" component={Payment} />
             <Stack.Screen name="Balance" component={Balance} />
             <Stack.Screen name="Feedback" component={Feedback} />
+            <Stack.Screen name="Notification" component={Notification} />
             <Stack.Screen name="Contact Us" component={ContactUs} />
             <Stack.Screen name="ForgotPassword" component={ForgotPassword} />
             <Stack.Screen name="Confirm Password" component={ConfirmPassword} />

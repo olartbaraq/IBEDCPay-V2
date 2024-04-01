@@ -282,13 +282,13 @@ const styles = StyleSheet.create({
     height:
       Platform.OS === 'android' && Platform.Version <= 29
         ? hp(6)
-        : Platform.OS === 'ios' && Platform.Version <= '16.0'
+        : Platform.OS === 'ios' && Platform.Version <= '13.0'
         ? hp(6)
         : hp(7),
     width:
       Platform.OS === 'android' && Platform.Version <= 29
         ? wp(26)
-        : Platform.OS === 'ios' && Platform.Version <= '16.0'
+        : Platform.OS === 'ios' && Platform.Version <= '13.0'
         ? wp(24)
         : wp(34),
     alignSelf: 'center',
@@ -308,7 +308,7 @@ const styles = StyleSheet.create({
     fontSize:
       Platform.OS === 'android' && Platform.Version <= 29
         ? hp(1.4)
-        : Platform.OS === 'ios' && Platform.Version <= '16.0'
+        : Platform.OS === 'ios' && Platform.Version <= '13.0'
         ? hp(1.4)
         : hp(1.5),
   },
@@ -334,7 +334,7 @@ const styles = StyleSheet.create({
     fontSize:
       Platform.OS === 'android' && Platform.Version <= 29
         ? hp(1.4)
-        : Platform.OS === 'ios' && Platform.Version <= '16.0'
+        : Platform.OS === 'ios' && Platform.Version <= '13.0'
         ? hp(1.4)
         : hp(1.5),
   },

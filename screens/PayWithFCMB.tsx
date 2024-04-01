@@ -54,7 +54,7 @@ const PayWithFCMB: FC = (): JSX.Element => {
       `;
       setTimeout(() => {
         webViewRef.current?.injectJavaScript(script);
-      }, 3000);
+      }, 5000);
     };
 
     handleRenderPlugin();
@@ -98,7 +98,9 @@ const PayWithFCMB: FC = (): JSX.Element => {
         <WebView
           ref={webViewRef}
           originWhitelist={['*']}
-          source={{uri: 'https://fcmbpaymentgatewayservice.azurewebsites.net/'}}
+          source={{
+            uri: 'https://paymentgatewaysystem-prod.fcmb-azr-msase.p.azurewebsites.net/',
+          }}
           className={'flex-1'}
           domStorageEnabled
           javaScriptEnabled

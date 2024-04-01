@@ -229,7 +229,7 @@ const Wallet: FC = (): JSX.Element => {
             <View style={styles.modalBackground}>
               <View
                 className={`w-auto mx-6 px-4 h-auto ${
-                  Platform.OS === 'ios' && Platform.Version <= '16.0'
+                  Platform.OS === 'ios' && Platform.Version <= '13.0'
                     ? 'mt-56'
                     : Platform.OS === 'android' && Platform.Version <= 29
                     ? 'mt-60'
@@ -246,7 +246,7 @@ const Wallet: FC = (): JSX.Element => {
                       right:
                         Platform.OS === 'android' && Platform.Version <= 29
                           ? wp(-35)
-                          : Platform.OS === 'ios' && Platform.Version <= '16.0'
+                          : Platform.OS === 'ios' && Platform.Version <= '13.0'
                           ? wp(-35)
                           : wp(-40),
                     }}

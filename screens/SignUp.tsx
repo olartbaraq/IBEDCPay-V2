@@ -6,6 +6,7 @@ import {
   Pressable,
   TouchableOpacity,
   Image,
+  Vibration,
 } from 'react-native';
 import React, {FC} from 'react';
 import {ParamListBase, useNavigation} from '@react-navigation/native';
@@ -58,9 +59,12 @@ const SignUp: FC = (): React.JSX.Element => {
   });
 
   const onSubmit: SubmitHandler<SignUpFormSchema> = async data => {
-    const connected = await EncryptedStorage.getItem('isConnected');
+    const connected = await EncryptedStorage.getItem('connected');
+
+    console.log(connected);
 
     if (connected != 'true') {
+      Vibration.vibrate();
       showMessage({
         message: 'You are offline. Some features may not be available.',
         type: 'danger',
@@ -180,7 +184,7 @@ const SignUp: FC = (): React.JSX.Element => {
                                 Platform.Version > 29
                               ? hp(5)
                               : Platform.OS === 'ios' &&
-                                Platform.Version <= '16.0'
+                                Platform.Version <= '13.0'
                               ? hp(6.5)
                               : hp(4),
                           left: wp(2),
@@ -222,7 +226,7 @@ const SignUp: FC = (): React.JSX.Element => {
                                 Platform.Version > 29
                               ? hp(5)
                               : Platform.OS === 'ios' &&
-                                Platform.Version <= '16.0'
+                                Platform.Version <= '13.0'
                               ? hp(6.5)
                               : hp(4),
                           left: wp(2),
@@ -265,7 +269,7 @@ const SignUp: FC = (): React.JSX.Element => {
                                 Platform.Version > 29
                               ? hp(4.5)
                               : Platform.OS === 'ios' &&
-                                Platform.Version <= '16.0'
+                                Platform.Version <= '13.0'
                               ? hp(6)
                               : hp(3.7),
                           left: wp(2),
@@ -282,7 +286,7 @@ const SignUp: FC = (): React.JSX.Element => {
                                 Platform.Version > 29
                               ? hp(4.5)
                               : Platform.OS === 'ios' &&
-                                Platform.Version <= '16.0'
+                                Platform.Version <= '13.0'
                               ? hp(6)
                               : hp(3.7),
                           left: wp(80),
@@ -349,7 +353,7 @@ const SignUp: FC = (): React.JSX.Element => {
                                 Platform.Version > 29
                               ? hp(5)
                               : Platform.OS === 'ios' &&
-                                Platform.Version <= '16.0'
+                                Platform.Version <= '13.0'
                               ? hp(6.5)
                               : hp(4),
                           left: wp(2),

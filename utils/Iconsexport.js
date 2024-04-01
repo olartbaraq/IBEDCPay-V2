@@ -248,6 +248,17 @@ const Icons = ({name, size, color, style}) => {
       );
       break;
 
+    case 'fingerprint':
+      return (
+        <MaterialCommunityIcons
+          name="fingerprint"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
+
     case 'file-text':
       return (
         <MaterialIcons name="history" size={size} color={color} style={style} />

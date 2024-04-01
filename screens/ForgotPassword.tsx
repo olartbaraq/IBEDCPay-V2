@@ -5,6 +5,7 @@ import {
   StyleSheet,
   Text,
   TouchableOpacity,
+  Vibration,
   View,
 } from 'react-native';
 import React, {FC, useState} from 'react';
@@ -46,9 +47,10 @@ const ForgotPassword: FC = (): React.JSX.Element => {
   });
 
   const onSubmit: SubmitHandler<SignInFormSchema> = async data => {
-    const connected = await EncryptedStorage.getItem('isConnected');
+    const connected = await EncryptedStorage.getItem('connected');
 
     if (connected != 'true') {
+      Vibration.vibrate();
       showMessage({
         message: 'You are offline. Some features may not be available.',
         type: 'danger',
@@ -165,7 +167,7 @@ const ForgotPassword: FC = (): React.JSX.Element => {
                             : Platform.OS === 'android' && Platform.Version > 28
                             ? hp(5)
                             : Platform.OS === 'ios' &&
-                              Platform.Version <= '16.0'
+                              Platform.Version <= '13.0'
                             ? hp(6.5)
                             : hp(4),
                         left: wp(2),
