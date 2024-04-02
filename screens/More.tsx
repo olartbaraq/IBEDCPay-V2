@@ -8,16 +8,20 @@ import HomepageHeader from '../components/HomepageHeader';
 import CustomStatusBar from '../components/Statusbar';
 import useLogout from '../hooks/useLogout';
 import {MoreLinks} from '../types/typings';
+import DeviceInfo from 'react-native-device-info';
 
 const More: FC = (): JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
   const {mutate} = useLogout();
 
+  let version = DeviceInfo.getVersion();
+  //console.log(version);
+
   const ProfileHandler = () => {
     navigation.navigate('Profile');
   };
   const SettingsHandler = () => {
-    return;
+    navigation.navigate('Settings');
   };
   const PolicyHandler = () => {
     navigation.navigate('Policy');
@@ -49,12 +53,12 @@ const More: FC = (): JSX.Element => {
       icon_name: 'account-settings',
       onPress: () => ProfileHandler(),
     },
-    // {
-    //   id: 3,
-    //   name: 'Settings',
-    //   icon_name: 'profile',
-    //   onPress: () => SettingsHandler(),
-    // },
+    {
+      id: 3,
+      name: 'Settings',
+      icon_name: 'profile',
+      onPress: () => SettingsHandler(),
+    },
     {
       id: 1,
       name: 'Policy',
@@ -105,9 +109,9 @@ const More: FC = (): JSX.Element => {
         </Pressable>
       </View>
 
-      <View className="h-full">
+      <View>
         <View
-          className={`w-full h-2/3 flex flex-col ${
+          className={`w-full h-auto flex flex-col ${
             Platform.OS === 'android' && Platform.Version <= 29
               ? 'space-y-4'
               : Platform.OS === 'ios' && Platform.Version <= '13.0'
@@ -148,13 +152,14 @@ const More: FC = (): JSX.Element => {
           ))}
         </View>
 
-        <View className="w-full h-full items-center p-6">
+        <View className="w-full h-auto items-center p-6 ">
           <Pressable
             className="flex w-full flex-row justify-center items-center space-x-3"
             onPress={deleteAccount}>
             <Icons name={'delete'} size={hp(3)} color={'red'} style={''} />
             <Text className="text-red-600 text-2xl">Delete Account</Text>
           </Pressable>
+          <Text className="text-gray text-start mt-10">IBEDCPay {version}</Text>
         </View>
       </View>
     </CustomStatusBar>

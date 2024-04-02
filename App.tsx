@@ -31,7 +31,7 @@ const NetworkCheck = () => {
     };
   }, []);
 
-  console.log(connected);
+  //console.log(connected);
   return null;
 };
 

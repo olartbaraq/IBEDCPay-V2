@@ -1,4 +1,4 @@
-import {Pressable, Text, View} from 'react-native';
+import {Pressable, Text, Vibration, View} from 'react-native';
 import React, {useState} from 'react';
 import ReactNativeBiometrics from 'react-native-biometrics';
 import {showMessage} from 'react-native-flash-message';
@@ -31,10 +31,10 @@ const BiometricAuth = () => {
     .then(result => {
       EncryptedStorage.setItem('hasBio', JSON.stringify(result.available));
       if (result.available) {
-        console.log('biometric boolean', result.available);
+        //console.log('biometric boolean', result.available);
         setBiometricAvailable(result.available);
       } else {
-        console.log('biometric error', result.error);
+        //console.log('biometric error', result.error);
       }
     })
     .catch(error => {
@@ -50,6 +50,7 @@ const BiometricAuth = () => {
         const connected = await EncryptedStorage.getItem('connected');
 
         if (connected != 'true') {
+          Vibration.vibrate();
           showMessage({
             message: 'You are offline. Some features may not be available.',
             type: 'danger',

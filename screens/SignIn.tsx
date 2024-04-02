@@ -40,10 +40,12 @@ const SignIn: FC = (): React.JSX.Element => {
   useEffect(() => {
     const fetchBio = async () => {
       try {
-        const hasBio = await Promise.resolve(
+        const [hasBio, useBio] = await Promise.all([
           EncryptedStorage.getItem('hasBio'),
-        );
+          EncryptedStorage.getItem('useBio'),
+        ]);
         setBio(hasBio);
+        setUseBio(useBio);
       } catch (error) {
         console.log(error);
       }
@@ -52,9 +54,12 @@ const SignIn: FC = (): React.JSX.Element => {
   }, []);
 
   const [bio, setBio] = useState<string | null>('');
+  const [usebio, setUseBio] = useState<string | null>('');
   const [eyeopen, setEyeOpen] = useState<boolean>(true);
   const [disabled, setDisabled] = useState<boolean>(false);
   const [buttonText, setButtonText] = useState<string>('Sign In');
+
+  //console.log('use bio in sign page is ', usebio);
 
   const togglePasswordVisibility = () => {
     setEyeOpen(prevValue => !prevValue);
@@ -194,9 +199,9 @@ const SignIn: FC = (): React.JSX.Element => {
                         label="Email"
                         className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl ${
                           Platform.OS === 'ios' && Platform.Version <= '13.0'
-                            ? 'px-10'
-                            : 'px-12'
-                        } mb-5 text-xl text-black`}
+                            ? 'px-10 text-lg'
+                            : 'px-12 text-xl'
+                        } mb-5 text-black`}
                         onBlur={onBlur}
                         placeholder="emeka@example.com"
                         value={value}
@@ -299,7 +304,7 @@ const SignIn: FC = (): React.JSX.Element => {
                 <TouchableOpacity
                   onPress={methods.handleSubmit(onSubmit, onError)}
                   className={`${disabled ? 'bg-gray' : 'bg-orange'} h-14 ${
-                    bio === 'true' ? 'w-60' : 'w-full'
+                    bio === 'true' && usebio === 'true' ? 'w-60' : 'w-full'
                   } border-none rounded-3xl justify-center items-center`}
                   disabled={disabled}>
                   <Text className="text-white text-xl">{buttonText}</Text>

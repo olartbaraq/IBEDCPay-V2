@@ -634,11 +634,13 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = IBEDCPay/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = IBEDCPay;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0.0;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -661,11 +663,13 @@
 				CODE_SIGN_ENTITLEMENTS = IBEDCPay/IBEDCPay.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = IBEDCPay/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = IBEDCPay;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0.0;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",

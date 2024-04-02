@@ -159,6 +159,26 @@ const Icons = ({name, size, color, style}) => {
         />
       );
       break;
+    case 'toggle-off':
+      return (
+        <MaterialIcons
+          name="toggle-off"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
+    case 'toggle-on':
+      return (
+        <MaterialIcons
+          name="toggle-on"
+          size={size}
+          color={color}
+          style={style}
+        />
+      );
+      break;
     case 'feedback':
       return (
         <MaterialIcons
