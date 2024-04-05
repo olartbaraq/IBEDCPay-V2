@@ -159,7 +159,7 @@ const More: FC = (): JSX.Element => {
             <Icons name={'delete'} size={hp(3)} color={'red'} style={''} />
             <Text className="text-red-600 text-2xl">Delete Account</Text>
           </Pressable>
-          <Text className="text-gray text-start mt-10">IBEDCPay {version}</Text>
+          <Text className="text-gray text-start mt-10">Version {version}</Text>
         </View>
       </View>
     </CustomStatusBar>

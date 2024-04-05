@@ -1,5 +1,5 @@
-import React, {useState, useEffect, FC} from 'react';
-import {View, StyleSheet, Text, Pressable, TextInput} from 'react-native';
+import React, {FC} from 'react';
+import {View, StyleSheet, Text, Pressable} from 'react-native';
 import Icons from '../utils/Iconsexport';
 import {hp, windowHeight, windowWidth} from '../utils/globalVariables';
 import HomepageHeader from '../components/HomepageHeader';

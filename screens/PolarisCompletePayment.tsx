@@ -91,8 +91,9 @@ const PolarisCompletePayment: FC = (): JSX.Element => {
         });
       }
     };
-
-    sendToCompletePayment();
+    return () => {
+      sendToCompletePayment();
+    };
   }, []);
 
   const returnHomeHandler = async () => {

@@ -85,14 +85,14 @@ const BottomTab: FC = (): JSX.Element => {
             tabBarLabel: 'Payment',
           }}
         />
-        <Tab.Screen
+        {/* <Tab.Screen
           name="Wallet"
           //component={Wallet}
           component={ComingSoon}
           options={{
             tabBarLabel: 'Wallet',
           }}
-        />
+        /> */}
         <Tab.Screen
           name="More"
           component={More}

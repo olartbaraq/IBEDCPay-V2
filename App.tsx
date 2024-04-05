@@ -28,6 +28,7 @@ const NetworkCheck = () => {
 
     return () => {
       unsubscribe();
+      console.log('unsubscribe');
     };
   }, []);
 

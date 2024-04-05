@@ -66,7 +66,7 @@ const Ordersummary: FC = (): JSX.Element => {
   const onSubmit: SubmitHandler<OrderSummaryFormSchema> = async data => {
     const connected = await EncryptedStorage.getItem('connected');
 
-    console.log(connected);
+    //console.log(connected);
 
     if (connected != 'true') {
       Vibration.vibrate();

@@ -1,4 +1,4 @@
-import React, {FC, useEffect, useState} from 'react';
+import React, {FC, useEffect, useMemo, useState} from 'react';
 import {
   Text,
   View,
@@ -37,7 +37,13 @@ const SignIn: FC = (): React.JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
   const dispatch = useAppDispatch();
 
-  useEffect(() => {
+  const [bio, setBio] = useState<string | null>('');
+  const [usebio, setUseBio] = useState<string | null>('');
+  const [eyeopen, setEyeOpen] = useState<boolean>(true);
+  const [disabled, setDisabled] = useState<boolean>(false);
+  const [buttonText, setButtonText] = useState<string>('Sign In');
+
+  useMemo(() => {
     const fetchBio = async () => {
       try {
         const [hasBio, useBio] = await Promise.all([
@@ -51,13 +57,7 @@ const SignIn: FC = (): React.JSX.Element => {
       }
     };
     fetchBio();
-  }, []);
-
-  const [bio, setBio] = useState<string | null>('');
-  const [usebio, setUseBio] = useState<string | null>('');
-  const [eyeopen, setEyeOpen] = useState<boolean>(true);
-  const [disabled, setDisabled] = useState<boolean>(false);
-  const [buttonText, setButtonText] = useState<string>('Sign In');
+  }, [bio, usebio]);
 
   //console.log('use bio in sign page is ', usebio);
 

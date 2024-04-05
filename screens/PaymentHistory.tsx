@@ -1,4 +1,4 @@
-import React, {useState, FC, useEffect} from 'react';
+import React, {useState, FC, useEffect, useMemo} from 'react';
 import {View, Text, Pressable, FlatList} from 'react-native';
 import {hp} from '../utils/globalVariables';
 import HomepageHeader from '../components/HomepageHeader';
@@ -18,7 +18,7 @@ const PaymentHistory: FC = (): JSX.Element => {
     {date: string; payments: any[]}[]
   >([]);
 
-  useEffect(() => {
+  useMemo(() => {
     const grouped: {[date: string]: any[]} = {};
     data?.slice(0, 15)?.forEach((payment: any) => {
       const date = payment.date_entered.split(' ')[0];

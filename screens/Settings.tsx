@@ -1,5 +1,5 @@
 import {Pressable, Text, View} from 'react-native';
-import React, {FC, useEffect, useState} from 'react';
+import React, {FC, useEffect, useMemo, useState} from 'react';
 import CustomStatusBar from '../components/Statusbar';
 import HomepageHeader from '../components/HomepageHeader';
 import Icons from '../utils/Iconsexport';
@@ -22,7 +22,7 @@ const Settings: FC = (): JSX.Element => {
     //console.log('useBio in settings', JSON.stringify(useBio));
   };
 
-  useEffect(() => {
+  useMemo(() => {
     const fetchBio = async () => {
       try {
         const bioStored = await Promise.resolve(
@@ -71,9 +71,11 @@ const Settings: FC = (): JSX.Element => {
         <View>
           <Pressable onPress={toggleNotificationVisibility}>
             <Icons
-              name={Bio === 'false' ? 'toggle-off' : 'toggle-on'}
+              name={
+                Bio === 'false' || Bio === null ? 'toggle-off' : 'toggle-on'
+              }
               size={hp(7)}
-              color={Bio === 'false' ? '#FB6A0F' : '#034273'}
+              color={Bio === 'false' || Bio === null ? '#FB6A0F' : '#034273'}
               style={''}
             />
           </Pressable>

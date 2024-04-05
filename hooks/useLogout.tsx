@@ -29,10 +29,10 @@ const useLogout = () => {
       return response.data;
     } catch (error: any) {
       const errorBody = error.response.data;
-      // showMessage({
-      //   message: `${errorBody.message}`,
-      //   type: 'danger',
-      // });
+      showMessage({
+        message: `${errorBody.message}`,
+        type: 'danger',
+      });
     }
   });
 

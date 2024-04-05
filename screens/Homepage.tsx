@@ -13,7 +13,7 @@ import {
   Alert,
   BackHandler,
 } from 'react-native';
-import React, {FC, useEffect, useState} from 'react';
+import React, {FC, useCallback, useEffect, useMemo, useState} from 'react';
 import Icons from '../utils/Iconsexport';
 import CustomStatusBar from '../components/Statusbar';
 import {useAppSelector} from '../redux/storehook';
@@ -22,6 +22,7 @@ import HomepageHeader from '../components/HomepageHeader';
 import {
   CommonActions,
   ParamListBase,
+  useFocusEffect,
   useNavigation,
 } from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
@@ -35,11 +36,13 @@ import usePayments from '../hooks/usePayments';
 import {app_secret, app_token, log_out_url} from '@env';
 import axios from 'axios';
 import {showMessage} from 'react-native-flash-message';
+import useLogout from '../hooks/useLogout';
 
 const Homepage: FC = (): JSX.Element => {
   const selectedUser = useAppSelector(userSelector);
   const screenNavigation = useNavigation<StackNavigationProp<ParamListBase>>();
   const dispatch = useAppDispatch();
+  const {mutate} = useLogout();
 
   const [currentLongitude, setCurrentLongitude] = useState<string>('...');
   const [currentLatitude, setCurrentLatitude] = useState<string>('...');
@@ -92,7 +95,7 @@ const Homepage: FC = (): JSX.Element => {
     );
   };
 
-  useEffect(() => {
+  useMemo(() => {
     const requestLocationPermission = async () => {
       if (Platform.OS === 'ios') {
         getOneTimeLocation();
@@ -124,7 +127,7 @@ const Homepage: FC = (): JSX.Element => {
     return () => {
       Geolocation.clearWatch(watchID);
     };
-  }, [refresh]);
+  }, []);
 
   const MenuHandler = () => {
     screenNavigation.navigate('Pay Bills');
@@ -153,72 +156,65 @@ const Homepage: FC = (): JSX.Element => {
     dispatch(updateUser({location: newLocation}));
   }, [currentLatitude, currentLongitude]);
 
-  useEffect(() => {
-    const backAction = () => {
-      if (screenNavigation.isFocused()) {
-        Alert.alert(
-          'Confirm Logout',
-          'Are you sure you want to log out?',
-          [
-            {
-              text: 'Cancel',
-              onPress: () => {},
-              style: 'cancel',
-            },
-            {
-              text: 'Logout',
-              onPress: async () => {
-                // Perform the logout action here
-
-                const authorization = selectedUser.token;
-
-                const data = {
-                  Authorization: authorization,
-                };
-
-                const headers = {
-                  Accept: 'application/json',
-                  'app-secret': app_secret,
-                  'app-token': app_token,
-                  Authorization: authorization,
-                };
-
-                try {
-                  const logoutCustomer = await axios.post(log_out_url, data, {
-                    headers: headers,
-                  });
-                } catch (error: any) {
-                  const errorBody = error.response.data;
-                  showMessage({
-                    message: `${errorBody.message}`,
-                    type: 'danger',
-                  });
-                }
-
-                // Reset the navigation stack and navigate to Homepage
-                screenNavigation.dispatch(
-                  CommonActions.reset({
-                    index: 0,
-                    routes: [{name: 'Sign In'}],
-                  }),
-                );
+  useFocusEffect(
+    useCallback(() => {
+      const backAction = () => {
+        if (screenNavigation.isFocused()) {
+          Alert.alert(
+            'Confirm Logout',
+            'Are you sure you want to log out?',
+            [
+              {
+                text: 'Cancel',
+                onPress: () => {},
+                style: 'cancel',
               },
-            },
-          ],
-          {cancelable: false},
+              {
+                text: 'Logout',
+                onPress: () => {
+                  // Perform the logout action here
+
+                  mutate();
+
+                  // Reset the navigation stack and navigate to Homepage
+                  screenNavigation.dispatch(
+                    CommonActions.reset({
+                      index: 0,
+                      routes: [{name: 'Sign In'}],
+                    }),
+                  );
+                },
+                style: 'destructive',
+              },
+            ],
+            {cancelable: false},
+          );
+          return true;
+        }
+        return false;
+      };
+
+      if (Platform.OS === 'android') {
+        // Use the BackHandler API
+        const backHandler = BackHandler.addEventListener(
+          'hardwareBackPress',
+          backAction,
         );
-        return true;
+        return () => backHandler.remove(); // Clean up the event listener on unmount
       }
-      return false;
-    };
 
-    const backHandler = BackHandler.addEventListener(
-      'hardwareBackPress',
-      backAction,
-    );
-
-    return () => backHandler.remove(); // Clean up the event listener on unmount
-  }, [screenNavigation]);
+      if (Platform.OS === 'ios') {
+        // Use the beforeRemove event handler
+        const backHandler = screenNavigation.addListener('beforeRemove', e => {
+          // Prevent default behavior of navigating back
+          e.preventDefault();
+          // Trigger the backAction which shows the logout prompt
+          //backAction();
+        });
+        return () => backHandler(); // Clean up the event listener on unmount
+      }
+    }, [screenNavigation]),
+  );
 
   return (
     <CustomStatusBar>
@@ -383,7 +379,7 @@ const Homepage: FC = (): JSX.Element => {
                 <Image
                   className="h-full w-full rounded-2xl"
                   style={{resizeMode: 'contain'}}
-                  source={require('../assets/images/APPads2.png')}
+                  source={require('../assets/images/ads4.jpg')}
                 />
               </Pressable>
 
