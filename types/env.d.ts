@@ -27,4 +27,6 @@ declare module '@env' {
   export const merchantCode: string;
   export const publicKey: string;
   export const publicKeyTest: string;
+  export const prod_mode: string;
+  export const test_mode: string;
 }

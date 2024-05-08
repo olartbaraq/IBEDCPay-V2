@@ -2,7 +2,13 @@ import React, {FC, useEffect, useRef, useState} from 'react';
 import {WebView} from 'react-native-webview';
 import {useAppSelector} from '../redux/storehook';
 import {paymentSelector} from '../reduxfeatures/paymentSlice';
-import {publicKey, merchantCode, publicKeyTest} from '@env';
+import {
+  publicKey,
+  merchantCode,
+  publicKeyTest,
+  test_mode,
+  prod_mode,
+} from '@env';
 import CustomStatusBar from '../components/Statusbar';
 import {ParamListBase, useNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
@@ -38,7 +44,7 @@ const PayWithFCMB: FC = (): JSX.Element => {
             amount: "${paymentToUse.payload.amount}",
             email: "${paymentToUse.payload.email}",
             merchantCode: "${merchantCode}",
-            publicKey: "${publicKey}",
+            publicKey: "${publicKeyTest}",
             orderId: "${paymentToUse.payload.transaction_id}",
             customerName: "${paymentToUse.payload.customer_name}",
             onSuccess: completeSuccess,
@@ -99,7 +105,7 @@ const PayWithFCMB: FC = (): JSX.Element => {
           ref={webViewRef}
           originWhitelist={['*']}
           source={{
-            uri: 'https://paymentgatewaysystem-prod.fcmb-azr-msase.p.azurewebsites.net/',
+            uri: `${test_mode}`,
           }}
           className={'flex-1'}
           domStorageEnabled

@@ -56,7 +56,7 @@ const Notification: FC = (): JSX.Element => {
                 key={index}
                 className="w-full mb-3 py-3 px-6 flex flex-col items-center space-y-2 border border-orange rounded-xl shadow-lg opacity-80">
                 <View className="flex flex-col space-y-2 items-center">
-                  <Text className="text-2xl text-blue leading-relaxed">
+                  <Text className="text-xl text-blue leading-relaxed">
                     {payment.receiptno}
                   </Text>
                   <View className="w-full flex flex-row space-x-4 items-center">
@@ -73,11 +73,11 @@ const Notification: FC = (): JSX.Element => {
                     <ShareRec token={payment.receiptno} />
                   </View>
                 </View>
-                <Text className="text-black text-xl">
-                  {payment.amount ?? 'Not-filled'}
+                <Text className="text-orange text-xl">
+                  ₦{new Intl.NumberFormat().format(Number(payment.amount))}
                 </Text>
-                <Text className="text-black text-xl">{payment.meter_no}</Text>
-                <Text className="text-black text-base">
+                <Text className="text-blue text-xl">{payment.meter_no}</Text>
+                <Text className="text-blue text-base">
                   {payment.customer_name}
                 </Text>
               </View>

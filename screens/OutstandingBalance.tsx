@@ -114,7 +114,7 @@ const OutstandingBalance: FC = (): JSX.Element => {
         //console.log(JSON.stringify(errorBody));
         if (errorBody.payload !== undefined) {
           showMessage({
-            message: `${errorBody.message}`,
+            message: `${errorBody.payload}`,
             type: 'danger',
           });
         }
@@ -182,7 +182,7 @@ const OutstandingBalance: FC = (): JSX.Element => {
       console.log(errorBody);
 
       showMessage({
-        message: `${errorBody.message}`,
+        message: `${errorBody.payload}`,
         type: 'danger',
       });
     } finally {

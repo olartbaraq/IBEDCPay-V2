@@ -123,9 +123,6 @@ const CompletePayment: FC = (): JSX.Element => {
                   <Text className="text-gray text-lg text-center">
                     Token Will Be Sent To Your Email
                   </Text>
-                  <Text className="text-gray text-lg text-center mb-10">
-                    and Mobile Number
-                  </Text>
                 </>
               )}
               <Pressable

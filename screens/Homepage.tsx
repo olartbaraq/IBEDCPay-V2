@@ -33,9 +33,6 @@ import NothingPaid from '../components/NothingPaid';
 import {useAppDispatch} from '../redux/storehook';
 import {updateUser} from '../reduxfeatures/userSlice';
 import usePayments from '../hooks/usePayments';
-import {app_secret, app_token, log_out_url} from '@env';
-import axios from 'axios';
-import {showMessage} from 'react-native-flash-message';
 import useLogout from '../hooks/useLogout';
 
 const Homepage: FC = (): JSX.Element => {

@@ -19,6 +19,7 @@ const fetchPayments = async (selectedUser: User) => {
     return data.payload.data;
   } catch (error: any) {
     const errorBody = error.response.data;
+    console.log(errorBody);
     showMessage({
       message: `${errorBody.message}`,
       type: 'danger',

@@ -63,6 +63,7 @@
     "rn-fetch-blob": "^0.12.0",
     "sp-react-native-in-app-updates": "^1.4.0",
     "tailwindcss": "3.3.2",
+    "tailwindcss-animate": "^1.0.7",
     "zod": "^3.22.4"
   },
   "devDependencies": {
