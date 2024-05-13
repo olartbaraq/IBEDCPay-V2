@@ -325,12 +325,23 @@ const SignIn: FC = (): React.JSX.Element => {
           </Pressable>
 
           {/* Already have an account  */}
-          <View className="flex mb-28 flex-row items-center space-x-2">
+          <View className="flex flex-row items-center space-x-2">
             <Text className="text-lg text-gray font-normal">
               Don't have an account?
             </Text>
             <Pressable onPress={GotoSignUp}>
               <Text className="text-orange text-medium text-xl">Sign Up</Text>
+            </Pressable>
+          </View>
+
+          <View className="flex flex-col space-y-10 mb-20">
+            <Text className="text-blue text-xl text-center">or</Text>
+            <Pressable
+              className="border border-orange p-3 rounded-xl"
+              onPress={() => navigation.navigate('Alternate Login')}>
+              <Text className="text-blue text-xl text-center ">
+                Continue with meter number
+              </Text>
             </Pressable>
           </View>
         </View>

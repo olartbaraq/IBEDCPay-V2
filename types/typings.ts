@@ -184,6 +184,11 @@ export type BalanceParams = {
   pin?: string;
 };
 
+export type AltLoginParams = {
+  account_type: string;
+  meter_no: string;
+};
+
 export type ContactUsParams = {
   unique_code: string;
   message: string;

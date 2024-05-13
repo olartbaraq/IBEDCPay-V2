@@ -31,6 +31,7 @@ import {
   DeleteAccount,
   Notification,
   Settings,
+  AlternateLogin,
 } from '../screens';
 import BottomTab from './BottomTab';
 
@@ -61,6 +62,7 @@ function RootStack() {
             <Stack.Screen name="Onboarding All" component={OnboardingAll} />
             <Stack.Screen name="Onboarding" component={Onboarding} />
             <Stack.Screen name="Sign In" component={SignIn} />
+            <Stack.Screen name="Alternate Login" component={AlternateLogin} />
             <Stack.Screen name="SignUp" component={SignUp} />
             <Stack.Screen name="Bottomtab" component={BottomTab} />
             <Stack.Screen name="Verification" component={Verification} />

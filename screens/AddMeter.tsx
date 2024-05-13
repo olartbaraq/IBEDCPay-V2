@@ -67,12 +67,21 @@ const AddMeter: FC = (): React.JSX.Element => {
       return;
     }
 
+    function validateInput() {
+      if (data.meter_no.includes('/') && data.meter_no.includes('-')) {
+        return 'Postpaid';
+      } else {
+        return 'Prepaid';
+      }
+    }
+
     setButtonText('Processing...');
     setDisabled(true);
 
     const body = {
       meter_no: data.meter_no,
       email: email,
+      account_type: validateInput(),
     };
 
     const headers = {

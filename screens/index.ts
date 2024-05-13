@@ -32,6 +32,8 @@ import DeleteAccount from './DeleteAccount';
 import Notification from './Notification';
 import ComingSoon from './ComingSoon';
 import Settings from './Settings';
+import AlternateLogin from './AlternateLogin';
+
 export {
   OnboardingAll,
   SignIn,
@@ -65,6 +67,7 @@ export {
   Notification,
   ComingSoon,
   Settings,
+  AlternateLogin,
   Error404,
   InitializeError,
 };

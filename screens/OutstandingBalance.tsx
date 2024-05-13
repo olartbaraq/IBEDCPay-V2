@@ -87,7 +87,7 @@ const OutstandingBalance: FC = (): JSX.Element => {
     }
 
     const body: BalanceParams = {
-      account_type: accountType,
+      account_type: data.accountType,
       email: data.email,
       account_no: data.account_no,
     };
@@ -182,8 +182,9 @@ const OutstandingBalance: FC = (): JSX.Element => {
       console.log(errorBody);
 
       showMessage({
-        message: `${errorBody.payload}`,
+        message: `${errorBody.message}`,
         type: 'danger',
+        duration: 2000,
       });
     } finally {
       setVerifyText('Verify');

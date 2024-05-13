@@ -2,6 +2,7 @@ declare module '@env' {
   export const signup_url: string;
   export const verify_url: string;
   export const auth_url: string;
+  export const auth_url_second: string;
   export const app_secret: string;
   export const app_token: string;
   export const retry_pin_url: string;
