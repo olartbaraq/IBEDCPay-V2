@@ -203,7 +203,7 @@ const PaymentDetailsPage: FC = (): JSX.Element => {
 
               <View style={styles.receipt_text}>
                 <Text style={styles.header}>Units: </Text>
-                <Text style={styles.text}>Nil KWh</Text>
+                <Text style={styles.text}>{payment['units']}KWh</Text>
               </View>
 
               <View style={styles.receipt_text}>
@@ -215,29 +215,32 @@ const PaymentDetailsPage: FC = (): JSX.Element => {
 
               <View style={styles.receipt_text}>
                 <Text style={styles.header}>Cost of Units: </Text>
-                <Text style={styles.text}>₦</Text>
+                <Text style={styles.text}>₦{payment['costOfUnits']}</Text>
               </View>
 
               <View style={styles.receipt_text}>
                 <Text style={styles.header}>VAT </Text>
-                <Text style={styles.text}>₦</Text>
-              </View>
-
-              <View style={styles.receipt_text}>
-                <Text style={styles.header}>Status: </Text>
-                <Text style={styles.text}>{payment.status}</Text>
-              </View>
-
-              <View style={styles.receipt_text}>
-                <Text style={styles.header}>Narration: </Text>
                 <Text style={styles.text}>
-                  {payment['Descript'].split('-')[0]}
+                  ₦
+                  {parseFloat(payment['VAT']) < 1
+                    ? '0' + payment['VAT']
+                    : payment['VAT']}
                 </Text>
               </View>
 
               <View style={styles.receipt_text}>
+                <Text style={styles.header}>Tariff: </Text>
+                <Text style={styles.text}>₦{payment.tariff}/KW</Text>
+              </View>
+
+              <View style={styles.receipt_text}>
+                <Text style={styles.header}>Band: </Text>
+                <Text style={styles.text}>{payment.serviceBand}</Text>
+              </View>
+
+              <View style={styles.receipt_text}>
                 <Text style={styles.header}>Business Hub: </Text>
-                <Text style={styles.text}>{payment['BUID']}</Text>
+                <Text style={styles.text}>{payment['udertaking']}</Text>
               </View>
 
               <View className="h-auto w-full flex flex-row items-center space-x-1 justify-center">

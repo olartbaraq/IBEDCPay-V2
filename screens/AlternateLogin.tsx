@@ -43,8 +43,6 @@ const AlternateLogin: FC = (): JSX.Element => {
 
   const [disabled, setDisabled] = useState<boolean>(false);
   const [buttonText, setButtonText] = useState<string>('Sign In');
-  const [accounttype, setAccounttype] = useState<string>('');
-  const [accountnumber, setAccountNumber] = useState<string>('');
 
   const methods = useForm<AlternateLoginFormSchema>({
     resolver: zodResolver(alternateLoginFormSchema),
@@ -55,7 +53,7 @@ const AlternateLogin: FC = (): JSX.Element => {
     mode: 'onBlur',
   });
 
-  const {control, setValue, watch, handleSubmit} = methods;
+  const {setValue, watch} = methods;
 
   const accountType = watch('accountType', 'Prepaid');
   const accountNumber = watch('account_no', '');
@@ -110,7 +108,7 @@ const AlternateLogin: FC = (): JSX.Element => {
       showMessage({
         message: `${errorBody.payload}`,
         type: 'danger',
-        duration: 2000,
+        duration: 3000,
       });
     } finally {
       setButtonText('Sign In');
@@ -315,7 +313,7 @@ const AlternateLogin: FC = (): JSX.Element => {
                 onPress={methods.handleSubmit(onSubmit, onError)}
                 className={`${
                   disabled ? 'bg-gray' : 'bg-orange'
-                } h-14 w-48 border-none rounded-3xl justify-center items-center`}
+                } h-14 w-full border-none rounded-3xl justify-center items-center`}
                 disabled={disabled}>
                 <Text className="text-white text-xl">{buttonText}</Text>
               </TouchableOpacity>

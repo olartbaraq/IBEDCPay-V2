@@ -1,7 +1,7 @@
-import NetInfo, {NetInfoState} from '@react-native-community/netinfo';
+import NetInfo from '@react-native-community/netinfo';
 import React, {useEffect, useState} from 'react';
-import {StyleSheet, Text, View, Vibration} from 'react-native';
-import {Provider, connect} from 'react-redux';
+import {View, Vibration} from 'react-native';
+import {Provider} from 'react-redux';
 import {Store} from './redux/store';
 import RootStack from './navigations/RootStack';
 import FlashMessage, {showMessage} from 'react-native-flash-message';

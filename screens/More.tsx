@@ -38,6 +38,9 @@ const More: FC = (): JSX.Element => {
   const BalanceHandler = () => {
     navigation.navigate('Outstanding Balance');
   };
+  const GetHistoryHandler = () => {
+    navigation.navigate('Other Payment History');
+  };
 
   const LogoutHandler = () => {
     mutate();
@@ -83,6 +86,12 @@ const More: FC = (): JSX.Element => {
       name: 'Outstanding Balance',
       icon_name: 'carryout',
       onPress: () => BalanceHandler(),
+    },
+    {
+      id: 9,
+      name: 'Get Payment History',
+      icon_name: 'file-text',
+      onPress: () => GetHistoryHandler(),
     },
     {
       id: 6,

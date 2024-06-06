@@ -175,7 +175,7 @@ const Payment: FC = (): JSX.Element => {
               </Text>
 
               <View className="w-full flex flex-col items-center border border-blue rounded-xl max-h-max">
-                <View className="w-full flex flex-row space-x-2">
+                {/* <View className="w-full flex flex-row space-x-2">
                   <CheckBox
                     checked={isFCMB}
                     onPress={handleFCMBChange}
@@ -191,7 +191,7 @@ const Payment: FC = (): JSX.Element => {
                     />
                     <Text className="text-blue ">Pay with FCMB</Text>
                   </View>
-                </View>
+                </View> */}
 
                 <View className="w-full flex flex-row space-x-2">
                   <CheckBox

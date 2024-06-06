@@ -32,6 +32,8 @@ import {
   Notification,
   Settings,
   AlternateLogin,
+  GetBalance,
+  OtherPaymentHistory,
 } from '../screens';
 import BottomTab from './BottomTab';
 
@@ -73,6 +75,11 @@ function RootStack() {
             <Stack.Screen name="Settings" component={Settings} />
             <Stack.Screen name="Notification" component={Notification} />
             <Stack.Screen name="Contact Us" component={ContactUs} />
+            <Stack.Screen name="Get Balance" component={GetBalance} />
+            <Stack.Screen
+              name="Other Payment History"
+              component={OtherPaymentHistory}
+            />
             <Stack.Screen name="ForgotPassword" component={ForgotPassword} />
             <Stack.Screen name="Confirm Password" component={ConfirmPassword} />
             <Stack.Screen name="Complete Payment" component={CompletePayment} />

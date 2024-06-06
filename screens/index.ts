@@ -33,6 +33,8 @@ import Notification from './Notification';
 import ComingSoon from './ComingSoon';
 import Settings from './Settings';
 import AlternateLogin from './AlternateLogin';
+import GetBalance from './GetBalance';
+import OtherPaymentHistory from './OtherPaymentHistory';
 
 export {
   OnboardingAll,
@@ -68,6 +70,8 @@ export {
   ComingSoon,
   Settings,
   AlternateLogin,
+  GetBalance,
+  OtherPaymentHistory,
   Error404,
   InitializeError,
 };

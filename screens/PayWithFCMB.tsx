@@ -44,7 +44,7 @@ const PayWithFCMB: FC = (): JSX.Element => {
             amount: "${paymentToUse.payload.amount}",
             email: "${paymentToUse.payload.email}",
             merchantCode: "${merchantCode}",
-            publicKey: "${publicKeyTest}",
+            publicKey: "${publicKey}",
             orderId: "${paymentToUse.payload.transaction_id}",
             customerName: "${paymentToUse.payload.customer_name}",
             onSuccess: completeSuccess,
@@ -105,7 +105,7 @@ const PayWithFCMB: FC = (): JSX.Element => {
           ref={webViewRef}
           originWhitelist={['*']}
           source={{
-            uri: `${test_mode}`,
+            uri: `${prod_mode}`,
           }}
           className={'flex-1'}
           domStorageEnabled

@@ -157,7 +157,7 @@ const SignIn: FC = (): React.JSX.Element => {
   return (
     <CustomStatusBar>
       <ScrollView contentContainerStyle={{alignItems: 'center'}}>
-        <View className="space-y-12 items-center w-full">
+        <View className="space-y-6 items-center w-full">
           {/* Header Component */}
           <View className="w-full p-4 items-center bg-blue">
             <Image
@@ -314,36 +314,36 @@ const SignIn: FC = (): React.JSX.Element => {
               </View>
             </FormProvider>
           </View>
+        </View>
 
-          {/* forgot password link */}
+        {/* forgot password link */}
+        <Pressable
+          onPress={GotoForgotPassword}
+          className="w-auto items-center justify-center self-start -mt-2 pl-6 mb-5">
+          <Text className="text-xl font-semibold text-blue">
+            Forgot password?
+          </Text>
+        </Pressable>
+
+        {/* Already have an account  */}
+        <View className="flex flex-row items-center space-x-2">
+          <Text className="text-lg text-gray font-normal">
+            Don't have an account?
+          </Text>
+          <Pressable onPress={GotoSignUp}>
+            <Text className="text-orange text-medium text-xl">Sign Up</Text>
+          </Pressable>
+        </View>
+
+        <View className="flex flex-col space-y-3 mb-10">
+          <Text className="text-blue text-xl text-center">or</Text>
           <Pressable
-            onPress={GotoForgotPassword}
-            className="w-full items-center justify-center">
-            <Text className="text-xl font-bold text-blue">
-              Forgot password?
+            className="border border-orange p-3 rounded-xl"
+            onPress={() => navigation.navigate('Alternate Login')}>
+            <Text className="text-blue text-xl text-center ">
+              Continue with meter number
             </Text>
           </Pressable>
-
-          {/* Already have an account  */}
-          <View className="flex flex-row items-center space-x-2">
-            <Text className="text-lg text-gray font-normal">
-              Don't have an account?
-            </Text>
-            <Pressable onPress={GotoSignUp}>
-              <Text className="text-orange text-medium text-xl">Sign Up</Text>
-            </Pressable>
-          </View>
-
-          <View className="flex flex-col space-y-10 mb-20">
-            <Text className="text-blue text-xl text-center">or</Text>
-            <Pressable
-              className="border border-orange p-3 rounded-xl"
-              onPress={() => navigation.navigate('Alternate Login')}>
-              <Text className="text-blue text-xl text-center ">
-                Continue with meter number
-              </Text>
-            </Pressable>
-          </View>
         </View>
       </ScrollView>
     </CustomStatusBar>

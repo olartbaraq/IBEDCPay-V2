@@ -60,7 +60,7 @@ const OutstandingBalance: FC = (): JSX.Element => {
     mode: 'onBlur',
   });
 
-  const {control, setValue, watch, handleSubmit} = methods;
+  const {setValue, watch} = methods;
 
   const accountType = watch('accountType', 'Prepaid');
   const accountNumber = watch('account_no', '');

@@ -101,10 +101,10 @@ const Ordersummary: FC = (): JSX.Element => {
     console.log(body);
 
     try {
-      if (parseFloat(realAmount) < 500) {
+      if (parseFloat(realAmount) < 1000) {
         Vibration.vibrate();
         showMessage({
-          message: `Amount cannot be below ₦500`,
+          message: `Amount cannot be below ₦1000`,
           type: 'danger',
         });
         return;
