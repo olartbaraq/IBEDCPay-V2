@@ -78,7 +78,7 @@ const GetBalance: FC = (): JSX.Element => {
                     // onPress={() => DetailsHandler(payment)}
                   >
                     <View className="w-full flex flex-row items-center justify-between h-16 my-2 px-5">
-                      <View className="w-3/4 flex flex-col items-start space-y-0">
+                      <View className="w-3/4 flex flex-col items-start space-y-2">
                         <Text className="text-blue text-xs leading-relaxed">
                           {accountType == 'Prepaid'
                             ? payment?.Token

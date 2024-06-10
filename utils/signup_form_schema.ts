@@ -18,7 +18,7 @@ export const signUpFormSchema = z.object({
       invalid_type_error: 'Name must be a string',
       required_error: FIELD_REQUIRED_STR,
     })
-    .min(3, 'Minimum 3 characters')
+    .min(1, 'Name is required')
     .max(100, 'Maximum 100 characters')
     .trim(),
 

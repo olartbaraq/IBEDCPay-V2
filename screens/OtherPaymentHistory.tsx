@@ -104,7 +104,7 @@ const OtherPaymentHistory: FC = (): JSX.Element => {
           data: data,
           accountType: accountType,
         });
-        methods.reset();
+        // methods.reset();
       }
     } catch (error: any) {
       const errorBody = error.response.data;

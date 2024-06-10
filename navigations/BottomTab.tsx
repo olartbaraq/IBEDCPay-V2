@@ -52,6 +52,7 @@ const BottomTab: FC = (): JSX.Element => {
         initialRouteName="Left Drawer"
         activeColor="#FB6A0F"
         inactiveColor="#034273"
+        
         barStyle={{
           backgroundColor: '#F3F3F3',
           height:
@@ -62,6 +63,7 @@ const BottomTab: FC = (): JSX.Element => {
               : hp(9),
           width: wp(100),
           // paddingHorizontal: 10
+          
         }}>
         <Tab.Screen
           name="Homepage"
