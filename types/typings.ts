@@ -1,10 +1,46 @@
+import {GestureResponderEvent} from 'react-native';
+
 export type VerificationParams = {
   email: string;
+  fromWhere: string;
+};
+
+export type AccountTypeParams = {
+  accountType: string;
+};
+
+export type RedirectParams = {
+  status: 'successful' | 'cancelled' | 'completed';
+  flwRef?: string;
+  txRef?: string;
+  tx_ref?: string;
+  transaction_id?: string;
+};
+
+export type CompletePaymentParams = {
+  transactionRef?: string;
+  accountType: string;
+  Provider: string;
+  data: RedirectParams;
+  parseData: RedirectParams;
+};
+
+export type FlutterwaveInitError = {
+  code: string;
+  message: string;
+  errorId?: string;
+  errors?: Array<string>;
+};
+
+export type CustomButtonProps = {
+  disabled: boolean;
+  isInitializing?: boolean;
+  onPress: () => void;
 };
 
 export type SignInParams = {
-  email: string;
-  password: string;
+  email: string | null;
+  password: string | null;
 };
 
 export type SignUpParams = {
@@ -16,7 +52,7 @@ export type SignUpParams = {
 
 export type VerifyParams = {
   email: string;
-  pin: string;
+  pin?: string;
 };
 
 export type User = {
@@ -27,12 +63,22 @@ export type User = {
     phone: string;
     user_code: string;
     email_verified_at: string;
+    meter_no_primary: string;
   };
   token: string;
   wallet: {
     id: number;
     user_id: string;
     wallet_amount: string;
+  };
+  location: {
+    latitude: string;
+    longitude: string;
+  };
+  account: {
+    account_no: string;
+    account_name: string;
+    bank_name: string;
   };
 };
 
@@ -45,6 +91,7 @@ export type UserResponse = {
       phone: string;
       user_code: string;
       email_verified_at: string;
+      meter_no_primary: string;
     };
     wallet: {
       id: number;
@@ -52,83 +99,160 @@ export type UserResponse = {
       wallet_amount: string;
     };
     token: string;
+    location: {
+      latitude: string;
+      longitude: string;
+    };
+    account: {
+      account_no: string;
+      account_name: string;
+      bank_name: string;
+    };
   };
   message: string;
 };
 
-export type CustomerPaymentPrepaid = {
-  TransactionNo: string;
-  CSPClientID: string;
-  TransactionDateTime: string;
-  OperatorID: string;
-  MeterNo: string;
-  AccountNo: string;
-  TransactionType: string;
-  Units: string;
-  Amount: number;
-  CostOfUnits: string;
-  VAT: string;
-  Token: string;
-  TokenType: string;
-  Reasons: string;
-  TransactionComplete: string;
-  Status: string;
-  Status1: string;
-  BUID: string;
-  Transref: string;
+export type CustomerPayment = {
+  transaction_id: string;
+  amount: string;
+  account_type: string;
+  account_number: string;
+  meter_no: string;
+  status: string;
+  customer_name: string;
+  date_entered: string;
 };
 
-export type CustomerPaymentPostpaid = {
-  PaymentID: string;
-  BillID: string;
-  PaymentTransactionId: string;
-  Receiptnumber: string;
-  PaymentSource: string;
-  MeterNo: string;
-  AccountNo: string;
-  PayDate: string;
-  PayMonth: string;
-  PayYear: string;
-  OperatorID: string;
-  TotalDue: string;
-  Payments: number;
-  Balance: string;
-  Processed: string;
-  ProcessedDate: string;
-  BusinessUnit: string;
-  Reconciled: string;
-  ReconciledBy: string;
-  ReversedBy: string;
-  BatchUniqueID: string;
-  Rowguid: string;
-  DateEngtered: string;
-  CustomerID: string;
+export type InitiatePayment = {
+  payload: {
+    email: string;
+    transaction_id: string;
+    phone: string;
+    amount: string;
+    account_type: string;
+    account_number: string;
+    status: string;
+    meter_no: string;
+    customer_name: string;
+    BUID: string;
+    owner: string;
+    latitude: string;
+    longitude: string;
+    source_type: string;
+    user_id: string;
+    id: string;
+    sub_account: string;
+  };
 };
 
-export type BillData = {
-  BillID: string;
-  BUName1: string;
-  AcctTye: string;
-  AccountNo: string;
-  BillYear: string;
-  BillMonth: string;
-  BillMonthName: string;
-  CustomerName: string;
-  PrevBalance: string;
-  Payment: string;
-  ServiceAddress1: string;
-  ServiceAddress2: string;
-  ServiceAddress3: string;
-  NetArrears: string;
-  TariffCode: string;
-  ConsumptionKWH: string;
-  CurrentKWH: string;
-  Rate: string;
-  CurrentChgTotal: string;
-  VAT: string;
-  TotalDue: string;
-  LastPayAmount: string;
-  Billdate: string;
-  GrandTotaldue: string;
-  ServiceID: string;
+export type PaymentPayload = {
+  amount: string;
+  account_type: string;
+  MeterNo?: string;
+  acount_number?: string;
+  owner: string;
+  latitude: string;
+  longitude: string;
+  source_type: string;
+};
+
+export type CompletePaymemtPayload = {
+  transacion_id: string;
+  account_type: string;
+  phone: string;
+  amount: string;
+  provider: string;
+  account_id: string;
+  payRef: string | undefined;
+};
+export type FCMBProps = {
+  isFCMB: boolean;
+  accountType: string;
+};
+
+export type MoreLinks = {
+  id: number;
+  name: string;
+  icon_name: string;
+  onPress: (event: GestureResponderEvent) => void;
+};
+
+export type BalanceParams = {
+  account_type: string;
+  account_no: string;
+  email: string;
+  pin?: string;
+};
+
+export type AltLoginParams = {
+  account_type: string;
+  meter_no: string;
+};
+
+export type ContactUsParams = {
+  unique_code: string;
+  message: string;
+  subject: string;
+  account_type: string;
+};
+
+export type CompletePaymentResponse = {
+  message: string;
+  success: boolean;
+  payload?: any;
+};
+
+export type ForgotPasswordParams = {
+  email?: string;
+  pin?: string;
+  password: string;
+  confirm_password: string;
+};
+
+export type WalletFundingParams = {
+  Amount: string;
+};
+
+export type FAQ = {
+  title: string;
+  content: string;
+};
+
+export type ProfileParams = {
+  id: number;
+  title: string;
+  value: string;
+};
+
+export type NetworkState = {
+  status: boolean | null;
+  type: string;
+};
+
+export type UpdateAccountParams = {
+  meter_no_primary?: string;
+  password?: string;
+};
+
+type NotificationData = {
+  account_number: string;
+  account_type: string;
+  amount: string;
+  customer_name: string;
+  meter_no: string;
+  receiptno: string;
+}[];
+
+export type NotificationParams = {
+  data: {
+    message: string;
+    sucess: boolean;
+    payload: {
+      token: NotificationData;
+    };
+  };
+};
+
+export type ShareProps = {
+  token: string;
 };

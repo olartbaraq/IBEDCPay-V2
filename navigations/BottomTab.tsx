@@ -3,7 +3,16 @@ import Icons from '../utils/Iconsexport';
 import {createMaterialBottomTabNavigator} from '@react-navigation/material-bottom-tabs';
 import {hp, wp} from '../utils/globalVariables';
 import {useTheme} from 'react-native-paper';
-import {Homepage, Account, Ordersummary, History, Help} from '../screens';
+import {
+  Homepage,
+  Wallet,
+  Ordersummary,
+  History,
+  More,
+  ComingSoon,
+} from '../screens';
+import Leftdrawer from './Leftdrawer';
+import {Platform} from 'react-native';
 
 const Tab = createMaterialBottomTabNavigator();
 
@@ -28,11 +37,11 @@ const BottomTab: FC = (): JSX.Element => {
             } else if (route.name === 'Pay Bills') {
               iconName = 'money-bill';
               color = focused ? '#FB6A0F' : '#034273';
-            } else if (route.name === 'Account') {
-              iconName = 'account-circle';
+            } else if (route.name === 'Wallet') {
+              iconName = 'wallet';
               color = focused ? '#FB6A0F' : '#034273';
-            } else if (route.name === 'Help') {
-              iconName = 'help';
+            } else if (route.name === 'More') {
+              iconName = 'more';
               color = focused ? '#FB6A0F' : '#034273';
             }
             return (
@@ -40,14 +49,21 @@ const BottomTab: FC = (): JSX.Element => {
             );
           },
         })}
-        initialRouteName="Homepage"
+        initialRouteName="Left Drawer"
         activeColor="#FB6A0F"
         inactiveColor="#034273"
+        
         barStyle={{
           backgroundColor: '#F3F3F3',
-          height: hp(9),
+          height:
+            Platform.OS === 'android' && Platform.Version <= 28
+              ? hp(10)
+              : Platform.OS === 'ios' && Platform.Version <= '13.0'
+              ? hp(10)
+              : hp(9),
           width: wp(100),
           // paddingHorizontal: 10
+          
         }}>
         <Tab.Screen
           name="Homepage"
@@ -71,18 +87,19 @@ const BottomTab: FC = (): JSX.Element => {
             tabBarLabel: 'Payment',
           }}
         />
-        <Tab.Screen
-          name="Account"
-          component={Account}
+        {/* <Tab.Screen
+          name="Wallet"
+          //component={Wallet}
+          component={ComingSoon}
           options={{
-            tabBarLabel: 'Account',
+            tabBarLabel: 'Wallet',
           }}
-        />
+        /> */}
         <Tab.Screen
-          name="Help"
-          component={Help}
+          name="More"
+          component={More}
           options={{
-            tabBarLabel: 'Help',
+            tabBarLabel: 'Menu',
           }}
         />
       </Tab.Navigator>

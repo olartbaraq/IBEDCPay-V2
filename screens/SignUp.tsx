@@ -1,14 +1,12 @@
 import {
-  Alert,
-  StyleSheet,
   Text,
   View,
   ScrollView,
-  KeyboardAvoidingView,
   Platform,
   Pressable,
   TouchableOpacity,
   Image,
+  Vibration,
 } from 'react-native';
 import React, {FC} from 'react';
 import {ParamListBase, useNavigation} from '@react-navigation/native';
@@ -21,16 +19,16 @@ import {
   SubmitHandler,
   useForm,
 } from 'react-hook-form';
-import {Toast} from 'toastify-react-native';
+import {showMessage} from 'react-native-flash-message';
 import {signup_url, app_secret, app_token} from '@env';
 import {TextInput} from '../components/CustomTextInput';
 import {SignUpFormSchema, signUpFormSchema} from '../utils/signup_form_schema';
-import {getReadableValidationErrorMessage} from '../utils/myzod';
 import Icons from '../utils/Iconsexport';
 import {hp, wp} from '../utils/globalVariables';
 import CustomStatusBar from '../components/Statusbar';
 import {SignUpParams} from '../types/typings';
 import axios from 'axios';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 const SignUp: FC = (): React.JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
@@ -47,6 +45,8 @@ const SignUp: FC = (): React.JSX.Element => {
     navigation.navigate('Sign In');
   };
 
+  const fromWhere: string = 'SignUp';
+
   const methods = useForm<SignUpFormSchema>({
     resolver: zodResolver(signUpFormSchema),
     defaultValues: {
@@ -59,6 +59,21 @@ const SignUp: FC = (): React.JSX.Element => {
   });
 
   const onSubmit: SubmitHandler<SignUpFormSchema> = async data => {
+    const connected = await EncryptedStorage.getItem('connected');
+
+    console.log(connected);
+
+    if (connected != 'true') {
+      Vibration.vibrate();
+      showMessage({
+        message: 'You are offline. Some features may not be available.',
+        type: 'danger',
+        animated: true,
+        animationDuration: 1000,
+      });
+      return;
+    }
+
     setSignUpText('Creating Account...');
     setDisabled(true);
 
@@ -85,21 +100,26 @@ const SignUp: FC = (): React.JSX.Element => {
       const email: string = registerResponse.data.payload.payload.email;
 
       if (registerResponse.status === 200) {
-        Toast.success('Registration Successful');
-        navigation.navigate('Verification', {email});
+        showMessage({
+          message: 'Registration Successful',
+          type: 'success',
+        });
+        navigation.navigate('Verification', {email, fromWhere});
+        methods.reset();
       }
     } catch (error: any) {
       const errorBody = error.response.data;
 
       //console.log(JSON.stringify(errorBody));
-      if (errorBody.payload.email !== undefined) {
-        Toast.error(`${errorBody.payload.email}`, 'top');
-      } else {
-        return;
-      }
-
-      if (errorBody.payload.phone !== undefined) {
-        Toast.error(`${errorBody.payload.phone}`, 'top');
+      if (errorBody.payload !== undefined) {
+        showMessage({
+          message: `${
+            errorBody.payload.email ||
+            errorBody.payload.phone ||
+            errorBody.payload.password
+          }`,
+          type: 'danger',
+        });
       } else {
         return;
       }
@@ -126,7 +146,7 @@ const SignUp: FC = (): React.JSX.Element => {
             />
           </View>
           {/* Create account test */}
-          <Text className="text-5xl px-5 self-start text-black font-bold">
+          <Text className="text-3xl px-5 self-start text-black font-bold">
             Create your Account
           </Text>
 
@@ -144,7 +164,7 @@ const SignUp: FC = (): React.JSX.Element => {
                     <View className="w-full relative">
                       <TextInput
                         label="Name"
-                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl "
+                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black"
                         onBlur={onBlur}
                         placeholder="Abolade Nnamdi"
                         value={value}
@@ -157,7 +177,16 @@ const SignUp: FC = (): React.JSX.Element => {
                         color={'#FF8000'}
                         style={{
                           position: 'absolute',
-                          top: hp(4.5),
+                          top:
+                            Platform.OS === 'android' && Platform.Version <= 29
+                              ? hp(6)
+                              : Platform.OS === 'android' &&
+                                Platform.Version > 29
+                              ? hp(5)
+                              : Platform.OS === 'ios' &&
+                                Platform.Version <= '13.0'
+                              ? hp(6.5)
+                              : hp(4),
                           left: wp(2),
                         }}
                       />
@@ -177,7 +206,7 @@ const SignUp: FC = (): React.JSX.Element => {
                     <View className="w-full relative">
                       <TextInput
                         label="Email"
-                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl"
+                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black"
                         onBlur={onBlur}
                         placeholder="emeka@example.com"
                         value={value}
@@ -190,7 +219,16 @@ const SignUp: FC = (): React.JSX.Element => {
                         color={'#FF8000'}
                         style={{
                           position: 'absolute',
-                          top: hp(4.5),
+                          top:
+                            Platform.OS === 'android' && Platform.Version <= 29
+                              ? hp(6)
+                              : Platform.OS === 'android' &&
+                                Platform.Version > 29
+                              ? hp(5)
+                              : Platform.OS === 'ios' &&
+                                Platform.Version <= '13.0'
+                              ? hp(6.5)
+                              : hp(4),
                           left: wp(2),
                         }}
                       />
@@ -210,7 +248,7 @@ const SignUp: FC = (): React.JSX.Element => {
                     <View className="w-full relative">
                       <TextInput
                         label="Password"
-                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl"
+                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black"
                         onBlur={onBlur}
                         placeholder="***************"
                         secureTextEntry={eyeopen}
@@ -224,7 +262,16 @@ const SignUp: FC = (): React.JSX.Element => {
                         color={'#FF8000'}
                         style={{
                           position: 'absolute',
-                          top: hp(4.5),
+                          top:
+                            Platform.OS === 'android' && Platform.Version <= 29
+                              ? hp(5.5)
+                              : Platform.OS === 'android' &&
+                                Platform.Version > 29
+                              ? hp(4.5)
+                              : Platform.OS === 'ios' &&
+                                Platform.Version <= '13.0'
+                              ? hp(6)
+                              : hp(3.7),
                           left: wp(2),
                         }}
                       />
@@ -232,7 +279,16 @@ const SignUp: FC = (): React.JSX.Element => {
                         onPress={togglePasswordVisibility}
                         style={{
                           position: 'absolute',
-                          top: hp(4.5),
+                          top:
+                            Platform.OS === 'android' && Platform.Version <= 29
+                              ? hp(5.5)
+                              : Platform.OS === 'android' &&
+                                Platform.Version > 29
+                              ? hp(4.5)
+                              : Platform.OS === 'ios' &&
+                                Platform.Version <= '13.0'
+                              ? hp(6)
+                              : hp(3.7),
                           left: wp(80),
                         }}>
                         <Icons
@@ -242,6 +298,24 @@ const SignUp: FC = (): React.JSX.Element => {
                           style={''}
                         />
                       </Pressable>
+
+                      <View className="flex flex-col space-y-2 items-start px-2">
+                        <Text className="text-black">
+                          Password must be minimum of 8 characters
+                        </Text>
+                        <Text className="text-black">
+                          Password must be contain at least a number
+                        </Text>
+                        <Text className="text-black">
+                          Password must be contain at least a symbol
+                        </Text>
+                        <Text className="text-black">
+                          Password must be contain an upper case letter
+                        </Text>
+                        <Text className="text-black">
+                          Password must be contain a lower case letter
+                        </Text>
+                      </View>
                     </View>
                   );
                 }}
@@ -255,10 +329,10 @@ const SignUp: FC = (): React.JSX.Element => {
                   fieldState: {error},
                 }) => {
                   return (
-                    <View className="w-full relative">
+                    <View className=" mt-4 w-full relative">
                       <TextInput
                         label="Phone Number"
-                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl"
+                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black"
                         onBlur={onBlur}
                         placeholder="08012345678"
                         keyboardType="decimal-pad"
@@ -272,7 +346,16 @@ const SignUp: FC = (): React.JSX.Element => {
                         color={'#FF8000'}
                         style={{
                           position: 'absolute',
-                          top: hp(4.5),
+                          top:
+                            Platform.OS === 'android' && Platform.Version <= 29
+                              ? hp(6)
+                              : Platform.OS === 'android' &&
+                                Platform.Version > 29
+                              ? hp(5)
+                              : Platform.OS === 'ios' &&
+                                Platform.Version <= '13.0'
+                              ? hp(6.5)
+                              : hp(4),
                           left: wp(2),
                         }}
                       />

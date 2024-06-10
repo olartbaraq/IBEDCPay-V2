@@ -1,4 +1,11 @@
-import {Image, Pressable, StyleSheet, Text, View} from 'react-native';
+import {
+  Image,
+  Pressable,
+  StyleSheet,
+  Text,
+  Vibration,
+  View,
+} from 'react-native';
 import React, {FC, useState} from 'react';
 import {
   useNavigation,
@@ -11,14 +18,21 @@ import {VerificationParams, VerifyParams} from '../types/typings';
 import {OtpInput} from 'react-native-otp-entry';
 import CustomStatusBar from '../components/Statusbar';
 import {hp, wp} from '../utils/globalVariables';
-import {verify_url, app_secret, app_token} from '@env';
+import {
+  verify_url,
+  verify_password_url,
+  app_secret,
+  app_token,
+  retry_pin_url,
+} from '@env';
 import axios from 'axios';
-import {Toast} from 'toastify-react-native';
+import {showMessage, hideMessage} from 'react-native-flash-message';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 const Verification: FC = (): React.JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
   const route = useRoute<RouteProp<ParamListBase, 'Verification'>>();
-  const {email} = route.params as VerificationParams;
+  const {email, fromWhere} = route.params as VerificationParams;
   const [OTP, setOTP] = useState<string>('');
   const [verifyText, setVerifyText] = useState<string>('Verify');
   const [disabled, setDisabled] = useState<boolean>(false);
@@ -35,7 +49,26 @@ const Verification: FC = (): React.JSX.Element => {
   // Mask the email
   const maskedEmail = maskEmail(email);
 
+  const headers = {
+    Accept: 'application/json',
+    appsecret: app_secret,
+    apptoken: app_token,
+  };
+
   const validateHandler = async () => {
+    const connected = await EncryptedStorage.getItem('connected');
+
+    if (connected != 'true') {
+      Vibration.vibrate();
+      showMessage({
+        message: 'You are offline. Some features may not be available.',
+        type: 'danger',
+        animated: true,
+        animationDuration: 1000,
+      });
+      return;
+    }
+
     setVerifyText('Verifying...');
     setDisabled(true);
 
@@ -44,27 +77,68 @@ const Verification: FC = (): React.JSX.Element => {
       pin: OTP,
     };
 
-    const headers = {
-      Accept: 'application/json',
-      appsecret: app_secret,
-      apptoken: app_token,
+    const gotoWhichUrl = (value: string): string => {
+      if (value === 'ForgotPassword') {
+        return verify_password_url;
+      } else {
+        return verify_url;
+      }
     };
 
     try {
-      const verifyResponse = await axios.post(verify_url, body, {
+      //console.log(gotoWhichUrl(fromWhere));
+
+      const verifyResponse = await axios.post(gotoWhichUrl(fromWhere), body, {
         headers: headers,
       });
+
+      const pin: string = verifyResponse.data?.payload?.payload?.pin;
+
       if (verifyResponse.status === 200) {
-        Toast.success('Verification Successful');
-        navigation.navigate('Sign In');
+        showMessage({
+          message: 'Verification Successful',
+          type: 'success',
+        });
+        if (fromWhere === 'SignUp') {
+          navigation.navigate('AddMeter', {email});
+        } else {
+          navigation.navigate('Confirm Password', {email, pin});
+        }
       }
     } catch (error: any) {
       const errorBody = error.response.data;
 
-      Toast.error(`${errorBody.message}`, 'top');
+      showMessage({
+        message: `${errorBody.payload}`,
+        type: 'danger',
+      });
     } finally {
       setVerifyText('Verify');
       setDisabled(false);
+    }
+  };
+
+  const retryPinHamdler = async () => {
+    const body = {
+      email: email,
+    };
+    try {
+      const retryResponse = await axios.post(retry_pin_url, body, {
+        headers: headers,
+      });
+      if (retryResponse.status === 200) {
+        showMessage({
+          message: 'Code Sent Successfully',
+          type: 'info',
+        });
+      }
+    } catch (error: any) {
+      const errorBody = error.response.data;
+
+      showMessage({
+        message: `${errorBody.payload}`,
+        type: 'danger',
+      });
     }
   };
 
@@ -78,6 +152,7 @@ const Verification: FC = (): React.JSX.Element => {
             className="w-24 h-10 self-center"
           />
         </View>
+        {/* Input Code View */}
         <View className="px-4 w-full">
           <Text className="text-blue text-2xl self-center font-medium leading-relaxed">
             Code has been sent to {maskedEmail}
@@ -90,6 +165,7 @@ const Verification: FC = (): React.JSX.Element => {
             onFilled={text => setOTP(text)}
             theme={{
               containerStyle: styles.container,
+              pinCodeTextStyle: styles.pinCodeText,
             }}
           />
 
@@ -102,6 +178,15 @@ const Verification: FC = (): React.JSX.Element => {
             <Text className="text-white text-xl">{verifyText}</Text>
           </Pressable>
         </View>
+
+        <View className="flex mb-28 flex-row items-center space-x-2">
+          <Text className="text-lg text-gray font-normal">
+            Didn't get the email?
+          </Text>
+          <Pressable onPress={retryPinHamdler}>
+            <Text className="text-orange text-medium text-xl">Try Again</Text>
+          </Pressable>
+        </View>
       </View>
     </CustomStatusBar>
   );
@@ -112,5 +197,8 @@ export default Verification;
 const styles = StyleSheet.create({
   container: {
     marginVertical: hp(5),
+  },
+  pinCodeText: {
+    color: '#28231D',
   },
 });
