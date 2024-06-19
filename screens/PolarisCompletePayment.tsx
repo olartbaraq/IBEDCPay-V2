@@ -37,6 +37,8 @@ const PolarisCompletePayment: FC = (): JSX.Element => {
   const [completePayment, setCompletePaymentData] = useState<{} | null>(null);
   const selectedUser = useAppSelector(userSelector);
 
+  // console.log(data);
+
   useEffect(() => {
     const sendToCompletePayment = async () => {
       const headers = {
@@ -91,9 +93,8 @@ const PolarisCompletePayment: FC = (): JSX.Element => {
         });
       }
     };
-    return () => {
-      sendToCompletePayment();
-    };
+
+    sendToCompletePayment();
   }, []);
 
   const returnHomeHandler = async () => {

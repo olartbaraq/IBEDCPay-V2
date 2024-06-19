@@ -96,32 +96,32 @@ const OutstandingBalance: FC = (): JSX.Element => {
     setAccounttype(accountType);
     setAccountNumber(data.account_no);
 
-    if (accountType === 'Prepaid') {
-      try {
-        setDisabled(true);
+    // if (accountType === 'Prepaid') {
+    try {
+      setDisabled(true);
 
-        const response = await axios.post(get_balance_url, body, {
-          headers: headers,
-        });
+      const response = await axios.post(get_balance_url, body, {
+        headers: headers,
+      });
 
-        if (response.status === 200) {
-          setModalVisible(true);
-          //methods.reset();
-        }
-      } catch (error: any) {
-        const errorBody = error.response.data;
-
-        //console.log(JSON.stringify(errorBody));
-        if (errorBody.payload !== undefined) {
-          showMessage({
-            message: `${errorBody.payload}`,
-            type: 'danger',
-          });
-        }
-      } finally {
-        setDisabled(false);
+      if (response.status === 200) {
+        setModalVisible(true);
+        //methods.reset();
       }
+    } catch (error: any) {
+      const errorBody = error.response.data;
+
+      //console.log(JSON.stringify(errorBody));
+      if (errorBody.payload !== undefined) {
+        showMessage({
+          message: `${errorBody.payload}`,
+          type: 'danger',
+        });
+      }
+    } finally {
+      setDisabled(false);
     }
+    // }
     setModalVisible(true);
   };
 
@@ -174,6 +174,7 @@ const OutstandingBalance: FC = (): JSX.Element => {
         setModalVisible(false);
         navigation.navigate('Balance', {
           balance: verifyResponse.data.payload.balance,
+          accountType: accounttype,
         });
       }
     } catch (error: any) {
@@ -182,7 +183,7 @@ const OutstandingBalance: FC = (): JSX.Element => {
       console.log(errorBody);
 
       showMessage({
-        message: `${errorBody.message}`,
+        message: `${errorBody.payload}`,
         type: 'danger',
         duration: 2000,
       });
@@ -385,59 +386,56 @@ const OutstandingBalance: FC = (): JSX.Element => {
         </FormProvider>
       </View>
 
-      {accounttype === 'Prepaid' ? (
-        <View className="w-full items-center justify-center flex flex-col">
-          <Modal
-            animationType="slide"
-            transparent={true}
-            visible={modalVisible}>
-            <View style={styles.modalBackground}>
-              <View className="w-auto px-4 h-auto py-10 mt-60 flex flex-col items-center justify-center border border-blue rounded-2xl bg-white opacity-80 self-center">
-                <Pressable onPress={() => setModalVisible(false)}>
-                  <Icons
-                    name="close"
-                    size={hp(4)}
-                    color={'#FB6A0F'}
-                    style={{
-                      position: 'absolute',
-                      top: Platform.OS === 'android' ? hp(-4) : hp(-4),
-                      right: wp(-40),
-                    }}
-                  />
+      {/* {accounttype === 'Prepaid' ? ( */}
+      <View className="w-full items-center justify-center flex flex-col">
+        <Modal animationType="slide" transparent={true} visible={modalVisible}>
+          <View style={styles.modalBackground}>
+            <View className="w-auto px-4 h-auto py-10 mt-60 flex flex-col items-center justify-center border border-blue rounded-2xl bg-white opacity-80 self-center">
+              <Pressable onPress={() => setModalVisible(false)}>
+                <Icons
+                  name="close"
+                  size={hp(4)}
+                  color={'#FB6A0F'}
+                  style={{
+                    position: 'absolute',
+                    top: Platform.OS === 'android' ? hp(-4) : hp(-4),
+                    right: wp(-40),
+                  }}
+                />
+              </Pressable>
+
+              {/* Input Code View */}
+              <View className="px-4 w-full">
+                <Text className="text-blue text-2xl self-center font-medium text-center leading-relaxed">
+                  Code has been sent to {selectedUser.user.email}
+                </Text>
+                <OtpInput
+                  numberOfDigits={6}
+                  focusColor="red"
+                  focusStickBlinkingDuration={1000}
+                  onTextChange={text => setOTP(text)}
+                  onFilled={text => setOTP(text)}
+                  theme={{
+                    containerStyle: styles.container,
+                    pinCodeTextStyle: styles.pinCodeText,
+                  }}
+                />
+
+                <Pressable
+                  onPress={validateHandler}
+                  className={`${
+                    disabled ? 'bg-gray' : 'bg-orange'
+                  } h-14 w-auto border-none rounded-3xl justify-center items-center`}
+                  disabled={disabled}>
+                  <Text className="text-white text-xl">{verifyText}</Text>
                 </Pressable>
-
-                {/* Input Code View */}
-                <View className="px-4 w-full">
-                  <Text className="text-blue text-2xl self-center font-medium text-center leading-relaxed">
-                    Code has been sent to {selectedUser.user.email}
-                  </Text>
-                  <OtpInput
-                    numberOfDigits={6}
-                    focusColor="red"
-                    focusStickBlinkingDuration={1000}
-                    onTextChange={text => setOTP(text)}
-                    onFilled={text => setOTP(text)}
-                    theme={{
-                      containerStyle: styles.container,
-                      pinCodeTextStyle: styles.pinCodeText,
-                    }}
-                  />
-
-                  <Pressable
-                    onPress={validateHandler}
-                    className={`${
-                      disabled ? 'bg-gray' : 'bg-orange'
-                    } h-14 w-auto border-none rounded-3xl justify-center items-center`}
-                    disabled={disabled}>
-                    <Text className="text-white text-xl">{verifyText}</Text>
-                  </Pressable>
-                </View>
               </View>
             </View>
-          </Modal>
-        </View>
-      ) : (
-        <View className="w-full items-center justify-center flex flex-col">
+          </View>
+        </Modal>
+      </View>
+      {/* ) : ( */}
+      {/* <View className="w-full items-center justify-center flex flex-col">
           <Modal
             animationType="slide"
             transparent={true}
@@ -462,8 +460,8 @@ const OutstandingBalance: FC = (): JSX.Element => {
               </View>
             </View>
           </Modal>
-        </View>
-      )}
+        </View> */}
+      {/* )} */}
     </CustomStatusBar>
   );
 };

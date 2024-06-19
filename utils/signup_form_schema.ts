@@ -30,14 +30,25 @@ export const signUpFormSchema = z.object({
     .regex(phoneNumberRegexp, 'Invalid phone number')
     .length(11, {
       message: 'Mobile Number must be 11 digits.',
-    }),
+    })
+    .trim(),
 
   email: z
     .string({
       invalid_type_error: 'Email must be a string',
       required_error: FIELD_REQUIRED_STR,
     })
-    .email('Email is invalid'),
+    .trim()
+    .refine(
+      email => {
+        // Trim the email and check for its validity
+        const trimmedEmail = email.trim();
+        return z.string().email().safeParse(trimmedEmail).success;
+      },
+      {
+        message: 'Email is invalid',
+      },
+    ),
 
   password: z
     .string({
@@ -54,8 +65,18 @@ export const signInFormSchema = z.object({
       invalid_type_error: 'Email must be a string',
       required_error: FIELD_REQUIRED_STR,
     })
-    .email('Email is invalid'),
-  password: z.string(),
+    .trim()
+    .refine(
+      email => {
+        // Trim the email and check for its validity
+        const trimmedEmail = email.trim();
+        return z.string().email().safeParse(trimmedEmail).success;
+      },
+      {
+        message: 'Email is invalid',
+      },
+    ),
+  password: z.string().trim(),
 });
 
 export const addMeterFormSchema = z.object({
@@ -64,7 +85,8 @@ export const addMeterFormSchema = z.object({
       invalid_type_error: 'Meter/Account Number must be a string',
       required_error: FIELD_REQUIRED_STR,
     })
-    .min(1, 'Meter/Account Number cannot be empty'),
+    .min(1, 'Meter/Account Number cannot be empty')
+    .trim(),
 });
 
 export const orderSummaryFormSchema = z.object({
@@ -76,14 +98,16 @@ export const orderSummaryFormSchema = z.object({
     })
     .min(1, 'Meter/Account Number cannot be empty')
     .min(10, 'Minimum 10 characters')
-    .max(20, 'Maximum 20 characters'),
+    .max(20, 'Maximum 20 characters')
+    .trim(),
 
   amount: z.coerce
     .string({
       invalid_type_error: 'Amount must be a string',
       required_error: FIELD_REQUIRED_STR,
     })
-    .min(1, 'Amount cannot be empty'),
+    .min(1, 'Amount cannot be empty')
+    .trim(),
   //.regex(amountRegexp, 'Amount cannot be less than 1000'),
 
   owner: z.enum(['Landlord', 'Tenant']),
@@ -98,14 +122,16 @@ export const balanceFormSchema = z.object({
     })
     .min(1, 'Meter/Account Number cannot be empty')
     .min(10, 'Minimum 10 characters')
-    .max(20, 'Maximum 20 characters'),
+    .max(20, 'Maximum 20 characters')
+    .trim(),
 
   email: z
     .string({
       invalid_type_error: 'Amount must be a string',
       required_error: FIELD_REQUIRED_STR,
     })
-    .min(1, 'Amount cannot be empty'),
+    .min(1, 'Amount cannot be empty')
+    .trim(),
 });
 
 export const alternateLoginFormSchema = z.object({
@@ -117,7 +143,8 @@ export const alternateLoginFormSchema = z.object({
     })
     .min(1, 'Meter/Account Number cannot be empty')
     .min(10, 'Minimum 10 characters')
-    .max(20, 'Maximum 20 characters'),
+    .max(20, 'Maximum 20 characters')
+    .trim(),
 });
 
 export const helpFormSchema = z.object({
@@ -128,19 +155,22 @@ export const helpFormSchema = z.object({
     })
     .min(1, {
       message: 'Message cannot be empty',
-    }),
+    })
+    .trim(),
   subject: z
     .string({
       invalid_type_error: 'Subject must be a string',
       required_error: FIELD_REQUIRED_STR,
     })
-    .min(1, 'Subject cannot be empty'),
+    .min(1, 'Subject cannot be empty')
+    .trim(),
   uniqueCode: z
     .string({
       invalid_type_error: 'Subject must be a string',
       required_error: FIELD_REQUIRED_STR,
     })
-    .min(1, 'Account number cannot be empty'),
+    .min(1, 'Account number cannot be empty')
+    .trim(),
 });
 
 export const confirmPassswordSchema = z.object({
@@ -149,13 +179,15 @@ export const confirmPassswordSchema = z.object({
       invalid_type_error: 'Password must be a string',
       required_error: FIELD_REQUIRED_STR,
     })
-    .regex(passwordRegexp, "Password doesn't meet requirement"),
+    .regex(passwordRegexp, "Password doesn't meet requirement")
+    .trim(),
   confirmPassword: z
     .string({
       invalid_type_error: 'Confirm Password must be a string',
       required_error: FIELD_REQUIRED_STR,
     })
-    .regex(passwordRegexp, "Password doesn't meet requirement"),
+    .regex(passwordRegexp, "Password doesn't meet requirement")
+    .trim(),
 });
 
 export const updateAccountSchema = z.object({
@@ -165,6 +197,7 @@ export const updateAccountSchema = z.object({
       required_error: FIELD_REQUIRED_STR,
     })
     .regex(passwordRegexp, "Password doesn't meet requirement")
+    .trim()
     .optional(),
   meterno: z
     .string({
@@ -172,6 +205,7 @@ export const updateAccountSchema = z.object({
       required_error: FIELD_REQUIRED_STR,
     })
     .max(20, 'Maximum 20 characters')
+    .trim()
     .optional(),
 });
 

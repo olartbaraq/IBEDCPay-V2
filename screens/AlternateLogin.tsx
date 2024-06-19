@@ -109,6 +109,9 @@ const AlternateLogin: FC = (): JSX.Element => {
         message: `${errorBody.payload}`,
         type: 'danger',
         duration: 3000,
+        onHide() {
+          navigation.navigate('SignUp');
+        },
       });
     } finally {
       setButtonText('Sign In');

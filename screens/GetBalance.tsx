@@ -44,6 +44,17 @@ const GetBalance: FC = (): JSX.Element => {
     setGroupedItems(groupedItemsArray);
   }, [data]);
 
+  const spaceFour = (token: string): string => {
+    const result = [];
+    for (let i = 0; i < token.length; i++) {
+      if (i % 4 === 0 && i != 0) {
+        result.push(' ');
+      }
+      result.push(token[i]);
+    }
+    const finalStr = result.join('');
+    return finalStr;
+  };
   // const DetailsHandler = (payment: any) => {
   //   navigation.navigate('Payment Details Page', {payment: payment});
   // };
@@ -81,7 +92,7 @@ const GetBalance: FC = (): JSX.Element => {
                       <View className="w-3/4 flex flex-col items-start space-y-2">
                         <Text className="text-blue text-xs leading-relaxed">
                           {accountType == 'Prepaid'
-                            ? payment?.Token
+                            ? spaceFour(payment?.Token)
                             : payment?.receiptnumber}
                         </Text>
 

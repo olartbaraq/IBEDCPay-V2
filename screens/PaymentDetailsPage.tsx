@@ -24,11 +24,13 @@ import {captureRef} from 'react-native-view-shot';
 import RNFetchBlob from 'rn-fetch-blob';
 import {showMessage} from 'react-native-flash-message';
 import numeral from 'numeral';
+import {ScrollView} from 'react-native';
 
 const PaymentDetailsPage: FC = (): JSX.Element => {
   const route = useRoute<RouteProp<ParamListBase, 'Receipt'>>();
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
   const {payment} = route.params as any;
+  // console.log(payment);
   const viewRef = useRef(null);
 
   const downloadHandler = async () => {
@@ -135,7 +137,7 @@ const PaymentDetailsPage: FC = (): JSX.Element => {
       </View>
 
       <View style={styles.container}>
-        <View ref={viewRef} collapsable={false}>
+        <ScrollView ref={viewRef} collapsable={false}>
           <ImageBackground
             source={require('../assets/images/ibedcsplash25.png')}
             style={styles.image}>
@@ -242,15 +244,19 @@ const PaymentDetailsPage: FC = (): JSX.Element => {
                 <Text style={styles.header}>Business Hub: </Text>
                 <Text style={styles.text}>{payment['udertaking']}</Text>
               </View>
+              <View style={styles.receipt_text}>
+                <Text style={styles.header}>Feeder Name: </Text>
+                <Text style={styles.text}>{payment['feederName']}</Text>
+              </View>
 
               <View className="h-auto w-full flex flex-row items-center space-x-1 justify-center">
                 <Icons
                   name={'lock'}
-                  size={hp(2.5)}
+                  size={hp(2)}
                   color={'#FB6A0F'}
-                  style={''}
+                  style={{alignSelf: 'flex-end'}}
                 />
-                <Text className="text-blue text-lg">Secured by</Text>
+                <Text className="text-blue text-xs self-end">Secured by</Text>
                 <Image
                   className="w-14 h-6 self-start"
                   source={require('../assets/images/IBEDClogo.png')}
@@ -258,7 +264,7 @@ const PaymentDetailsPage: FC = (): JSX.Element => {
               </View>
             </View>
           </ImageBackground>
-        </View>
+        </ScrollView>
       </View>
 
       <Pressable onPress={downloadHandler} style={styles.download}>
@@ -284,16 +290,16 @@ const styles = StyleSheet.create({
   logo: {
     height:
       Platform.OS === 'android' && Platform.Version <= 29
-        ? hp(6)
+        ? hp(5)
         : Platform.OS === 'ios' && Platform.Version <= '13.0'
-        ? hp(6)
-        : hp(7),
+        ? hp(5)
+        : hp(5),
     width:
       Platform.OS === 'android' && Platform.Version <= 29
-        ? wp(26)
+        ? wp(24)
         : Platform.OS === 'ios' && Platform.Version <= '13.0'
         ? wp(24)
-        : wp(34),
+        : wp(24),
     alignSelf: 'center',
     marginVertical: hp(0.5),
   },
@@ -310,10 +316,10 @@ const styles = StyleSheet.create({
     fontFamily: 'Roboto',
     fontSize:
       Platform.OS === 'android' && Platform.Version <= 29
-        ? hp(1.4)
+        ? hp(1.3)
         : Platform.OS === 'ios' && Platform.Version <= '13.0'
-        ? hp(1.4)
-        : hp(1.5),
+        ? hp(1.3)
+        : hp(1.3),
   },
 
   receipt_details: {
@@ -336,14 +342,14 @@ const styles = StyleSheet.create({
     color: '#000',
     fontSize:
       Platform.OS === 'android' && Platform.Version <= 29
-        ? hp(1.4)
+        ? hp(1.3)
         : Platform.OS === 'ios' && Platform.Version <= '13.0'
-        ? hp(1.4)
-        : hp(1.5),
+        ? hp(1.3)
+        : hp(1.3),
   },
 
   download: {
-    marginTop: Platform.OS === 'ios' ? hp(-10) : hp(-5),
+    // marginTop: Platform.OS === 'ios' ? hp(-10) : hp(-5),
     backgroundColor: '#034273',
     height: windowHeight * 0.05,
     width: windowWidth * 0.5,
