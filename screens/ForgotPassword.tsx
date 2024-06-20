@@ -86,7 +86,7 @@ const ForgotPassword: FC = (): React.JSX.Element => {
       }
     } catch (error: any) {
       const errorBody = error.response.data;
-      console.log(JSON.stringify(errorBody.payload));
+      console.log(errorBody);
       showMessage({
         message: `${errorBody.payload}`,
         type: 'danger',

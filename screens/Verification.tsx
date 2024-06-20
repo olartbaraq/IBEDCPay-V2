@@ -92,7 +92,10 @@ const Verification: FC = (): React.JSX.Element => {
         headers: headers,
       });
 
-      const pin: string = verifyResponse.data?.payload?.payload?.pin;
+      // console.log('verifyRes', verifyResponse.data);
+      // const pin: string = verifyResponse.data?.payload?.payload?.pin;
+      const pin: string = OTP;
+      console.log('pin', pin);
 
       if (verifyResponse.status === 200) {
         showMessage({
