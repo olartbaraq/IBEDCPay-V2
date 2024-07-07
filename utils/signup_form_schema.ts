@@ -80,6 +80,9 @@ export const signInFormSchema = z.object({
 });
 
 export const addMeterFormSchema = z.object({
+  accountType: z.enum(['Prepaid', 'Postpaid']).refine(value => value !== null, {
+    message: 'Account type must be picked',
+  }),
   meter_no: z
     .string({
       invalid_type_error: 'Meter/Account Number must be a string',
@@ -108,6 +111,32 @@ export const orderSummaryFormSchema = z.object({
     })
     .min(1, 'Amount cannot be empty')
     .trim(),
+  phone: z
+    .string({
+      invalid_type_error: 'Phone Number must be a string',
+      required_error: FIELD_REQUIRED_STR,
+    })
+    .trim()
+    .length(11, 'Mobile Number must be 11 digits')
+    .optional(),
+  email: z
+    .string({
+      invalid_type_error: 'Email must be a string',
+      required_error: FIELD_REQUIRED_STR,
+    })
+    .trim()
+    .optional()
+    .refine(
+      email =>
+        email === undefined ||
+        email === null ||
+        email === '' ||
+        z.string().email().safeParse(email).success,
+      {
+        message: 'Email is invalid',
+        path: ['email'],
+      },
+    ),
   //.regex(amountRegexp, 'Amount cannot be less than 1000'),
 
   owner: z.enum(['Landlord', 'Tenant']),
@@ -142,7 +171,6 @@ export const alternateLoginFormSchema = z.object({
       required_error: FIELD_REQUIRED_STR,
     })
     .min(1, 'Meter/Account Number cannot be empty')
-    .min(10, 'Minimum 10 characters')
     .max(20, 'Maximum 20 characters')
     .trim(),
 });
@@ -171,6 +199,28 @@ export const helpFormSchema = z.object({
     })
     .min(1, 'Account number cannot be empty')
     .trim(),
+  phone: z
+    .string({
+      invalid_type_error: 'Phone Number must be a string',
+      required_error: FIELD_REQUIRED_STR,
+    })
+    .length(11, 'Phone Numbe must be 11 characters')
+    .trim(),
+  email: z
+    .string({
+      invalid_type_error: 'Email must be a string',
+      required_error: FIELD_REQUIRED_STR,
+    })
+    .trim()
+    .refine(
+      email => {
+        const trimmedEmail = email.trim();
+        return z.string().email().safeParse(trimmedEmail).success;
+      },
+      {
+        message: 'Email is invalid',
+      },
+    ),
 });
 
 export const confirmPassswordSchema = z.object({
@@ -196,9 +246,19 @@ export const updateAccountSchema = z.object({
       invalid_type_error: 'Password must be a string',
       required_error: FIELD_REQUIRED_STR,
     })
-    .regex(passwordRegexp, "Password doesn't meet requirement")
     .trim()
-    .optional(),
+    .optional()
+    .refine(
+      value =>
+        value === undefined ||
+        value === null ||
+        value === '' ||
+        passwordRegexp.test(value),
+      {
+        message: "Password doesn't meet requirement",
+        path: ['password'],
+      },
+    ),
   meterno: z
     .string({
       invalid_type_error: 'Meter/Account Number must be a string',
@@ -207,6 +267,42 @@ export const updateAccountSchema = z.object({
     .max(20, 'Maximum 20 characters')
     .trim()
     .optional(),
+  phone: z
+    .string({
+      invalid_type_error: 'Phone Number must be a string',
+      required_error: FIELD_REQUIRED_STR,
+    })
+    .trim()
+    .optional()
+    .refine(
+      phone =>
+        phone === undefined ||
+        phone === null ||
+        phone === '' ||
+        phone.length === 11,
+      {
+        message: 'Phone Number must be 11 characters',
+        path: ['phone'],
+      },
+    ),
+  email: z
+    .string({
+      invalid_type_error: 'Email must be a string',
+      required_error: FIELD_REQUIRED_STR,
+    })
+    .trim()
+    .optional()
+    .refine(
+      email =>
+        email === undefined ||
+        email === null ||
+        email === '' ||
+        z.string().email().safeParse(email).success,
+      {
+        message: 'Email is invalid',
+        path: ['email'],
+      },
+    ),
 });
 
 export type SignUpFormSchema = z.infer<typeof signUpFormSchema>;

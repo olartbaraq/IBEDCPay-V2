@@ -35,12 +35,6 @@ const More: FC = (): JSX.Element => {
   const HelpHandler = () => {
     navigation.navigate('Contact Us');
   };
-  const BalanceHandler = () => {
-    navigation.navigate('Outstanding Balance');
-  };
-  const GetHistoryHandler = () => {
-    navigation.navigate('Other Payment History');
-  };
 
   const LogoutHandler = () => {
     mutate();
@@ -81,18 +75,18 @@ const More: FC = (): JSX.Element => {
       icon_name: 'feedback',
       onPress: () => FeedbackHandler(),
     },
-    {
-      id: 5,
-      name: 'Outstanding Balance',
-      icon_name: 'carryout',
-      onPress: () => BalanceHandler(),
-    },
-    {
-      id: 9,
-      name: 'Get Payment History',
-      icon_name: 'file-text',
-      onPress: () => GetHistoryHandler(),
-    },
+    // {
+    //   id: 5,
+    //   name: 'Outstanding Balance',
+    //   icon_name: 'carryout',
+    //   onPress: () => BalanceHandler(),
+    // },
+    // {
+    //   id: 9,
+    //   name: 'Get Payment History',
+    //   icon_name: 'file-text',
+    //   onPress: () => GetHistoryHandler(),
+    // },
     {
       id: 6,
       name: 'Log out',

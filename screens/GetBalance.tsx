@@ -13,6 +13,7 @@ import CustomStatusBar from '../components/Statusbar';
 import Icons from '../utils/Iconsexport';
 import {StackNavigationProp} from '@react-navigation/stack';
 import numeral from 'numeral';
+import {spaceFour} from '../utils/globalVariables';
 
 const GetBalance: FC = (): JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
@@ -44,17 +45,6 @@ const GetBalance: FC = (): JSX.Element => {
     setGroupedItems(groupedItemsArray);
   }, [data]);
 
-  const spaceFour = (token: string): string => {
-    const result = [];
-    for (let i = 0; i < token.length; i++) {
-      if (i % 4 === 0 && i != 0) {
-        result.push(' ');
-      }
-      result.push(token[i]);
-    }
-    const finalStr = result.join('');
-    return finalStr;
-  };
   // const DetailsHandler = (payment: any) => {
   //   navigation.navigate('Payment Details Page', {payment: payment});
   // };

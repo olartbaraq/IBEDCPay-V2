@@ -126,6 +126,7 @@ const SignIn: FC = (): React.JSX.Element => {
         const data: UserResponse = response.data;
         const user: User = data.payload;
         dispatch(updateUser(user));
+        dispatch(updateUser({accountType: ''}));
         showMessage({
           message: 'Login Successful',
           type: 'success',

@@ -88,6 +88,8 @@ const ConfirmPassword: FC = (): React.JSX.Element => {
       confirm_password: data.confirmPassword,
     };
 
+    console.log(body);
+
     const headers = {
       Accept: 'application/json',
       appsecret: app_secret,

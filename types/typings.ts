@@ -5,6 +5,10 @@ export type VerificationParams = {
   fromWhere: string;
 };
 
+export type AccountTypeEnum = {
+  accountType: 'Postpaid' | 'Prepaid';
+};
+
 export type AccountTypeParams = {
   accountType: string;
 };
@@ -75,6 +79,7 @@ export type User = {
     latitude: string;
     longitude: string;
   };
+  accountType?: string;
   account: {
     account_no: string;
     account_name: string;
@@ -154,6 +159,8 @@ export type PaymentPayload = {
   latitude: string;
   longitude: string;
   source_type: string;
+  phone?: string;
+  email?: string;
 };
 
 export type CompletePaymemtPayload = {
@@ -194,6 +201,8 @@ export type ContactUsParams = {
   message: string;
   subject: string;
   account_type: string;
+  email: string;
+  phone: string;
 };
 
 export type CompletePaymentResponse = {
@@ -232,6 +241,8 @@ export type NetworkState = {
 export type UpdateAccountParams = {
   meter_no_primary?: string;
   password?: string;
+  phone?: string;
+  email?: string;
 };
 
 type NotificationData = {

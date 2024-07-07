@@ -95,6 +95,7 @@ const AlternateLogin: FC = (): JSX.Element => {
         const data: UserResponse = response.data;
         const user: User = data.payload;
         dispatch(updateUser(user));
+        dispatch(updateUser({accountType: accountType}));
         showMessage({
           message: 'Login Successful',
           type: 'success',
@@ -282,7 +283,11 @@ const AlternateLogin: FC = (): JSX.Element => {
                             : 'h-14 px-12'
                         } rounded-xl mb-5 text-xl text-black`}
                         onBlur={onBlur}
-                        placeholder={`12/07/01/0000-01`}
+                        placeholder={
+                          accountType === 'Postpaid'
+                            ? `12/07/01/0000-01`
+                            : `120701000001`
+                        }
                         keyboardType="numeric"
                         value={value}
                         onChangeText={onChange}

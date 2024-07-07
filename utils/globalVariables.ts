@@ -37,3 +37,15 @@ import {FAQ} from '../types/typings';
 
 export const windowHeight = Dimensions.get('window').height;
 export const windowWidth = Dimensions.get('window').width;
+
+export const spaceFour = (token: string): string => {
+  const result = [];
+  for (let i = 0; i < token.length; i++) {
+    if (i % 4 === 0 && i != 0) {
+      result.push(' ');
+    }
+    result.push(token[i]);
+  }
+  const finalStr = result.join('');
+  return finalStr;
+};

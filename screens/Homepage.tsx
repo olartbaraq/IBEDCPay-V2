@@ -22,12 +22,15 @@ import HomepageHeader from '../components/HomepageHeader';
 import {
   CommonActions,
   ParamListBase,
+  RouteProp,
   useFocusEffect,
   useNavigation,
+  useRoute,
 } from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
 import {hp, windowHeight, windowWidth} from '../utils/globalVariables';
 import Swiper from 'react-native-swiper';
+import {get_history_url, other_payment_history} from '@env';
 import Geolocation from '@react-native-community/geolocation';
 import NothingPaid from '../components/NothingPaid';
 import {useAppDispatch} from '../redux/storehook';
@@ -37,7 +40,9 @@ import useLogout from '../hooks/useLogout';
 
 const Homepage: FC = (): JSX.Element => {
   const selectedUser = useAppSelector(userSelector);
+  console.log(selectedUser.accountType);
   const screenNavigation = useNavigation<StackNavigationProp<ParamListBase>>();
+  const accountType = selectedUser?.accountType;
   const dispatch = useAppDispatch();
   const {mutate} = useLogout();
 
@@ -45,7 +50,11 @@ const Homepage: FC = (): JSX.Element => {
   const [currentLatitude, setCurrentLatitude] = useState<string>('...');
   const [locationStatus, setLocationStatus] = useState<string>('');
   const [refresh, setRefresh] = useState<boolean>(false);
-  const {data, isLoading, isSuccess, refetch} = usePayments();
+  const {data, isLoading, isSuccess, refetch} = usePayments(
+    accountType === '' || accountType === undefined
+      ? get_history_url
+      : other_payment_history,
+  );
 
   let watchID = 0;
 
@@ -442,6 +451,72 @@ const Homepage: FC = (): JSX.Element => {
               <View>
                 {data?.length === 0 ? (
                   <NothingPaid />
+                ) : accountType === 'Postpaid' ? (
+                  data?.slice(0, 7)?.map((payment: any) => (
+                    <View
+                      key={payment.PaymentID}
+                      className="w-full flex flex-row items-center justify-between">
+                      <View className="flex flex-col w-32 items-start space-y-1 my-3">
+                        <View style={styles.word_amount}>
+                          <Text style={styles.amount_black}>Amount Paid </Text>
+                          <Text style={styles.amount_blue}>
+                            ₦{new Intl.NumberFormat().format(payment.Payments)}
+                          </Text>
+                        </View>
+
+                        <View className="flex flex-row items-center">
+                          {/* <Text>Account No:</Text> */}
+                          <Text className="text-gray">
+                            {payment?.AccountNo}
+                          </Text>
+                        </View>
+
+                        <View>
+                          <Text style={styles.date_recharged}>
+                            {payment['PayDate']?.split(' ')[0]}
+                          </Text>
+                        </View>
+                      </View>
+
+                      <View className="w-20 flex flex-row items-start">
+                        <Text className={` self-start text-green-600`}>
+                          successful
+                        </Text>
+                      </View>
+                    </View>
+                  ))
+                ) : accountType === 'Prepaid' ? (
+                  data?.slice(0, 7)?.map((payment: any) => (
+                    <View
+                      key={payment.TransactionNo}
+                      className="w-full flex flex-row items-center justify-between">
+                      <View className="flex flex-col w-32 items-start space-y-1 my-3">
+                        <View style={styles.word_amount}>
+                          <Text style={styles.amount_black}>Amount Paid </Text>
+                          <Text style={styles.amount_blue}>
+                            ₦{new Intl.NumberFormat().format(payment.Amount)}
+                          </Text>
+                        </View>
+
+                        <View className="flex flex-row items-center">
+                          {/* <Text>Account No:</Text> */}
+                          <Text className="text-gray">{payment?.MeterNo}</Text>
+                        </View>
+
+                        <View>
+                          <Text style={styles.date_recharged}>
+                            {payment['TransactionDateTime']?.split(' ')[0]}
+                          </Text>
+                        </View>
+                      </View>
+
+                      <View className="w-20 flex flex-row items-start">
+                        <Text className={` self-start text-green-600`}>
+                          successful
+                        </Text>
+                      </View>
+                    </View>
+                  ))
                 ) : (
                   data?.slice(0, 7)?.map((payment: any) => (
                     <View
@@ -466,7 +541,7 @@ const Homepage: FC = (): JSX.Element => {
 
                         <View>
                           <Text style={styles.date_recharged}>
-                            {payment['date_entered'].split('.')[0]}
+                            {payment['date_entered']?.split('.')[0]}
                           </Text>
                         </View>
                       </View>

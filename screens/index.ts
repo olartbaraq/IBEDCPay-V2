@@ -35,6 +35,8 @@ import Settings from './Settings';
 import AlternateLogin from './AlternateLogin';
 import GetBalance from './GetBalance';
 import OtherPaymentHistory from './OtherPaymentHistory';
+import BillDetails from './BillDetails';
+import BillsHistory from './BillsHistory';
 
 export {
   OnboardingAll,

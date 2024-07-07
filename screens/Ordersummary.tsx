@@ -54,6 +54,8 @@ const Ordersummary: FC = (): JSX.Element => {
       amount: '',
       meterNo: '',
       owner: 'Landlord',
+      phone: '',
+      email: '',
     },
     mode: 'onBlur',
   });
@@ -96,19 +98,21 @@ const Ordersummary: FC = (): JSX.Element => {
       longitude: selectedUser.location.longitude,
       source_type: 'New Mobile',
       [accountType === 'Prepaid' ? 'MeterNo' : 'account_number']: data.meterNo,
+      phone: data.phone,
+      email: data.email,
     };
 
     console.log(body);
 
     try {
-      // if (parseFloat(realAmount) < 1000) {
-      //   Vibration.vibrate();
-      //   showMessage({
-      //     message: `Amount cannot be below ₦1000`,
-      //     type: 'danger',
-      //   });
-      //   return;
-      // }
+      if (parseFloat(realAmount) < 500) {
+        Vibration.vibrate();
+        showMessage({
+          message: `Amount cannot be below ₦500`,
+          type: 'danger',
+        });
+        return;
+      }
 
       setDisabled(true);
 
@@ -215,6 +219,74 @@ const Ordersummary: FC = (): JSX.Element => {
                               Platform.Version <= '13.0'
                             ? hp(6.5)
                             : hp(4.5),
+                        left: wp(2),
+                      }}
+                    />
+                  </View>
+                );
+              }}
+            />
+
+            <Controller
+              control={methods.control}
+              name="phone"
+              render={({
+                field: {onChange, onBlur, value},
+                fieldState: {error},
+              }) => {
+                return (
+                  <View className="w-full relative">
+                    <TextInput
+                      label="Phone Number"
+                      className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black`}
+                      onBlur={onBlur}
+                      placeholder="08000000000"
+                      keyboardType="numeric"
+                      value={value}
+                      onChangeText={onChange}
+                      errorMessage={error?.message}
+                    />
+                    <Icons
+                      name={'phone'}
+                      size={hp(3)}
+                      color={'#FF8000'}
+                      style={{
+                        position: 'absolute',
+                        top: Platform.OS === 'android' ? hp(4.5) : hp(4),
+                        left: wp(2),
+                      }}
+                    />
+                  </View>
+                );
+              }}
+            />
+
+            <Controller
+              control={methods.control}
+              name="email"
+              render={({
+                field: {onChange, onBlur, value},
+                fieldState: {error},
+              }) => {
+                return (
+                  <View className="w-full relative">
+                    <TextInput
+                      label="Email"
+                      className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black`}
+                      onBlur={onBlur}
+                      placeholder="example@ibedc.com"
+                      keyboardType="default"
+                      value={value}
+                      onChangeText={onChange}
+                      errorMessage={error?.message}
+                    />
+                    <Icons
+                      name={'mail'}
+                      size={hp(3)}
+                      color={'#FF8000'}
+                      style={{
+                        position: 'absolute',
+                        top: Platform.OS === 'android' ? hp(4.5) : hp(4),
                         left: wp(2),
                       }}
                     />
