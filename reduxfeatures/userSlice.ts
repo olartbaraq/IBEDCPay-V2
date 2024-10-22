@@ -22,6 +22,7 @@ const initialState: User = {
     latitude: '',
     longitude: '',
   },
+  accountType: '',
   account: {
     account_no: '',
     account_name: '',

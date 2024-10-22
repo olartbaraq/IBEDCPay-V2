@@ -46,6 +46,8 @@ const Feedback: FC = (): JSX.Element => {
       subject: '',
       message: '',
       uniqueCode: '',
+      email: '',
+      phone: '',
     },
     mode: 'onBlur',
   });
@@ -76,6 +78,8 @@ const Feedback: FC = (): JSX.Element => {
       subject: data.subject,
       unique_code: data.uniqueCode,
       account_type: 'Prepaid',
+      email: data.email,
+      phone: data.phone,
     };
 
     console.log(body);
@@ -230,6 +234,74 @@ const Feedback: FC = (): JSX.Element => {
                       style={{
                         position: 'absolute',
                         top: Platform.OS === 'android' ? hp(4.3) : hp(4),
+                        left: wp(2),
+                      }}
+                    />
+                  </View>
+                );
+              }}
+            />
+
+            <Controller
+              control={methods.control}
+              name="phone"
+              render={({
+                field: {onChange, onBlur, value},
+                fieldState: {error},
+              }) => {
+                return (
+                  <View className="w-full relative">
+                    <TextInput
+                      label="Phone Number"
+                      className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black`}
+                      onBlur={onBlur}
+                      placeholder="08000000000"
+                      keyboardType="numeric"
+                      value={value}
+                      onChangeText={onChange}
+                      errorMessage={error?.message}
+                    />
+                    <Icons
+                      name={'phone'}
+                      size={hp(3)}
+                      color={'#FF8000'}
+                      style={{
+                        position: 'absolute',
+                        top: Platform.OS === 'android' ? hp(4.5) : hp(4),
+                        left: wp(2),
+                      }}
+                    />
+                  </View>
+                );
+              }}
+            />
+
+            <Controller
+              control={methods.control}
+              name="email"
+              render={({
+                field: {onChange, onBlur, value},
+                fieldState: {error},
+              }) => {
+                return (
+                  <View className="w-full relative">
+                    <TextInput
+                      label="Email"
+                      className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black`}
+                      onBlur={onBlur}
+                      placeholder="example@ibedc.com"
+                      keyboardType="default"
+                      value={value}
+                      onChangeText={onChange}
+                      errorMessage={error?.message}
+                    />
+                    <Icons
+                      name={'mail'}
+                      size={hp(3)}
+                      color={'#FF8000'}
+                      style={{
+                        position: 'absolute',
+                        top: Platform.OS === 'android' ? hp(4.5) : hp(4),
                         left: wp(2),
                       }}
                     />

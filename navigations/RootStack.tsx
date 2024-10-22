@@ -36,6 +36,8 @@ import {
   OtherPaymentHistory,
 } from '../screens';
 import BottomTab from './BottomTab';
+import BillsHistory from '../screens/BillsHistory';
+import BillDetails from '../screens/BillDetails';
 
 const Stack = createStackNavigator();
 
@@ -89,6 +91,8 @@ function RootStack() {
               component={PolarisCompletePayment}
             />
             <Stack.Screen name="Payment History" component={PaymentHistory} />
+            <Stack.Screen name="Bill History" component={BillsHistory} />
+            <Stack.Screen name="Bill Details" component={BillDetails} />
             <Stack.Screen
               name="Payment Details Page"
               component={PaymentDetailsPage}

@@ -1,4 +1,5 @@
 import {
+  Alert,
   Image,
   Platform,
   StyleSheet,
@@ -7,7 +8,7 @@ import {
   Vibration,
   View,
 } from 'react-native';
-import React, {FC, useState} from 'react';
+import React, {FC, useEffect, useState} from 'react';
 import CustomStatusBar from '../components/Statusbar';
 import {
   ParamListBase,
@@ -29,7 +30,7 @@ import {
   AddMeterFormSchema,
   addMeterFormSchema,
 } from '../utils/signup_form_schema';
-import {getReadableValidationErrorMessage} from '../utils/myzod';
+import RNPickerSelect from 'react-native-picker-select';
 import Icons from '../utils/Iconsexport';
 import {hp, wp} from '../utils/globalVariables';
 import {app_secret, app_token, add_meter_url} from '@env';
@@ -37,6 +38,7 @@ import axios from 'axios';
 import {showMessage} from 'react-native-flash-message';
 import {VerificationParams} from '../types/typings';
 import EncryptedStorage from 'react-native-encrypted-storage';
+import {getReadableValidationErrorMessage} from '../utils/myzod';
 
 const AddMeter: FC = (): React.JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
@@ -48,10 +50,37 @@ const AddMeter: FC = (): React.JSX.Element => {
   const methods = useForm<AddMeterFormSchema>({
     resolver: zodResolver(addMeterFormSchema),
     defaultValues: {
+      accountType: 'Prepaid',
       meter_no: '',
     },
     mode: 'onBlur',
   });
+
+  const {setValue, watch} = methods;
+
+  const accountType = watch('accountType', 'Prepaid');
+  const accountNumber = watch('meter_no', '');
+
+  useEffect(() => {
+    if (accountType === 'Postpaid') {
+      const formattedAccountNumber = accountNumber.replace(/[^a-zA-Z0-9]/g, '');
+      if (formattedAccountNumber.length >= 2) {
+        setValue(
+          'meter_no',
+          formattedAccountNumber.replace(
+            /(\d{2})(\d{2})(\d{2})(\d{4})(\d{2})/,
+            '$1/$2/$3/$4-$5',
+          ),
+        );
+      } else {
+        setValue('meter_no', formattedAccountNumber);
+      }
+    } else if (accountType === 'Prepaid') {
+      // leave as is
+    } else {
+      setValue('meter_no', '');
+    }
+  }, [accountType, accountNumber, setValue]);
 
   const onSubmit: SubmitHandler<AddMeterFormSchema> = async data => {
     const connected = await EncryptedStorage.getItem('connected');
@@ -67,21 +96,13 @@ const AddMeter: FC = (): React.JSX.Element => {
       return;
     }
 
-    function validateInput() {
-      if (data.meter_no.includes('/') && data.meter_no.includes('-')) {
-        return 'Postpaid';
-      } else {
-        return 'Prepaid';
-      }
-    }
-
     setButtonText('Processing...');
     setDisabled(true);
 
     const body = {
       meter_no: data.meter_no,
       email: email,
-      account_type: validateInput(),
+      account_type: data.accountType,
     };
 
     const headers = {
@@ -139,6 +160,87 @@ const AddMeter: FC = (): React.JSX.Element => {
           <FormProvider {...methods}>
             <Controller
               control={methods.control}
+              name="accountType"
+              render={({
+                field: {onChange, onBlur, value},
+                fieldState: {error},
+              }) => {
+                return (
+                  <View className={`flex flex-col space-y-2 w-full mb-2`}>
+                    <Text className="text-black font-normal leading-relaxed">
+                      {' '}
+                      Account Type
+                    </Text>
+                    <View
+                      className={`outline-none flex items-center justify-center bg-slate-200 ${
+                        Platform.OS === 'ios' && Platform.Version <= '13.0'
+                          ? 'h-12 px-10'
+                          : 'h-14 px-12'
+                      } w-full rounded-xl ${
+                        Platform.OS === 'android' ? 'px-6 ' : 'px-12'
+                      } mb-5 text-xl`}>
+                      <RNPickerSelect
+                        onValueChange={value => onChange(value)}
+                        items={[
+                          {label: 'Postpaid', value: 'Postpaid'},
+                          {label: 'Prepaid', value: 'Prepaid'},
+                        ]}
+                        Icon={() =>
+                          Platform.OS === 'ios' ? (
+                            <Icons
+                              name={'chevron-down'}
+                              size={hp(2)}
+                              color={'#034273'}
+                              style={''}
+                            />
+                          ) : (
+                            <></>
+                          )
+                        }
+                        doneText="OK"
+                        style={{
+                          inputAndroid: {
+                            color: '#000',
+                          },
+                          inputIOS: {
+                            color: '#000',
+                          },
+                        }}
+                        placeholder={{
+                          label: 'Select Accounttype...',
+                          value: null,
+                        }}
+                        useNativeAndroidPickerStyle={true}
+                      />
+                      <Icons
+                        name={'electric-meter'}
+                        size={hp(3)}
+                        color={'#FF8000'}
+                        style={{
+                          position: 'absolute',
+                          top:
+                            Platform.OS === 'android' && Platform.Version <= 28
+                              ? hp(2.5)
+                              : Platform.OS === 'android' &&
+                                Platform.Version > 28
+                              ? hp(2)
+                              : Platform.OS === 'ios' &&
+                                Platform.Version <= '13.0'
+                              ? hp(3)
+                              : hp(1.5),
+                          left: wp(2),
+                        }}
+                      />
+                    </View>
+                    <Text className="text-red-600 text-sm mt-1">
+                      {error?.message}
+                    </Text>
+                  </View>
+                );
+              }}
+            />
+            <Controller
+              control={methods.control}
               name="meter_no"
               render={({
                 field: {onChange, onBlur, value},
@@ -148,7 +250,7 @@ const AddMeter: FC = (): React.JSX.Element => {
                   <View className="w-full relative">
                     <TextInput
                       label="Meter/Account Number"
-                      className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black`}
+                      className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-2 text-xl text-black`}
                       onBlur={onBlur}
                       placeholder="12/07/01/0000-01"
                       keyboardType="numeric"
@@ -174,7 +276,7 @@ const AddMeter: FC = (): React.JSX.Element => {
               onPress={methods.handleSubmit(onSubmit, onError)}
               className={`${
                 disabled ? 'bg-gray' : 'bg-orange'
-              } h-14 w-full border-none rounded-3xl justify-center items-center`}
+              } h-14 w-full border-none rounded-3xl justify-center items-center mt-5`}
               disabled={disabled}>
               <Text className="text-white text-xl">{buttonText}</Text>
             </TouchableOpacity>

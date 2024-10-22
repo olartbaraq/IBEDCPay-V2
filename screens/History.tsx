@@ -12,6 +12,7 @@ import {userSelector} from '../reduxfeatures/userSlice';
 const History: FC = (): JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
   const selectedUser = useAppSelector(userSelector);
+  const accountType = selectedUser?.accountType;
 
   const PaymentHistoryHandler = () => {
     navigation.navigate('Payment History');
@@ -19,6 +20,13 @@ const History: FC = (): JSX.Element => {
 
   const BillsHistoryHandler = () => {
     navigation.navigate('Bill History');
+  };
+
+  const BalanceHandler = () => {
+    navigation.navigate('Outstanding Balance');
+  };
+  const GetHistoryHandler = () => {
+    navigation.navigate('Other Payment History');
   };
 
   return (
@@ -39,24 +47,19 @@ const History: FC = (): JSX.Element => {
         <Pressable onPress={PaymentHistoryHandler} style={styles.each_buuton}>
           <Text style={styles.links}>Payment History</Text>
         </Pressable>
-        {selectedUser.user.meter_no_primary === 'Postpaid' && (
-          <>
-            <Pressable onPress={BillsHistoryHandler} style={styles.each_buuton}>
-              <Text style={styles.links}>Bills History</Text>
-            </Pressable>
-          </>
+        {accountType === 'Postpaid' && (
+          <Pressable onPress={BillsHistoryHandler} style={styles.each_buuton}>
+            <Text style={styles.links}>Bills History</Text>
+          </Pressable>
         )}
 
-        {/* <Pressable 
-          //onPress={RecFeeHistoryHandler}
-            style={styles.each_buuton}>
-            <Text style={styles.links}>Reconnection Fee History</Text>
+        <Pressable onPress={BalanceHandler} style={styles.each_buuton}>
+          <Text style={styles.links}>Outstanding Balance</Text>
         </Pressable>
 
-        <Pressable // onPress={LORPageHandler}
-        style={styles.each_buuton}>
-            <Text style={styles.links}>Loss of Revenue History</Text>
-        </Pressable> */}
+        <Pressable onPress={GetHistoryHandler} style={styles.each_buuton}>
+          <Text style={styles.links}>Other payment History</Text>
+        </Pressable>
       </View>
     </CustomStatusBar>
   );

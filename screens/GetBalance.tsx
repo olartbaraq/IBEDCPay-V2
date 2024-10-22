@@ -13,6 +13,7 @@ import CustomStatusBar from '../components/Statusbar';
 import Icons from '../utils/Iconsexport';
 import {StackNavigationProp} from '@react-navigation/stack';
 import numeral from 'numeral';
+import {spaceFour} from '../utils/globalVariables';
 
 const GetBalance: FC = (): JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
@@ -81,7 +82,7 @@ const GetBalance: FC = (): JSX.Element => {
                       <View className="w-3/4 flex flex-col items-start space-y-2">
                         <Text className="text-blue text-xs leading-relaxed">
                           {accountType == 'Prepaid'
-                            ? payment?.Token
+                            ? spaceFour(payment?.Token)
                             : payment?.receiptnumber}
                         </Text>
 

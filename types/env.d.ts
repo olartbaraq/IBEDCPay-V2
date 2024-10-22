@@ -19,6 +19,7 @@ declare module '@env' {
   export const show_balance_url: string;
   export const other_payment_history: string;
   export const help_url: string;
+  export const bill_history: string;
   export const wallet_history_url: string;
   export const forgot_password_url: string;
   export const verify_password_url: string;

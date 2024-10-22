@@ -88,6 +88,8 @@ const ConfirmPassword: FC = (): React.JSX.Element => {
       confirm_password: data.confirmPassword,
     };
 
+    console.log(body);
+
     const headers = {
       Accept: 'application/json',
       appsecret: app_secret,
@@ -114,7 +116,7 @@ const ConfirmPassword: FC = (): React.JSX.Element => {
       //console.log(JSON.stringify(errorBody));
       console.log(errorBody);
       showMessage({
-        message: `${errorBody.payload.confirm_password}`,
+        message: `${errorBody.message}`,
         type: 'danger',
       });
     } finally {

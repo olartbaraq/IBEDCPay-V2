@@ -112,6 +112,8 @@ const SignIn: FC = (): React.JSX.Element => {
       apptoken: app_token,
     };
 
+    console.log(body);
+
     const email: string = data.email;
     const password: string = data.password;
 
@@ -124,6 +126,7 @@ const SignIn: FC = (): React.JSX.Element => {
         const data: UserResponse = response.data;
         const user: User = data.payload;
         dispatch(updateUser(user));
+        dispatch(updateUser({accountType: ''}));
         showMessage({
           message: 'Login Successful',
           type: 'success',
@@ -194,14 +197,14 @@ const SignIn: FC = (): React.JSX.Element => {
                   fieldState: {error},
                 }) => {
                   return (
-                    <View className="w-full relative">
+                    <View className="w-full relative mb-3">
                       <TextInput
                         label="Email"
                         className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl ${
                           Platform.OS === 'ios' && Platform.Version <= '13.0'
                             ? 'px-10 text-lg'
                             : 'px-12 text-xl'
-                        } mb-5 text-black`}
+                        } mb-2 text-black`}
                         onBlur={onBlur}
                         placeholder="emeka@example.com"
                         value={value}

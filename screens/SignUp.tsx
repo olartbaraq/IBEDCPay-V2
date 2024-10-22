@@ -161,10 +161,10 @@ const SignUp: FC = (): React.JSX.Element => {
                   fieldState: {error},
                 }) => {
                   return (
-                    <View className="w-full relative">
+                    <View className="w-full relative mb-3">
                       <TextInput
                         label="Name"
-                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black"
+                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-2 text-xl text-black"
                         onBlur={onBlur}
                         placeholder="Abolade Nnamdi"
                         value={value}
@@ -203,10 +203,10 @@ const SignUp: FC = (): React.JSX.Element => {
                   fieldState: {error},
                 }) => {
                   return (
-                    <View className="w-full relative">
+                    <View className="w-full relative mb-3">
                       <TextInput
                         label="Email"
-                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black"
+                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-2 text-xl text-black"
                         onBlur={onBlur}
                         placeholder="emeka@example.com"
                         value={value}
@@ -245,10 +245,10 @@ const SignUp: FC = (): React.JSX.Element => {
                   fieldState: {error},
                 }) => {
                   return (
-                    <View className="w-full relative">
+                    <View className="w-full relative mb-3">
                       <TextInput
                         label="Password"
-                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black"
+                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-2 text-xl text-black"
                         onBlur={onBlur}
                         placeholder="***************"
                         secureTextEntry={eyeopen}
@@ -329,10 +329,10 @@ const SignUp: FC = (): React.JSX.Element => {
                   fieldState: {error},
                 }) => {
                   return (
-                    <View className=" mt-4 w-full relative">
+                    <View className=" mt-4 w-full relative mb-3">
                       <TextInput
                         label="Phone Number"
-                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black"
+                        className="outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-2 text-xl text-black"
                         onBlur={onBlur}
                         placeholder="08012345678"
                         keyboardType="decimal-pad"

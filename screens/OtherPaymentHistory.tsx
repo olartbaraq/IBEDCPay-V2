@@ -86,7 +86,7 @@ const OtherPaymentHistory: FC = (): JSX.Element => {
       customer_number: data.account_no,
     };
 
-    console.log(body);
+    // console.log(body);
     setAccounttype(accountType);
     setAccountNumber(data.account_no);
 
@@ -99,7 +99,7 @@ const OtherPaymentHistory: FC = (): JSX.Element => {
 
       if (response.status === 200) {
         const data = response.data.payload.payload;
-        console.log(data);
+        // console.log(data);
         navigation.navigate('Get Balance', {
           data: data,
           accountType: accountType,
@@ -157,7 +157,7 @@ const OtherPaymentHistory: FC = (): JSX.Element => {
           onPress={() => navigation.goBack()}
           className="flex flex-row space-x-2 items-center self-start">
           <Icons name={'arrowleft'} size={hp(2)} color={'#034273'} style={''} />
-          <Text className="text-black font-medium">Get Other History</Text>
+          <Text className="text-black font-medium">View Other History</Text>
         </Pressable>
       </View>
 

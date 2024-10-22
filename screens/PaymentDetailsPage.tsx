@@ -24,11 +24,18 @@ import {captureRef} from 'react-native-view-shot';
 import RNFetchBlob from 'rn-fetch-blob';
 import {showMessage} from 'react-native-flash-message';
 import numeral from 'numeral';
+import {ScrollView} from 'react-native';
+import {useAppSelector} from '../redux/storehook';
+import {userSelector} from '../reduxfeatures/userSlice';
+import {spaceFour} from '../utils/globalVariables';
 
 const PaymentDetailsPage: FC = (): JSX.Element => {
   const route = useRoute<RouteProp<ParamListBase, 'Receipt'>>();
+  const selectedUser = useAppSelector(userSelector);
+  const accountType = selectedUser?.accountType;
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
   const {payment} = route.params as any;
+  // console.log(payment);
   const viewRef = useRef(null);
 
   const downloadHandler = async () => {
@@ -135,7 +142,7 @@ const PaymentDetailsPage: FC = (): JSX.Element => {
       </View>
 
       <View style={styles.container}>
-        <View ref={viewRef} collapsable={false}>
+        <ScrollView ref={viewRef} collapsable={false}>
           <ImageBackground
             source={require('../assets/images/ibedcsplash25.png')}
             style={styles.image}>
@@ -145,120 +152,356 @@ const PaymentDetailsPage: FC = (): JSX.Element => {
             />
             <Text style={styles.text}>Transaction receipt</Text>
 
-            <View style={styles.receipt_details}>
-              <View style={styles.receipt_text}>
-                <Text style={styles.header}>Customer Name: </Text>
-                <Text style={styles.text}>{payment.customer_name}</Text>
-              </View>
+            {accountType === 'Prepaid' ? (
+              <View style={styles.receipt_details}>
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Customer Name: </Text>
+                  <Text style={styles.text}>{selectedUser?.user?.name}</Text>
+                </View>
 
-              <View style={styles.receipt_text}>
-                <Text style={styles.header}>Customer Email: </Text>
-                <Text style={styles.text}>{payment.email}</Text>
-              </View>
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Customer Email: </Text>
+                  <Text style={styles.text}>{selectedUser?.user?.email}</Text>
+                </View>
 
-              <View style={styles.receipt_text}>
-                <Text style={styles.header}>Transaction ID: </Text>
-                <Text style={styles.text}>{payment['transaction_id']}</Text>
-              </View>
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Transaction ID: </Text>
+                  <Text style={styles.text}>{payment['TransactionNo']}</Text>
+                </View>
 
-              <View style={styles.receipt_text}>
-                <Text style={styles.header}>Phone: </Text>
-                <Text style={styles.text}>{payment['phone']}</Text>
-              </View>
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Transaction Ref: </Text>
+                  <Text style={styles.text}>{payment['transref']}</Text>
+                </View>
 
-              <View style={styles.receipt_text}>
-                <Text style={styles.header}>Address: </Text>
-                <Text style={styles.text}>Nil</Text>
-              </View>
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Phone: </Text>
+                  <Text style={styles.text}>{selectedUser?.user?.phone}</Text>
+                </View>
 
-              <View style={styles.receipt_text}>
-                <Text style={styles.header}>Transaction Date: </Text>
-                <Text style={styles.text}>
-                  {payment['date_entered'].split('.')[0]}
-                </Text>
-              </View>
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Address: </Text>
+                  <Text style={styles.text}>{payment['Address']}</Text>
+                </View>
 
-              <View style={styles.receipt_text}>
-                <Text style={styles.header}>Account Type: </Text>
-                <Text style={styles.text}>{payment['account_type']}</Text>
-              </View>
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Transaction Date: </Text>
+                  <Text style={styles.text}>
+                    {payment['TransactionDateTime'].split(' ')[0]}
+                  </Text>
+                </View>
 
-              <View style={styles.receipt_text}>
-                <Text style={styles.header}>Meter Number: </Text>
-                <Text style={styles.text}>
-                  {payment.account_type === 'Prepaid'
-                    ? payment['meter_no']
-                    : payment.account_number}
-                </Text>
-              </View>
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Account Type: </Text>
+                  <Text style={styles.text}>Prepaid</Text>
+                </View>
 
-              <View style={styles.receipt_text}>
-                <Text style={styles.header}>Token: </Text>
-                <Text style={styles.text}>
-                  {payment.account_type === 'Prepaid'
-                    ? payment['receiptno']
-                    : 'Nil'}
-                </Text>
-              </View>
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Meter Number: </Text>
+                  <Text style={styles.text}>{payment.MeterNo}</Text>
+                </View>
 
-              <View style={styles.receipt_text}>
-                <Text style={styles.header}>Units: </Text>
-                <Text style={styles.text}>{payment['units']}KWh</Text>
-              </View>
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Token: </Text>
+                  <Text style={styles.text}>{spaceFour(payment.Token)}</Text>
+                </View>
 
-              <View style={styles.receipt_text}>
-                <Text style={styles.header}>Amount Recharged: </Text>
-                <Text style={styles.text}>
-                  ₦{numeral(payment?.amount).format('0,0.00')}
-                </Text>
-              </View>
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Units: </Text>
+                  <Text style={styles.text}>{payment['Units']}KWh</Text>
+                </View>
 
-              <View style={styles.receipt_text}>
-                <Text style={styles.header}>Cost of Units: </Text>
-                <Text style={styles.text}>₦{payment['costOfUnits']}</Text>
-              </View>
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Amount Recharged: </Text>
+                  <Text style={styles.text}>
+                    ₦{numeral(payment?.Amount).format('0,0.00')}
+                  </Text>
+                </View>
 
-              <View style={styles.receipt_text}>
-                <Text style={styles.header}>VAT </Text>
-                <Text style={styles.text}>
-                  ₦
-                  {parseFloat(payment['VAT']) < 1
-                    ? '0' + payment['VAT']
-                    : payment['VAT']}
-                </Text>
-              </View>
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Cost of Units: </Text>
+                  <Text style={styles.text}>₦{payment['CostOfUnits']}</Text>
+                </View>
 
-              <View style={styles.receipt_text}>
-                <Text style={styles.header}>Tariff: </Text>
-                <Text style={styles.text}>₦{payment.tariff}/KW</Text>
-              </View>
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>VAT </Text>
+                  <Text style={styles.text}>
+                    ₦
+                    {parseFloat(payment['VAT']) < 1
+                      ? '0' + payment['VAT']
+                      : payment['VAT']}
+                  </Text>
+                </View>
 
-              <View style={styles.receipt_text}>
-                <Text style={styles.header}>Band: </Text>
-                <Text style={styles.text}>{payment.serviceBand}</Text>
-              </View>
+                {/* <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Tariff: </Text>
+                  <Text style={styles.text}>₦{payment.tariff}/KW</Text>
+                </View> */}
 
-              <View style={styles.receipt_text}>
-                <Text style={styles.header}>Business Hub: </Text>
-                <Text style={styles.text}>{payment['udertaking']}</Text>
-              </View>
+                {/* <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Band: </Text>
+                  <Text style={styles.text}>{payment.serviceBand}</Text>
+                </View> */}
 
-              <View className="h-auto w-full flex flex-row items-center space-x-1 justify-center">
-                <Icons
-                  name={'lock'}
-                  size={hp(2.5)}
-                  color={'#FB6A0F'}
-                  style={''}
-                />
-                <Text className="text-blue text-lg">Secured by</Text>
-                <Image
-                  className="w-14 h-6 self-start"
-                  source={require('../assets/images/IBEDClogo.png')}
-                />
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Business Hub: </Text>
+                  <Text style={styles.text}>{payment['BUID']}</Text>
+                </View>
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Status: </Text>
+                  <Text style={styles.text}>
+                    {payment['TransactionComplete'] === '1'
+                      ? 'Success'
+                      : 'Failure'}
+                  </Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Narration: </Text>
+                  <Text style={styles.text}>{payment['Reasons']}</Text>
+                </View>
+
+                <View className="h-auto w-full flex flex-row items-center space-x-1 justify-center">
+                  <Icons
+                    name={'lock'}
+                    size={hp(2)}
+                    color={'#FB6A0F'}
+                    style={{alignSelf: 'flex-end'}}
+                  />
+                  <Text className="text-blue text-xs self-end">Secured by</Text>
+                  <Image
+                    className="w-14 h-6 self-start"
+                    source={require('../assets/images/IBEDClogo.png')}
+                  />
+                </View>
               </View>
-            </View>
+            ) : accountType === 'Postpaid' ? (
+              <View style={styles.receipt_details}>
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Customer Name: </Text>
+                  <Text style={styles.text}>{selectedUser?.user?.name}</Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Customer Email: </Text>
+                  <Text style={styles.text}>{selectedUser?.user?.email}</Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Phone: </Text>
+                  <Text style={styles.text}>{selectedUser?.user?.phone}</Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Address: </Text>
+                  <Text style={styles.text}>{payment['Address']}</Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Transaction ID: </Text>
+                  <Text style={styles.text}>
+                    {payment['PaymentID'].split('-').slice(0, 4).join('-')}...
+                  </Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Transaction Ref: </Text>
+                  <Text style={styles.text}>
+                    {payment['PaymentTransactionId']
+                      .split('-')
+                      .slice(0, 4)
+                      .join('-')}
+                    ...
+                  </Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Transaction Date: </Text>
+                  <Text style={styles.text}>
+                    {payment['PayDate'].split(' ')[0]}
+                  </Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Account Number: </Text>
+                  <Text style={styles.text}>{payment['AccountNo']}</Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Account Type: </Text>
+                  <Text style={styles.text}>Postpaid</Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Receipt Number: </Text>
+                  <Text style={styles.text}>{payment['receiptnumber']}</Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Amount Paid: </Text>
+                  <Text style={styles.text}>
+                    ₦{new Intl.NumberFormat().format(payment['Payments'])}
+                  </Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Bill ID: </Text>
+                  <Text style={styles.text}>
+                    {payment['BillID'].split('-').slice(0, 4).join('-')}...
+                  </Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Paid For: </Text>
+                  <Text style={styles.text}>
+                    {payment['PaymentSource'] === '101' ? 'Bill Payment' : ' '}
+                  </Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Status: </Text>
+                  <Text style={styles.text}>Success</Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Business Hub: </Text>
+                  <Text style={styles.text}>{payment['BusinessUnit']}</Text>
+                </View>
+
+                <View className="h-auto w-full flex flex-row items-center space-x-1 justify-center">
+                  <Icons
+                    name={'lock'}
+                    size={hp(2)}
+                    color={'#FB6A0F'}
+                    style={{alignSelf: 'flex-end'}}
+                  />
+                  <Text className="text-blue text-xs self-end">Secured by</Text>
+                  <Image
+                    className="w-14 h-6 self-start"
+                    source={require('../assets/images/IBEDClogo.png')}
+                  />
+                </View>
+              </View>
+            ) : (
+              <View style={styles.receipt_details}>
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Customer Name: </Text>
+                  <Text style={styles.text}>{payment.customer_name}</Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Customer Email: </Text>
+                  <Text style={styles.text}>{payment.email}</Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Transaction ID: </Text>
+                  <Text style={styles.text}>{payment['transaction_id']}</Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Phone: </Text>
+                  <Text style={styles.text}>{payment['phone']}</Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Address: </Text>
+                  <Text style={styles.text}>{payment['Address']}</Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Transaction Date: </Text>
+                  <Text style={styles.text}>
+                    {payment['date_entered'].split('.')[0]}
+                  </Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Account Type: </Text>
+                  <Text style={styles.text}>{payment['account_type']}</Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Meter Number: </Text>
+                  <Text style={styles.text}>
+                    {payment.account_type === 'Prepaid'
+                      ? payment['meter_no']
+                      : payment.account_number}
+                  </Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Token: </Text>
+                  <Text style={styles.text}>
+                    {payment.account_type === 'Prepaid'
+                      ? payment['receiptno']
+                      : 'Nil'}
+                  </Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Units: </Text>
+                  <Text style={styles.text}>{payment['units']}KWh</Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Amount Recharged: </Text>
+                  <Text style={styles.text}>
+                    ₦{numeral(payment?.amount).format('0,0.00')}
+                  </Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Cost of Units: </Text>
+                  <Text style={styles.text}>₦{payment['costOfUnits']}</Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>VAT </Text>
+                  <Text style={styles.text}>
+                    ₦
+                    {parseFloat(payment['VAT']) < 1
+                      ? '0' + payment['VAT']
+                      : payment['VAT']}
+                  </Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Tariff: </Text>
+                  <Text style={styles.text}>₦{payment.tariff}/KW</Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Band: </Text>
+                  <Text style={styles.text}>{payment.serviceBand}</Text>
+                </View>
+
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Business Hub: </Text>
+                  <Text style={styles.text}>{payment['udertaking']}</Text>
+                </View>
+                <View style={styles.receipt_text}>
+                  <Text style={styles.header}>Feeder Name: </Text>
+                  <Text style={styles.text}>{payment['feederName']}</Text>
+                </View>
+
+                <View className="h-auto w-full flex flex-row items-center space-x-1 justify-center">
+                  <Icons
+                    name={'lock'}
+                    size={hp(2)}
+                    color={'#FB6A0F'}
+                    style={{alignSelf: 'flex-end'}}
+                  />
+                  <Text className="text-blue text-xs self-end">Secured by</Text>
+                  <Image
+                    className="w-14 h-6 self-start"
+                    source={require('../assets/images/IBEDClogo.png')}
+                  />
+                </View>
+              </View>
+            )}
           </ImageBackground>
-        </View>
+        </ScrollView>
       </View>
 
       <Pressable onPress={downloadHandler} style={styles.download}>
@@ -284,16 +527,16 @@ const styles = StyleSheet.create({
   logo: {
     height:
       Platform.OS === 'android' && Platform.Version <= 29
-        ? hp(6)
+        ? hp(5)
         : Platform.OS === 'ios' && Platform.Version <= '13.0'
-        ? hp(6)
-        : hp(7),
+        ? hp(5)
+        : hp(5),
     width:
       Platform.OS === 'android' && Platform.Version <= 29
-        ? wp(26)
+        ? wp(24)
         : Platform.OS === 'ios' && Platform.Version <= '13.0'
         ? wp(24)
-        : wp(34),
+        : wp(24),
     alignSelf: 'center',
     marginVertical: hp(0.5),
   },
@@ -310,10 +553,10 @@ const styles = StyleSheet.create({
     fontFamily: 'Roboto',
     fontSize:
       Platform.OS === 'android' && Platform.Version <= 29
-        ? hp(1.4)
+        ? hp(1.3)
         : Platform.OS === 'ios' && Platform.Version <= '13.0'
-        ? hp(1.4)
-        : hp(1.5),
+        ? hp(1.3)
+        : hp(1.3),
   },
 
   receipt_details: {
@@ -336,14 +579,14 @@ const styles = StyleSheet.create({
     color: '#000',
     fontSize:
       Platform.OS === 'android' && Platform.Version <= 29
-        ? hp(1.4)
+        ? hp(1.3)
         : Platform.OS === 'ios' && Platform.Version <= '13.0'
-        ? hp(1.4)
-        : hp(1.5),
+        ? hp(1.3)
+        : hp(1.3),
   },
 
   download: {
-    marginTop: Platform.OS === 'ios' ? hp(-10) : hp(-5),
+    // marginTop: Platform.OS === 'ios' ? hp(-10) : hp(-5),
     backgroundColor: '#034273',
     height: windowHeight * 0.05,
     width: windowWidth * 0.5,

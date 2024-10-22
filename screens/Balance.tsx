@@ -16,7 +16,7 @@ import numeral from 'numeral';
 const Balance: FC = (): JSX.Element => {
   const navigation = useNavigation<StackNavigationProp<ParamListBase>>();
   const route = useRoute<RouteProp<ParamListBase, 'Balance'>>();
-  const {balance} = route.params as any;
+  const {balance, accountType} = route.params as any;
   console.log(balance);
   return (
     <CustomStatusBar>
@@ -37,9 +37,15 @@ const Balance: FC = (): JSX.Element => {
         <Text className="text-blue text-2xl leading-relaxed">
           Your Outstanding Balance is
         </Text>
-        <Text className="text-orange text-4xl">
-          ₦{numeral(balance?.Balance).format('0,0.00')}
-        </Text>
+        {accountType === 'Prepaid' ? (
+          <Text className="text-orange text-4xl">
+            ₦{numeral(balance?.Balance).format('0,0.00')}
+          </Text>
+        ) : (
+          <Text className="text-orange text-4xl">
+            ₦{numeral(balance).format('0,0.00')}
+          </Text>
+        )}
       </View>
     </CustomStatusBar>
   );

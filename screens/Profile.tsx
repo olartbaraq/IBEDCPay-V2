@@ -51,7 +51,10 @@ const Profile: FC = (): JSX.Element => {
     {
       id: 1,
       title: 'Account Number',
-      value: `${selectedUser?.account?.account_no}` ?? 'Null',
+      value:
+        selectedUser?.account?.account_no !== undefined
+          ? `${selectedUser?.account?.account_no}`
+          : 'Unavailable',
     },
     {id: 2, title: 'Name', value: `${selectedUser?.user?.name}` ?? 'Null'},
     {id: 3, title: 'Email', value: `${selectedUser?.user?.email}` ?? 'Null'},
@@ -73,6 +76,8 @@ const Profile: FC = (): JSX.Element => {
     defaultValues: {
       password: '',
       meterno: '',
+      phone: '',
+      email: '',
     },
     mode: 'onBlur',
   });
@@ -86,7 +91,7 @@ const Profile: FC = (): JSX.Element => {
         message: 'You are offline. Some features may not be available.',
         type: 'danger',
         animated: true,
-        animationDuration: 1000,
+        animationDuration: 2000,
       });
       return;
     }
@@ -94,6 +99,8 @@ const Profile: FC = (): JSX.Element => {
     const body: UpdateAccountParams = {
       meter_no_primary: data.meterno,
       password: data.password,
+      phone: data.phone,
+      email: data.email,
     };
 
     const headers = {
@@ -116,6 +123,7 @@ const Profile: FC = (): JSX.Element => {
           message: `${response.data?.message} SUCCESSFULLY`,
           type: 'success',
         });
+        methods.reset();
       }
     } catch (error: any) {
       const errorBody = error.response.data;
@@ -258,6 +266,74 @@ const Profile: FC = (): JSX.Element => {
                       />
                       <Icons
                         name={'edit-name'}
+                        size={hp(3)}
+                        color={'#FF8000'}
+                        style={{
+                          position: 'absolute',
+                          top: Platform.OS === 'android' ? hp(4.5) : hp(4),
+                          left: wp(2),
+                        }}
+                      />
+                    </View>
+                  );
+                }}
+              />
+
+              <Controller
+                control={methods.control}
+                name="phone"
+                render={({
+                  field: {onChange, onBlur, value},
+                  fieldState: {error},
+                }) => {
+                  return (
+                    <View className="w-full relative">
+                      <TextInput
+                        label="Phone Number"
+                        className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black`}
+                        onBlur={onBlur}
+                        placeholder="08000000000"
+                        keyboardType="numeric"
+                        value={value}
+                        onChangeText={onChange}
+                        errorMessage={error?.message}
+                      />
+                      <Icons
+                        name={'phone'}
+                        size={hp(3)}
+                        color={'#FF8000'}
+                        style={{
+                          position: 'absolute',
+                          top: Platform.OS === 'android' ? hp(4.5) : hp(4),
+                          left: wp(2),
+                        }}
+                      />
+                    </View>
+                  );
+                }}
+              />
+
+              <Controller
+                control={methods.control}
+                name="email"
+                render={({
+                  field: {onChange, onBlur, value},
+                  fieldState: {error},
+                }) => {
+                  return (
+                    <View className="w-full relative">
+                      <TextInput
+                        label="Email"
+                        className={`outline-none flex items-center justify-center bg-slate-200 h-14 rounded-xl px-12 mb-5 text-xl text-black`}
+                        onBlur={onBlur}
+                        placeholder="example@ibedc.com"
+                        keyboardType="default"
+                        value={value}
+                        onChangeText={onChange}
+                        errorMessage={error?.message}
+                      />
+                      <Icons
+                        name={'mail'}
                         size={hp(3)}
                         color={'#FF8000'}
                         style={{
